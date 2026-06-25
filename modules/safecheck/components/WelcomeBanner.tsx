@@ -1,0 +1,44 @@
+import Link from "next/link";
+import Image from "next/image";
+
+type WelcomeBannerProps = {
+  title: string;
+  subtitle: string;
+  emoji?: string;
+  href?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+};
+
+export function WelcomeBanner({
+  title,
+  subtitle,
+  emoji = "👋",
+  href = "/dashboard/statistics",
+  imageSrc,
+  imageAlt = "",
+}: WelcomeBannerProps) {
+  return (
+    <Link
+      href={href}
+      className="theme-card mb-6 flex items-center justify-between p-6 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
+    >
+      <div>
+        <h1 className="text-xl font-bold text-primary">
+          {title}
+          {emoji ? ` ${emoji}` : ""}
+        </h1>
+        <p className="mt-1 text-sm text-muted">{subtitle}</p>
+      </div>
+      {imageSrc ? (
+        <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-primary-soft md:block">
+          <Image src={imageSrc} alt={imageAlt} fill className="object-contain p-2" />
+        </div>
+      ) : (
+        <div className="hidden h-24 w-40 items-center justify-center rounded-xl bg-primary-soft text-5xl md:flex">
+          📊
+        </div>
+      )}
+    </Link>
+  );
+}
