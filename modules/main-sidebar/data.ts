@@ -41,10 +41,8 @@ export const mainSidebarConfig: MainSidebarConfig = {
           id: "acts",
           iconName: "stethoscope",
           children: [
-            { id: "standardActCodes", href: "/dashboard/acts/standard-codes" },
-            { id: "standardDiagnosticCodes", href: "/dashboard/acts/standard-diagnostics" },
-            { id: "hospitalActs", href: "/dashboard/acts/by-hospital" },
-            { id: "categoryValidation", href: "/dashboard/acts/category-validation" },
+            { id: "consultActs", href: "/dashboard/acts/standard-codes" },
+            { id: "consultDiagnostics", href: "/dashboard/acts/standard-diagnostics" },
           ],
         },
       ],
@@ -58,18 +56,17 @@ export const mainSidebarConfig: MainSidebarConfig = {
           id: "invoices",
           iconName: "file-text",
           children: [
-            { id: "submitInvoice", href: "/dashboard/invoices/submit" },
-            { id: "pendingInvoices", href: "/dashboard/invoices/pending" },
             { id: "allInvoices", href: "/dashboard/invoices" },
             { id: "approvedInvoices", href: "/dashboard/invoices/approved" },
             { id: "rejectedInvoices", href: "/dashboard/invoices/rejected" },
+            { id: "auditedInvoices", href: "/dashboard/invoices/audited" },
           ],
         },
         {
           id: "statistics",
           iconName: "bar-chart",
           children: [
-            { id: "viewStatistics", href: "/dashboard/statistics" },
+            { id: "globalStatistics", href: "/dashboard/statistics" },
           ],
         },
       ],
@@ -101,9 +98,84 @@ export const mainSidebarConfig: MainSidebarConfig = {
       id: "system",
       titleKey: "systemSection",
       items: [
-        { id: "backup", iconName: "file-plus", href: "/dashboard/backup" },
+        {
+          id: "backup",
+          iconName: "file-plus",
+          children: [
+            { id: "createBackup", href: "/dashboard/backup/create" },
+            { id: "restoreBackup", href: "/dashboard/backup/restore" },
+          ],
+        },
         { id: "systemLogs", iconName: "file-text", href: "/dashboard/system-logs" },
         { id: "cacheManagement", iconName: "settings", href: "/dashboard/cache" },
+      ],
+    },
+  ],
+};
+
+/** Navigation compte auditeur */
+export const auditorSidebarConfig: MainSidebarConfig = {
+  sections: [
+    {
+      id: "auditor-main",
+      items: [
+        {
+          id: "auditorDashboard",
+          iconName: "home",
+          href: "/dashboard/auditor",
+        },
+      ],
+    },
+    {
+      id: "audit",
+      titleKey: "auditSection",
+      items: [
+        {
+          id: "invoices",
+          iconName: "file-text",
+          children: [
+            { id: "allInvoices", href: "/dashboard/invoices" },
+            { id: "approvedInvoices", href: "/dashboard/invoices/approved" },
+            { id: "rejectedInvoices", href: "/dashboard/invoices/rejected" },
+            { id: "auditedInvoices", href: "/dashboard/invoices/audited" },
+          ],
+        },
+        {
+          id: "disputes",
+          iconName: "alert-circle",
+          children: [
+            { id: "allDisputes", href: "/dashboard/disputes" },
+            { id: "createDispute", href: "/dashboard/disputes/create" },
+            { id: "inProgressDisputes", href: "/dashboard/disputes/in-progress" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "consultation",
+      titleKey: "consultation",
+      items: [
+        { id: "admissions", iconName: "plus-square", href: "/dashboard/admissions" },
+        {
+          id: "acts",
+          iconName: "stethoscope",
+          children: [
+            { id: "consultActs", href: "/dashboard/acts/standard-codes" },
+            { id: "consultDiagnostics", href: "/dashboard/acts/standard-diagnostics" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "authorizations",
+      titleKey: "authorizations",
+      items: [
+        { id: "requestsToValidate", iconName: "clipboard", href: "/dashboard/requests" },
+        {
+          id: "statistics",
+          iconName: "bar-chart",
+          children: [{ id: "globalStatistics", href: "/dashboard/statistics" }],
+        },
       ],
     },
   ],
@@ -197,7 +269,7 @@ export const hospitalSidebarConfig: MainSidebarConfig = {
           children: [
             { id: "allDisputes", href: "/dashboard/disputes" },
             { id: "createDispute", href: "/dashboard/disputes/create" },
-            { id: "processedDisputes", href: "/dashboard/disputes/processed" },
+            { id: "inProgressDisputes", href: "/dashboard/disputes/in-progress" },
           ],
         },
       ],
@@ -224,5 +296,6 @@ export const hospitalSidebarConfig: MainSidebarConfig = {
 export function getSidebarConfig(accountType: AccountType | null): MainSidebarConfig {
   if (accountType === "enterprise") return enterpriseSidebarConfig;
   if (accountType === "hospital") return hospitalSidebarConfig;
+  if (accountType === "auditor") return auditorSidebarConfig;
   return mainSidebarConfig;
 }

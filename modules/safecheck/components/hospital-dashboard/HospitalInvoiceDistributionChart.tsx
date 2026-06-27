@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { PieChart as PieChartIcon } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { useChartTheme } from "@/shared/hooks/useChartTheme";
+import { resolveChartColor, resolveChartData } from "@/shared/lib/resolveChartColor";
 import { hospitalDashboardData } from "../../data/hospitalDashboard";
 import { invoiceDistributionRoutes } from "../../navigation/dashboardRoutes";
 
@@ -15,15 +17,19 @@ const distributionRoutes = {
 
 export function HospitalInvoiceDistributionChart() {
   const { t } = useTranslation();
+  const { isDark } = useChartTheme();
   const labels = t.safecheck.dashboard.hospitalBoard.invoiceDistribution.labels;
   const { invoiceDistribution } = hospitalDashboardData;
 
-  const chartData = invoiceDistribution
-    .filter((item) => item.value > 0)
-    .map((item) => ({
-      ...item,
-      name: labels[item.key as keyof typeof labels],
-    }));
+  const chartData = resolveChartData(
+    invoiceDistribution
+      .filter((item) => item.value > 0)
+      .map((item) => ({
+        ...item,
+        name: labels[item.key as keyof typeof labels],
+      })),
+    isDark,
+  );
 
   const total = invoiceDistribution.reduce((sum, item) => sum + item.value, 0);
 
@@ -78,7 +84,10 @@ export function HospitalInvoiceDistributionChart() {
             to={distributionRoutes[item.key as keyof typeof distributionRoutes]}
             className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
           >
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: resolveChartColor(item.color, isDark) }}
+            />
             {labels[item.key as keyof typeof labels]}
           </Link>
         ))}

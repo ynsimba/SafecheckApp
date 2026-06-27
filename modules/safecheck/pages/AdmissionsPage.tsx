@@ -9,8 +9,8 @@ import {
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { FilterCard } from "../components/FilterCard";
-import { StatusBadge } from "../components/StatusBadge";
 import { FormField, inputClass, selectClass } from "../components/FormField";
+import { getStoredAccountType } from "../auth";
 import {
   admissionCompanyFilterOptions,
   admissionHospitalFilterOptions,
@@ -30,6 +30,14 @@ function parseInputDate(value: string): Date | null {
   if (!value) return null;
   const [year, month, day] = value.split("-").map(Number);
   return new Date(year, month - 1, day);
+}
+
+function getDashboardHomeHref() {
+  const accountType = getStoredAccountType();
+  if (accountType === "auditor") return "/dashboard/auditor";
+  if (accountType === "hospital") return "/dashboard/hospital";
+  if (accountType === "enterprise") return "/dashboard/enterprise";
+  return "/dashboard/admin";
 }
 
 type SortKey = keyof Pick<
@@ -201,14 +209,36 @@ export function AdmissionsPage() {
   const getPatientTypeBadge = (patientType: Admission["patientType"]) => {
     if (patientType === "employee") {
       return (
-        <span className="inline-flex items-center rounded-md bg-purple px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white opacity-100">
+        <span className="inline-flex items-center rounded-md bg-purple-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-purple">
           {labels.patientTypes.employee}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center rounded-md bg-teal-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-teal opacity-100">
+      <span className="inline-flex items-center rounded-md bg-teal-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-teal">
         {labels.patientTypes.beneficiary}
+      </span>
+    );
+  };
+
+  const getStatusBadge = (status: Admission["status"]) => {
+    if (status === "inProgress") {
+      return (
+        <span className="inline-flex items-center rounded-md bg-primary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground">
+          {labels.statuses.inProgress}
+        </span>
+      );
+    }
+    if (status === "completed") {
+      return (
+        <span className="inline-flex items-center rounded-md bg-accent/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+          {labels.statuses.completed}
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center rounded-md bg-danger-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-danger">
+        {labels.statuses.cancelled}
       </span>
     );
   };
@@ -236,19 +266,11 @@ export function AdmissionsPage() {
 
   return (
     <>
-      <Breadcrumbs
-        items={[
-          { label: t.safecheck.nav.structure },
-          { label: labels.title },
-        ]}
-      />
+      <Breadcrumbs homeHref={getDashboardHomeHref()} items={[{ label: labels.title }]} />
 
-      <div className="mb-6">
-        <h1 className="text-xl font-bold text-foreground">{labels.listTitle}</h1>
-      </div>
-
-      <div className="theme-card mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
+        <div className="flex flex-wrap items-center gap-2">
           <input
             value={topSearch}
             onChange={(event) => {
@@ -256,29 +278,27 @@ export function AdmissionsPage() {
               setPage(1);
             }}
             placeholder={labels.searchPlaceholder}
-            className={`${inputClass} w-full max-w-sm`}
+            className={`${inputClass} w-full min-w-[200px] max-w-xs`}
           />
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 min-w-8 items-center justify-center rounded-md bg-purple-soft px-2 text-sm font-semibold text-purple">
-              {displayCount}
-            </span>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
-            >
-              <Download size={15} />
-              {labels.exportCsv}
-            </button>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-card-muted"
-              aria-label={t.safecheck.reset}
-            >
-              <RotateCcw size={15} />
-            </button>
-          </div>
+          <span className="flex h-8 min-w-8 items-center justify-center rounded-md bg-purple-soft px-2 text-sm font-semibold text-purple">
+            {displayCount}
+          </span>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
+          >
+            <Download size={15} />
+            {labels.exportCsv}
+          </button>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-card-muted"
+            aria-label={t.safecheck.reset}
+          >
+            <RotateCcw size={15} />
+          </button>
         </div>
       </div>
 
@@ -287,7 +307,7 @@ export function AdmissionsPage() {
         onFilter={applyFilters}
         onReset={resetFilters}
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField label={labels.fields.dateFrom} hint={labels.fields.dateFromHint}>
             <input
               type="date"
@@ -330,7 +350,7 @@ export function AdmissionsPage() {
               ))}
             </select>
           </FormField>
-          <FormField label={labels.fields.hospital}>
+          <FormField label={labels.fields.hospital} className="md:col-span-2">
             <select
               value={draftHospital}
               onChange={(event) => setDraftHospital(event.target.value)}
@@ -343,7 +363,7 @@ export function AdmissionsPage() {
               ))}
             </select>
           </FormField>
-          <FormField label={labels.fields.company}>
+          <FormField label={labels.fields.company} className="md:col-span-2">
             <select
               value={draftCompany}
               onChange={(event) => setDraftCompany(event.target.value)}
@@ -393,7 +413,7 @@ export function AdmissionsPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px]">
+          <table className="safecheck-table w-full min-w-[1100px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/50">
                 {columns.map((column) => (
@@ -437,19 +457,15 @@ export function AdmissionsPage() {
                     <p className="text-xs text-muted">{admission.time}</p>
                   </td>
                   <td className="px-4 py-3 text-sm text-foreground">
-                    <p className="font-semibold">{admission.patient}</p>
-                    <p className="text-xs text-muted">{admission.patientSub}</p>
+                    <p className="font-semibold uppercase">{admission.patient}</p>
+                    {admission.patientSub && admission.patientSub !== admission.patient && (
+                      <p className="text-xs text-muted">{admission.patientSub}</p>
+                    )}
                   </td>
                   <td className="px-4 py-3">{getPatientTypeBadge(admission.patientType)}</td>
                   <td className="px-4 py-3 text-sm text-foreground">{admission.hospital}</td>
                   <td className="px-4 py-3 text-sm text-foreground">{admission.company}</td>
-                  <td className="px-4 py-3">
-                    <StatusBadge
-                      variant={admission.status === "inProgress" ? "info" : admission.status === "completed" ? "success" : "danger"}
-                    >
-                      {labels.statuses[admission.status]}
-                    </StatusBadge>
-                  </td>
+                  <td className="px-4 py-3">{getStatusBadge(admission.status)}</td>
                   <td className="px-4 py-3">
                     <button
                       type="button"
@@ -464,7 +480,7 @@ export function AdmissionsPage() {
               {pageData.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-4 py-10 text-center text-sm text-muted">
-                    Aucune admission trouvée
+                    {labels.empty}
                   </td>
                 </tr>
               )}
@@ -474,8 +490,9 @@ export function AdmissionsPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 text-sm text-muted">
           <span>
-            Affichage de {sorted.length === 0 ? 0 : start + 1} à{" "}
-            {Math.min(start + pageSize, sorted.length)} sur {sorted.length} entrées
+            {labels.pagination.showing} {sorted.length === 0 ? 0 : start + 1}{" "}
+            {labels.pagination.to} {Math.min(start + pageSize, sorted.length)}{" "}
+            {labels.pagination.of} {sorted.length} {labels.pagination.entries}
           </span>
           <div className="flex items-center gap-1">
             <button
@@ -484,7 +501,7 @@ export function AdmissionsPage() {
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               className="rounded-lg border border-border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Précédente
+              {labels.pagination.previous}
             </button>
             <button
               type="button"
@@ -492,7 +509,7 @@ export function AdmissionsPage() {
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               className="rounded-lg border border-border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Suivante
+              {labels.pagination.next}
             </button>
           </div>
         </div>

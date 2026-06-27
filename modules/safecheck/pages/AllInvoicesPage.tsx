@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  ChevronDown,
-  ChevronUp,
   Eye,
   FileSpreadsheet,
   FileText,
@@ -11,23 +10,33 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { usePageActions } from "@/shared/hooks/usePageActions";
+import { sortByColumn, useTableSort } from "@/shared/hooks/useTableSort";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { listActionRoutes } from "../navigation/dashboardRoutes";
+import { SortableTableHead } from "../components/SortableTableHead";
 import { inputClass, selectClass } from "../components/FormField";
+import { getStoredAccountType } from "../auth";
 import {
   allInvoiceStatusFilterOptions,
+  allInvoicesList,
   getInvoiceDisplayStatus,
-  invoices,
 } from "../data";
 import { cn } from "@/shared/lib/cn";
 
 const statusBadgeClass: Record<InvoiceDisplayStatus, string> = {
-  inReview: "bg-yellow-soft text-yellow",
-  submitted: "bg-teal-soft text-teal",
-  pendingAudit: "bg-primary-soft text-primary",
-  approved: "bg-green text-white",
-  rejected: "bg-pink text-white",
+  submitted: "bg-primary-soft text-primary",
+  inReview: "bg-accent-soft text-accent-foreground",
+  pendingAudit: "bg-accent-soft text-accent",
+  approved: "bg-accent/15 text-accent",
+  rejected: "bg-danger-soft text-danger",
 };
+
+function formatAmount(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+  }).format(value);
+}
 
 type InvoiceActionsMenuProps = {
   isOpen: boolean;
@@ -38,7 +47,14 @@ type InvoiceActionsMenuProps = {
   onEdit: () => void;
 };
 
-function InvoiceActionsMenu({ isOpen, labels, onToggle, onClose, onView, onEdit }: InvoiceActionsMenuProps) {
+function InvoiceActionsMenu({
+  isOpen,
+  labels,
+  onToggle,
+  onClose,
+  onView,
+  onEdit,
+}: InvoiceActionsMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -83,7 +99,7 @@ function InvoiceActionsMenu({ isOpen, labels, onToggle, onClose, onView, onEdit 
             }}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-card-muted"
           >
-            <Eye size={14} className="text-teal" />
+            <Eye size={14} className="text-primary" />
             {labels.view}
           </button>
           <button
@@ -94,13 +110,21 @@ function InvoiceActionsMenu({ isOpen, labels, onToggle, onClose, onView, onEdit 
             }}
             className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-card-muted"
           >
-            <Pencil size={14} className="text-primary" />
+            <Pencil size={14} className="text-accent" />
             {labels.edit}
           </button>
         </div>
       )}
     </div>
   );
+}
+
+function getDashboardHomeHref() {
+  const accountType = getStoredAccountType();
+  if (accountType === "auditor") return "/dashboard/auditor";
+  if (accountType === "hospital") return "/dashboard/hospital";
+  if (accountType === "enterprise") return "/dashboard/enterprise";
+  return "/dashboard/admin";
 }
 
 export function AllInvoicesPage() {
@@ -114,6 +138,12 @@ export function AllInvoicesPage() {
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const { sortKey, sortDirection, toggleSort } = useTableSort("displayId", "desc");
+
+  const handleSort = (key: string) => {
+    toggleSort(key);
+    setPage(1);
+  };
 
   const resetFilters = () => {
     setTopSearch("");
@@ -123,9 +153,9 @@ export function AllInvoicesPage() {
   };
 
   const filtered = useMemo(() => {
-    return invoices.filter((invoice) => {
+    return allInvoicesList.filter((invoice) => {
       const haystack =
-        `${invoice.displayId} ${invoice.hospital} ${invoice.company} ${invoice.reference} ${invoice.fileName}`.toLowerCase();
+        `${invoice.displayId} ${invoice.hospital} ${invoice.company} ${invoice.reference} ${invoice.submittedDate}`.toLowerCase();
       const displayStatus = getInvoiceDisplayStatus(invoice);
 
       const byTopSearch = topSearch ? haystack.includes(topSearch.toLowerCase()) : true;
@@ -136,42 +166,55 @@ export function AllInvoicesPage() {
     });
   }, [topSearch, statusFilter, tableSearch]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const start = filtered.length === 0 ? 0 : (currentPage - 1) * pageSize;
-  const pageData = filtered.slice(start, start + pageSize);
+  const sorted = useMemo(
+    () =>
+      sortByColumn(filtered, sortKey, sortDirection, (invoice, key) => {
+        if (key === "displayId") return invoice.displayId;
+        if (key === "submittedDate") return invoice.submittedDate;
+        if (key === "hospital") return invoice.hospital;
+        if (key === "company") return invoice.company;
+        if (key === "amount") return invoice.amount;
+        if (key === "status") return getInvoiceDisplayStatus(invoice);
+        return "";
+      }),
+    [filtered, sortKey, sortDirection],
+  );
 
-  const columns = [
-    labels.columns.id,
-    labels.columns.provider,
-    labels.columns.company,
-    labels.columns.invoice,
-    labels.columns.status,
-    labels.columns.createdAt,
-    labels.columns.actions,
-  ];
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const start = sorted.length === 0 ? 0 : (currentPage - 1) * pageSize;
+  const pageData = sorted.slice(start, start + pageSize);
+
+  const columnDefs = [
+    { key: "displayId", label: labels.columns.id, sortable: true },
+    { key: "submittedDate", label: labels.columns.date, sortable: true },
+    { key: "hospital", label: labels.columns.hospital, sortable: true },
+    { key: "company", label: labels.columns.company, sortable: true },
+    { key: "amount", label: labels.columns.amount, sortable: true },
+    { key: "status", label: labels.columns.status, sortable: true },
+    { key: "actions", label: labels.columns.actions, sortable: false },
+  ] as const;
 
   const handleExportExcel = () => {
-    const exportColumns = [
-      labels.columns.id,
-      labels.columns.provider,
-      labels.columns.company,
-      labels.columns.invoice,
-      labels.columns.status,
-      labels.columns.createdAt,
-    ];
     exportTable(
       "factures.csv",
-      exportColumns,
-      filtered.map((invoice) => {
+      [
+        labels.columns.id,
+        labels.columns.date,
+        labels.columns.hospital,
+        labels.columns.company,
+        labels.columns.amount,
+        labels.columns.status,
+      ],
+      sorted.map((invoice) => {
         const displayStatus = getInvoiceDisplayStatus(invoice);
         return [
           String(invoice.displayId),
+          invoice.submittedDate,
           invoice.hospital,
           invoice.company,
-          invoice.fileName,
+          formatAmount(invoice.amount),
           labels.statuses[displayStatus],
-          invoice.createdAt,
         ];
       }),
     );
@@ -179,13 +222,13 @@ export function AllInvoicesPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: labels.title }]} />
+      <Breadcrumbs homeHref={getDashboardHomeHref()} items={[{ label: labels.title }]} />
 
       <div className="mb-6">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
       </div>
 
-      <div className="theme-card">
+      <div className="theme-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
           <div className="flex flex-wrap items-center gap-3">
             <input
@@ -206,7 +249,7 @@ export function AllInvoicesPage() {
               className={`${selectClass} w-full min-w-[180px] max-w-xs`}
             >
               {allInvoiceStatusFilterOptions.map((option) => (
-                <option key={option.value} value={option.value}>
+                <option key={option.value || "all"} value={option.value}>
                   {option.value ? option.label : labels.allStatuses}
                 </option>
               ))}
@@ -216,7 +259,7 @@ export function AllInvoicesPage() {
             <button
               type="button"
               onClick={handleExportExcel}
-              className="inline-flex items-center gap-2 rounded-lg bg-green px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-green/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
             >
               <FileSpreadsheet size={15} />
               {labels.exportExcel}
@@ -224,7 +267,7 @@ export function AllInvoicesPage() {
             <button
               type="button"
               onClick={printPage}
-              className="inline-flex items-center gap-2 rounded-lg bg-pink px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-pink/90"
+              className="inline-flex items-center gap-2 rounded-lg bg-danger px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-danger/90"
             >
               <FileText size={15} />
               {labels.exportPdf}
@@ -257,7 +300,7 @@ export function AllInvoicesPage() {
                 </option>
               ))}
             </select>
-            <span>entrées</span>
+            <span>{t.safecheck.entries}</span>
           </div>
           <div className="flex items-center gap-2 text-sm">
             <span className="text-muted">{t.safecheck.searchLabel}</span>
@@ -273,24 +316,19 @@ export function AllInvoicesPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1000px]">
+          <table className="safecheck-table w-full min-w-[960px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/50">
-                {columns.map((header) => (
-                  <th
-                    key={header}
-                    className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      {header}
-                      {header !== labels.columns.actions && (
-                        <span className="flex flex-col">
-                          <ChevronUp size={10} className="-mb-1" />
-                          <ChevronDown size={10} />
-                        </span>
-                      )}
-                    </span>
-                  </th>
+                {columnDefs.map((column) => (
+                  <SortableTableHead
+                    key={column.key}
+                    label={column.label}
+                    columnKey={column.key}
+                    activeKey={sortKey}
+                    direction={sortDirection}
+                    onSort={handleSort}
+                    sortable={column.sortable}
+                  />
                 ))}
               </tr>
             </thead>
@@ -300,22 +338,24 @@ export function AllInvoicesPage() {
                 return (
                   <tr
                     key={invoice.id}
-                    className={`border-b border-border last:border-0 hover:bg-card-muted/30 ${
-                      index % 2 === 1 ? "bg-card-muted/20" : "bg-card"
-                    }`}
+                    className={cn(
+                      "border-b border-border last:border-0 hover:bg-card-muted/30",
+                      index % 2 === 1 ? "bg-card-muted/20" : "bg-card",
+                    )}
                   >
                     <td className="px-4 py-3 text-sm font-medium text-foreground">
-                      {invoice.displayId}
+                      <Link
+                        to={`/dashboard/invoices/${invoice.displayId}`}
+                        className="text-foreground transition-colors hover:text-primary"
+                      >
+                        {invoice.displayId}
+                      </Link>
                     </td>
+                    <td className="px-4 py-3 text-sm text-foreground">{invoice.submittedDate}</td>
                     <td className="px-4 py-3 text-sm text-foreground">{invoice.hospital}</td>
                     <td className="px-4 py-3 text-sm text-foreground">{invoice.company}</td>
-                    <td className="px-4 py-3">
-                      <button
-                        type="button"
-                        className="text-sm font-medium text-primary hover:underline"
-                      >
-                        {labels.download}
-                      </button>
+                    <td className="px-4 py-3 text-sm font-medium text-foreground">
+                      {formatAmount(invoice.amount)}
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -327,7 +367,6 @@ export function AllInvoicesPage() {
                         {labels.statuses[displayStatus]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-foreground">{invoice.createdAt}</td>
                     <td className="px-4 py-3">
                       <InvoiceActionsMenu
                         isOpen={openMenuId === invoice.id}
@@ -338,8 +377,8 @@ export function AllInvoicesPage() {
                           )
                         }
                         onClose={() => setOpenMenuId(null)}
-                        onView={() => navigate(listActionRoutes.invoiceView)}
-                        onEdit={() => navigate(listActionRoutes.invoiceEdit)}
+                        onView={() => navigate(`/dashboard/invoices/${invoice.displayId}`)}
+                        onEdit={() => navigate("/dashboard/invoices/submit")}
                       />
                     </td>
                   </tr>
@@ -358,25 +397,42 @@ export function AllInvoicesPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 text-sm text-muted">
           <span>
-            Affichage de {filtered.length === 0 ? 0 : start + 1} à{" "}
-            {Math.min(start + pageSize, filtered.length)} sur {filtered.length} entrées
+            {labels.pagination.showing}{" "}
+            {sorted.length === 0 ? 0 : start + 1} {labels.pagination.to}{" "}
+            {Math.min(start + pageSize, sorted.length)} {labels.pagination.of}{" "}
+            {sorted.length} {labels.pagination.entries}
           </span>
           <div className="flex items-center gap-1">
             <button
               type="button"
               disabled={currentPage === 1}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg border border-border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => setPage((value) => Math.max(1, value - 1))}
+              className="rounded-lg border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Précédente
+              {labels.pagination.previous}
             </button>
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => (
+              <button
+                key={pageNum}
+                type="button"
+                onClick={() => setPage(pageNum)}
+                className={cn(
+                  "min-w-9 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                  pageNum === currentPage
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border text-muted-foreground hover:bg-card-muted",
+                )}
+              >
+                {pageNum}
+              </button>
+            ))}
             <button
               type="button"
               disabled={currentPage >= totalPages}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="rounded-lg border border-border px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-40"
+              onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
+              className="rounded-lg border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Suivante
+              {labels.pagination.next}
             </button>
           </div>
         </div>

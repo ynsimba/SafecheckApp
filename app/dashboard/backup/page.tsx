@@ -1,5 +1,5 @@
-import { BackupPage } from "@/modules/safecheck";
+import { CreateBackupPage } from "@/modules/safecheck";
 
 export default function BackupRoute() {
-  return <BackupPage />;
+  return <CreateBackupPage />;
 }

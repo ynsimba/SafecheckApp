@@ -10,7 +10,7 @@ export function PaymentMethodsClient() {
   const { cards } = paymentMethodsConfig;
 
   return (
-    <CardShell className="col-span-2">
+    <CardShell className="col-span-full md:col-span-2">
       <div className="flex items-start justify-between">
         <p className="text-sm font-medium text-muted">{t.crm.paymentMethods}</p>
         <CardMenu />

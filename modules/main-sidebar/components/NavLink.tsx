@@ -47,7 +47,7 @@ const navItemClass = (active: boolean) =>
     "flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors",
     active
       ? "bg-accent font-semibold text-accent-foreground shadow-sm"
-      : "text-white/65 hover:bg-[var(--sidebar-hover)] hover:text-white",
+      : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-fg",
   );
 
 type NavLinkProps = {
@@ -71,7 +71,7 @@ function NavChildLink({ child }: { child: NavChild }) {
         "flex items-center rounded-xl py-2.5 pl-11 pr-3 text-sm transition-colors",
         isActive
           ? "bg-accent font-semibold text-accent-foreground"
-          : "text-white/55 hover:bg-[var(--sidebar-hover)] hover:text-white",
+          : "text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-fg",
       )}
     >
       {label}

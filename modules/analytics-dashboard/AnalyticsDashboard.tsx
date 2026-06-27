@@ -12,7 +12,7 @@ export function AnalyticsDashboard() {
   return (
     <>
       <PageHeader title={t.analytics.pageTitle} description={t.analytics.pageDescription} />
-      <div className="grid grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 md:gap-5">
         <AnalyticsStatsRow />
         <TrafficChart />
         <TrafficSources />

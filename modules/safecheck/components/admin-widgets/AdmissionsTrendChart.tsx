@@ -12,11 +12,10 @@ import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import { brand } from "@/shared/lib/safecheckBrand";
 import { adminAdmissionsTrend } from "../../data";
 
 export function AdmissionsTrendChart() {
-  const { tick, grid } = useChartTheme();
+  const { tick, grid, colors } = useChartTheme();
   const { t } = useTranslation();
 
   return (
@@ -26,8 +25,8 @@ export function AdmissionsTrendChart() {
         <AreaChart data={adminAdmissionsTrend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
           <defs>
             <linearGradient id="adminAdmissionsGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={brand.navy} stopOpacity={0.25} />
-              <stop offset="100%" stopColor={brand.navy} stopOpacity={0.02} />
+              <stop offset="0%" stopColor={colors.navy} stopOpacity={0.25} />
+              <stop offset="100%" stopColor={colors.navy} stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
@@ -49,7 +48,7 @@ export function AdmissionsTrendChart() {
             type="monotone"
             dataKey="value"
             name={t.safecheck.adminDashboard.admissionsLabel}
-            stroke={brand.navy}
+            stroke={colors.navy}
             strokeWidth={2.5}
             fill="url(#adminAdmissionsGrad)"
           />

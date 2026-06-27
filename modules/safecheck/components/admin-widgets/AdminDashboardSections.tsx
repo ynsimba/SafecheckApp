@@ -50,7 +50,7 @@ export function AdminKeyIndicators() {
       <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-wider text-muted">
         {t.safecheck.adminDashboard.keyIndicators}
       </h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {adminKeyIndicators.map((indicator) => {
           const Icon = indicatorIcons[indicator.icon];
           const FooterIcon = footerIcons[indicator.footerIcon];
@@ -90,7 +90,7 @@ export function AdminQuickLinks() {
   const labels = t.safecheck.adminDashboard.quickLinks;
 
   return (
-    <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 lg:gap-4">
       {adminQuickLinks.map((link) => {
         const Icon = quickLinkIcons[link.icon];
         const label = labels[link.id as keyof typeof labels];

@@ -22,7 +22,7 @@ export function FilterCard({
 
   return (
     <div className="theme-card theme-card-static mb-6">
-      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="flex items-center gap-2">
           <Filter size={16} className="text-primary" />
           <h3 className="text-sm font-semibold text-foreground">{title}</h3>
@@ -33,14 +33,14 @@ export function FilterCard({
           </span>
         )}
       </div>
-      <div className="p-5">{children}</div>
+      <div className="p-4 sm:p-5">{children}</div>
       {(showFilterButton || onReset) && (
-        <div className="flex items-center gap-2 border-t border-border px-5 py-4">
+      <div className="flex flex-col gap-2 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:px-5">
           {showFilterButton && (
             <button
               type="button"
               onClick={onFilter}
-              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
             >
               <Search size={16} />
               {t.safecheck.filter}
@@ -50,7 +50,7 @@ export function FilterCard({
             <button
               type="button"
               onClick={onReset}
-              className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-card-muted"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-card-muted sm:w-auto"
             >
               <RotateCcw size={16} />
               {t.safecheck.reset}

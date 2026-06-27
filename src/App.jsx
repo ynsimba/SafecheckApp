@@ -6,7 +6,6 @@ import {
   LoginPage,
   AccountTypeSelectPage,
   AdminDashboardPage,
-  RoleDashboardPage,
   AddEmployeePage,
   UsersPage,
   AddUserPage,
@@ -19,7 +18,8 @@ import {
   ConventionsPage,
   CreateConventionPage,
   AuthorizationRequestsPage,
-  BackupPage,
+  CreateBackupPage,
+  RestoreBackupPage,
   SystemLogsPage,
   CacheManagementPage,
   StatisticsPage,
@@ -27,18 +27,21 @@ import {
   GlobalInvoicePage,
   PendingInvoicesPage,
   RejectedInvoicesPage,
+  AuditedInvoicesPage,
   SubmitInvoicePage,
   CategoryValidationPage,
   StandardActCodesPage,
+  ActsOverviewPage,
   StandardDiagnosticCodesPage,
   AddStandardDiagnosticCodePage,
   AddStandardActCodePage,
   EditStandardActCodePage,
   EditStandardDiagnosticCodePage,
-  auditorStats,
 } from "@/modules/safecheck";
 import { AdmissionsPageRouter } from "@/modules/safecheck/pages/AdmissionsPageRouter";
+import { AuditorDashboardPage } from "@/modules/safecheck/pages/AuditorDashboardPage";
 import { AllDisputesPage } from "@/modules/safecheck/pages/AllDisputesPage";
+import { InProgressDisputesPage } from "@/modules/safecheck/pages/InProgressDisputesPage";
 import { ProcessedDisputesPage } from "@/modules/safecheck/pages/ProcessedDisputesPage";
 import { BeneficiariesPageRouter } from "@/modules/safecheck/pages/BeneficiariesPageRouter";
 import { CreateAdmissionPage } from "@/modules/safecheck/pages/CreateAdmissionPage";
@@ -56,7 +59,7 @@ import { AnalyticsDashboard } from "@/modules/analytics-dashboard";
 import { CrmDashboard } from "@/modules/crm-dashboard";
 import { EcommerceDashboard } from "@/modules/ecommerce-dashboard";
 import { LandingDashboard } from "@/modules/landing-dashboard";
-import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { AppStartupGate } from "@/modules/safecheck/components/AppStartupGate";
 
 function DashboardLayout() {
   return (
@@ -67,14 +70,7 @@ function DashboardLayout() {
 }
 
 function AuditorDashboardRoute() {
-  const { t } = useTranslation();
-  return (
-    <RoleDashboardPage
-      welcomeTitle={t.safecheck.dashboard.auditorWelcome}
-      stats={auditorStats}
-      statLabelPrefix="auditor"
-    />
-  );
+  return <AuditorDashboardPage />;
 }
 
 function InvoiceDetailRoute() {
@@ -97,6 +93,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
+        <AppStartupGate>
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
@@ -121,6 +118,7 @@ export default function App() {
             <Route path="beneficiaries" element={<BeneficiariesPageRouter />} />
             <Route path="branches" element={<BranchesPage />} />
             <Route path="branches/create" element={<AddBranchPage />} />
+            <Route path="acts" element={<ActsOverviewPage />} />
             <Route path="acts/by-hospital" element={<HospitalActsPageRouter />} />
             <Route path="acts/category-validation" element={<CategoryValidationPage />} />
             <Route path="acts/standard-codes" element={<StandardActCodesPage />} />
@@ -136,6 +134,7 @@ export default function App() {
             <Route path="invoices/generate" element={<GlobalInvoicePage />} />
             <Route path="invoices/pending" element={<PendingInvoicesPage />} />
             <Route path="invoices/rejected" element={<RejectedInvoicesPage />} />
+            <Route path="invoices/audited" element={<AuditedInvoicesPage />} />
             <Route path="invoices/submit" element={<SubmitInvoicePage />} />
             <Route path="invoices/:id" element={<InvoiceDetailRoute />} />
             <Route path="statistics" element={<StatisticsPage />} />
@@ -144,11 +143,14 @@ export default function App() {
             <Route path="conventions" element={<ConventionsPage />} />
             <Route path="conventions/create" element={<CreateConventionPage />} />
             <Route path="requests" element={<AuthorizationRequestsPage />} />
-            <Route path="backup" element={<BackupPage />} />
+            <Route path="backup" element={<Navigate to="/dashboard/backup/create" replace />} />
+            <Route path="backup/create" element={<CreateBackupPage />} />
+            <Route path="backup/restore" element={<RestoreBackupPage />} />
             <Route path="system-logs" element={<SystemLogsPage />} />
             <Route path="cache" element={<CacheManagementPage />} />
             <Route path="disputes" element={<AllDisputesPage />} />
             <Route path="disputes/create" element={<CreateDisputePage />} />
+            <Route path="disputes/in-progress" element={<InProgressDisputesPage />} />
             <Route path="disputes/processed" element={<ProcessedDisputesPage />} />
             <Route path="messaging" element={<MessagingPageRouter />} />
             <Route path="settings" element={<Navigate to="/dashboard/settings/user" replace />} />
@@ -158,6 +160,7 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
+        </AppStartupGate>
       </LanguageProvider>
     </ThemeProvider>
   );

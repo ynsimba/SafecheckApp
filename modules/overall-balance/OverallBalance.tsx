@@ -19,7 +19,7 @@ export function OverallBalance() {
   ];
 
   return (
-    <div className="card-shadow col-span-2 rounded-2xl bg-card p-6">
+    <div className="card-shadow col-span-full rounded-2xl bg-card p-4 sm:p-6 md:col-span-2">
       <div className="flex items-start justify-between">
         <BalanceHeader
           title={t.crm.overallBalance}

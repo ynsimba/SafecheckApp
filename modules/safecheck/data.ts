@@ -528,8 +528,8 @@ export const admissions: Admission[] = [
     id: "1",
     date: "24/06/2026",
     time: "10:28",
-    patient: "BUKASA BUKASA",
-    patientSub: "BUKASA BUKASA",
+    patient: "NTOMENA NSUNDA",
+    patientSub: "SFC0401",
     patientType: "employee",
     hospital: "Medecin de nuit",
     company: "Centre d'Expertise d'Evaluation et de Certification (CEEC)",
@@ -719,6 +719,9 @@ export const hospitalAdmissions: Admission[] = enterpriseAdmissions;
 
 /** Litiges prestataire Medecin de nuit */
 export const hospitalDisputes: Dispute[] = [];
+
+/** Tous les litiges — admin / auditeur / hôpital */
+export const allDisputesList: DisputeListItem[] = [];
 
 export const disputeStatusFilterOptions = [
   { value: "", label: "Tous les statuts" },
@@ -1144,9 +1147,9 @@ export const conventionCoveredProviderOptions = [
 
 export const authorizationRequestSummary = {
   total: 170,
-  pending: 19,
-  approved: 145,
-  rejected: 6,
+  pending: 16,
+  approved: 147,
+  rejected: 7,
 };
 
 export const authorizationRequestStatusOptions = [
@@ -1417,6 +1420,110 @@ export const invoices: Invoice[] = [
   { id: "17", displayId: 6, reference: "FAC-2026-006", hospital: "mwangeji", company: "Centre d'Expertise d'Evaluation et de Certification (CEEC)", amount: 1480, submittedDate: "04/06/2026", period: "Mai 2026", delayDays: 19, status: "pending", reviewStatus: "inReview", createdAt: "2026-06-04 08:09:45", fileName: "invoice-6.pdf", urgent: false },
 ];
 
+/** Liste triée pour la page « Toutes les factures » (admin / auditeur) */
+export const allInvoicesList: Invoice[] = [
+  {
+    id: "inv-23",
+    displayId: 23,
+    reference: "FAC-2026-023",
+    hospital: "mwangeji",
+    company: "Centre d'Expertise d'Evaluation et de Certification (CEEC)",
+    amount: 11120,
+    submittedDate: "24/06/2026",
+    period: "Juin 2026",
+    delayDays: 2,
+    status: "pending",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-24 09:12:00",
+    fileName: "invoice-23.pdf",
+    urgent: false,
+  },
+  ...invoices.filter((invoice) => invoice.displayId !== 23),
+].sort((a, b) => b.displayId - a.displayId);
+
+const ceecCompany = "Centre d'Expertise d'Evaluation et de Certification (CEEC)";
+
+/** Factures approuvées — admin / auditeur */
+export const approvedInvoicesList: Invoice[] = [
+  {
+    id: "ap-2",
+    displayId: 2,
+    reference: "FAC-2026-002",
+    hospital: "mwangeji",
+    company: ceecCompany,
+    amount: 8750,
+    submittedDate: "20/06/2026",
+    period: "Juin 2026",
+    delayDays: 6,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-20 10:00:00",
+    fileName: "invoice-2.pdf",
+    urgent: false,
+  },
+  {
+    id: "ap-1",
+    displayId: 1,
+    reference: "FAC-2026-001",
+    hospital: "afiadonbosco",
+    company: ceecCompany,
+    amount: 4200,
+    submittedDate: "18/06/2026",
+    period: "Juin 2026",
+    delayDays: 8,
+    status: "approved",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-18 14:00:00",
+    fileName: "invoice-1.pdf",
+    urgent: false,
+  },
+];
+
+/** Factures rejetées — admin / auditeur */
+export const rejectedInvoicesList: Invoice[] = [];
+
+/** Factures auditées — admin / auditeur */
+export const auditedInvoicesList: Invoice[] = [
+  {
+    id: "aud-12",
+    displayId: 12,
+    reference: "FAC-2026-012",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 8450,
+    submittedDate: "09/06/2026",
+    period: "Juin 2026",
+    delayDays: 15,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-09 12:04:22",
+    fileName: "invoice-12.pdf",
+    urgent: false,
+  },
+  {
+    id: "aud-11",
+    displayId: 11,
+    reference: "FAC-2026-011",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 6200,
+    submittedDate: "08/06/2026",
+    period: "Juin 2026",
+    delayDays: 16,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-08 17:19:36",
+    fileName: "invoice-11.pdf",
+    urgent: false,
+  },
+];
+
+export const auditedInvoiceStatusFilterOptions = [
+  { value: "", label: "Tous statuts" },
+  { value: "approved", label: "Approuvée" },
+  { value: "rejected", label: "Rejetée" },
+] as const;
+
 /** Factures visibles sur le compte entreprise CEEC (23 entrées) */
 export const enterpriseInvoices: Invoice[] = Array.from({ length: 23 }, (_, index) => {
   const displayId = 23 - index;
@@ -1439,8 +1546,6 @@ export const enterpriseInvoices: Invoice[] = Array.from({ length: 23 }, (_, inde
     urgent: false,
   };
 });
-
-const ceecCompany = "Centre d'Expertise d'Evaluation et de Certification (CEEC)";
 
 /** Factures visibles sur le compte prestataire Medecin de nuit (9 entrées) */
 export const hospitalInvoices: Invoice[] = [
@@ -1878,6 +1983,8 @@ export const standardActCodes: StandardActCode[] = [
   { id: "6", code: "COR15", label: "CODE REFRACTION IMAGERIE", category: "IMAGERIE", specialty: "", description: "" },
   { id: "7", code: "COR20", label: "CODE REFRACTION CONSULTATION", category: "CONSULTATION", specialty: "", description: "" },
   { id: "8", code: "COR25", label: "CODE REFRACTION CHAMBRE/OBSERVATION", category: "CHAMBRE/OBSERVATION", specialty: "", description: "" },
+  { id: "9", code: "RAAMC", label: "AUXILIAIRE KINESITHERAPEUTE", category: "KINESITHERAPEUTE", specialty: "", description: "" },
+  { id: "10", code: "RAAMI", label: "AUXILIAIRE MEDICAUX SOINS INFIRMIER", category: "SOINS INFIRMIER", specialty: "", description: "" },
 ];
 
 export const diagnosticTypeOptions = [

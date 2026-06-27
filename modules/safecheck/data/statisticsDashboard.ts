@@ -1,17 +1,17 @@
 import { brand } from "@/shared/lib/safecheckBrand";
 
 export const statisticsDashboardSummary = {
-  admissions: 1462,
+  admissions: 1487,
   invoicedUsd: 0,
   companies: 2,
-  hospitals: 15,
+  hospitals: 149,
   year: 2026,
 };
 
 export const statisticsKeyIndicators = [
   {
     id: "admissions",
-    value: 1462,
+    value: 1487,
     icon: "home",
     color: "text-primary",
     bg: "bg-primary-soft",
@@ -24,7 +24,7 @@ export const statisticsKeyIndicators = [
     value: 0,
     icon: "dollar",
     color: "text-green",
-    bg: "bg-teal-soft",
+    bg: "bg-accent-soft",
     footerKey: "usdYear",
     footerColor: "text-muted",
     footerIcon: "dollar",
@@ -51,7 +51,7 @@ export const statisticsKeyIndicators = [
   },
   {
     id: "hospitals",
-    value: 15,
+    value: 149,
     icon: "hospital",
     color: "text-yellow",
     bg: "bg-yellow-soft",
@@ -72,17 +72,17 @@ export const statisticsKeyIndicators = [
 ] as const;
 
 export const statisticsMonthlyTrend = [
-  { month: "Jul 25", value: 0 },
-  { month: "Aug 25", value: 0 },
+  { month: "Juil 25", value: 0 },
+  { month: "Aoû 25", value: 0 },
   { month: "Sep 25", value: 0 },
   { month: "Oct 25", value: 0 },
   { month: "Nov 25", value: 0 },
-  { month: "Dec 25", value: 0 },
-  { month: "Jan 26", value: 0 },
-  { month: "Feb 26", value: 92 },
-  { month: "Mar 26", value: 318 },
-  { month: "Apr 26", value: 286 },
-  { month: "May 26", value: 224 },
+  { month: "Déc 25", value: 0 },
+  { month: "Jan 26", value: 42 },
+  { month: "Fév 26", value: 168 },
+  { month: "Mar 26", value: 336 },
+  { month: "Avr 26", value: 322 },
+  { month: "Mai 26", value: 248 },
   { month: "Jun 26", value: 198 },
 ];
 
@@ -92,15 +92,16 @@ export const statisticsMonthlyInvoiced = statisticsMonthlyTrend.map((item) => ({
 }));
 
 export const statisticsAdmissionStatuses = [
-  { key: "pending", value: 24, color: brand.lime },
-  { key: "inProgress", value: 1394, color: brand.navy },
-  { key: "completed", value: 28, color: brand.limeDark },
-  { key: "transferred", value: 16, color: brand.navyLight },
+  { key: "pending", value: 12, color: "#f59e0b" },
+  { key: "inProgress", value: 1455, color: brand.navy },
+  { key: "completed", value: 12, color: brand.limeDark },
+  { key: "transferred", value: 8, color: "#06b6d4" },
 ];
 
 export const statisticsInvoiceStatuses = [
-  { key: "submitted", value: 9, color: brand.lime },
-  { key: "underReview", value: 13, color: brand.navy },
+  { key: "submitted", value: 6, color: "#f59e0b" },
+  { key: "underReview", value: 14, color: brand.navy },
+  { key: "approved", value: 2, color: brand.limeDark },
 ];
 
 export const statisticsTopMedicalActs: { name: string; value: number }[] = [];
@@ -110,7 +111,7 @@ export const statisticsFrequentDiagnostics: { name: string; value: number }[] = 
 export const statisticsCompanyExpenses: { key: string; value: number; color: string }[] = [];
 
 export const statisticsTopHospitals = [
-  { id: "medecin-de-nuit", name: "Medecin de nuit", admissions: 1279, color: brand.navy },
-  { id: "afiadonbosco", name: "afiadonbosco", admissions: 158, color: brand.navyLight },
+  { id: "medecin-de-nuit", name: "Medecin de nuit", admissions: 1302, color: brand.navy },
+  { id: "afiadonbosco", name: "afiadonbosco", admissions: 160, color: brand.navyLight },
   { id: "mwangeji", name: "mwangeji", admissions: 25, color: brand.lime },
 ];

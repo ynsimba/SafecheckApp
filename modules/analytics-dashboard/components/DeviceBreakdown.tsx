@@ -16,7 +16,7 @@ export function DeviceBreakdown() {
   }));
 
   return (
-    <DashboardCard title={t.analytics.deviceBreakdown} className="col-span-2">
+    <DashboardCard title={t.analytics.deviceBreakdown} className="col-span-full md:col-span-2">
       <ResponsiveContainer width="100%" height={200}>
         <BarChart data={translatedData} layout="vertical" margin={{ left: 20 }}>
           <XAxis type="number" hide />

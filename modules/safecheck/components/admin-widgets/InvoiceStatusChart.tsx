@@ -13,16 +13,20 @@ import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { resolveChartData } from "@/shared/lib/resolveChartColor";
 import { adminInvoiceStatus } from "../../data";
 
 export function InvoiceStatusChart() {
-  const { tick, grid } = useChartTheme();
+  const { tick, grid, isDark } = useChartTheme();
   const { t } = useTranslation();
 
-  const data = adminInvoiceStatus.map((item) => ({
-    ...item,
-    label: t.safecheck.adminDashboard.invoiceStatus[item.key as keyof typeof t.safecheck.adminDashboard.invoiceStatus],
-  }));
+  const data = resolveChartData(
+    adminInvoiceStatus.map((item) => ({
+      ...item,
+      label: t.safecheck.adminDashboard.invoiceStatus[item.key as keyof typeof t.safecheck.adminDashboard.invoiceStatus],
+    })),
+    isDark,
+  );
 
   return (
     <Link to="/dashboard/invoices">

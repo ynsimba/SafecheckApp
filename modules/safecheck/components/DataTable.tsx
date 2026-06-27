@@ -79,7 +79,7 @@ export function DataTable<T extends { id: string }>({
         )}
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
         <table className="safecheck-table w-full min-w-[800px]">
           <thead>
             <tr className="border-b border-border bg-card-muted/50">

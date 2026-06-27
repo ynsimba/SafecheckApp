@@ -8,8 +8,8 @@ export function ABTestResults() {
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={t.landing.abTestResults} className="col-span-2">
-      <div className="grid grid-cols-2 gap-4">
+    <DashboardCard title={t.landing.abTestResults} className="col-span-full md:col-span-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {abTests.map((test, i) => (
           <div
             key={variantKeys[i]}

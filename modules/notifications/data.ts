@@ -58,7 +58,7 @@ export const initialNotifications: Notification[] = [
     itemKey: "systemBackupComplete",
     read: true,
     createdAt: now - 24 * hour,
-    href: "/dashboard/backup",
+    href: "/dashboard/backup/create",
   },
   {
     id: "8",

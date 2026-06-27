@@ -94,13 +94,15 @@ export function SettingsPanel() {
                   >
                     <div
                       className={cn(
-                        "flex h-10 w-full items-center justify-center rounded-lg",
-                        previewDark ? "bg-slate-800" : "bg-white border border-border"
+                        "flex h-10 w-full items-center justify-center rounded-lg border",
+                        previewDark
+                          ? "border-border bg-card-muted"
+                          : "border-border bg-white",
                       )}
                     >
                       <Icon
                         size={18}
-                        className={previewDark ? "text-slate-200" : "text-slate-600"}
+                        className={previewDark ? "text-muted-foreground" : "text-muted"}
                       />
                     </div>
                     <span

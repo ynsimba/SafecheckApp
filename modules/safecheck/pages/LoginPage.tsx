@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail, Lock, Eye, EyeOff, ShieldCheck, Clock, ChevronLeft } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { SafecheckLogo } from "../components/SafecheckLogo";
+import { LoginCarousel } from "../components/LoginCarousel";
 import { cn } from "@/shared/lib/cn";
 
 const inputClass =
@@ -20,43 +21,45 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background lg:flex-row">
-      {/* Panneau gauche — desktop */}
+    <div className="flex min-h-screen flex-col bg-white lg:flex-row">
+      {/* Panneau gauche — carrousel desktop */}
       <div className="relative hidden overflow-hidden bg-sidebar-bg lg:flex lg:w-[46%] xl:w-1/2">
-        <div className="absolute inset-0 bg-gradient-to-br from-black/15 via-transparent to-accent/20" />
-        <div className="pointer-events-none absolute -left-20 top-1/4 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
-        <div className="relative flex flex-1 flex-col items-center justify-center px-10 py-16 xl:px-16">
-          <SafecheckLogo size="lg" variant="onDark" className="mb-12" />
+        <LoginCarousel />
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between px-10 py-16 xl:px-16">
+          <SafecheckLogo size="lg" variant="onDark" className="drop-shadow-md" />
           <div className="max-w-xs text-center">
             <span className="mx-auto mb-4 block h-1 w-12 rounded-full bg-accent" />
-            <p className="text-xl font-medium leading-relaxed text-white/90">
+            <p className="text-xl font-medium leading-relaxed text-white/90 drop-shadow-sm">
               {t.safecheck.login.tagline}
             </p>
           </div>
         </div>
       </div>
 
-      {/* En-tête mobile */}
-      <div className="relative bg-sidebar-bg px-5 py-5 lg:hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/10 to-accent/10" />
-        <a
-          to="https://safecheck-rdc.com"
-          className="relative z-10 inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
-        >
-          <ChevronLeft size={16} />
-          {t.safecheck.login.backToHome}
-        </a>
-        <div className="relative z-10 mt-5 flex justify-center">
-          <SafecheckLogo size="lg" variant="onDark" />
+      {/* En-tête mobile + carrousel */}
+      <div className="relative overflow-hidden bg-sidebar-bg lg:hidden">
+        <div className="relative h-48 sm:h-56">
+          <LoginCarousel />
+        </div>
+        <div className="absolute inset-x-0 top-0 z-10 px-5 py-5">
+          <a
+            href="https://safecheck-rdc.com"
+            className="inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
+          >
+            <ChevronLeft size={16} />
+            {t.safecheck.login.backToHome}
+          </a>
+        </div>
+        <div className="absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center">
+          <SafecheckLogo size="lg" variant="onDark" className="drop-shadow-md" />
         </div>
       </div>
 
       {/* Formulaire */}
-      <div className="flex flex-1 flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-14 xl:px-20">
+      <div className="flex flex-1 flex-col justify-center bg-white px-5 py-8 sm:px-10 sm:py-12 lg:px-14 xl:px-20">
         <div className="mx-auto w-full max-w-[400px]">
           <a
-            to="https://safecheck-rdc.com"
+            href="https://safecheck-rdc.com"
             className="mb-8 hidden items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground lg:inline-flex"
           >
             <ChevronLeft size={16} />

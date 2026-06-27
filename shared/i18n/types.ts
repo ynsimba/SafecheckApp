@@ -22,6 +22,7 @@ export type Translations = {
     sessionActive: string;
     userNames: {
       admin: string;
+      auditor: string;
     };
   };
   shell: {

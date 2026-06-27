@@ -3,11 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { AppImage as Image } from "@/shared/ui/AppImage";
 import { LogOut, RefreshCw } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { ProfileAvatar } from "@/shared/ui/ProfileAvatar";
 import {
   clearSession,
   getStoredAccountType,
-   AccountType,
+  AccountType,
 } from "@/modules/safecheck/auth";
+import { getAccountAvatarInitials, getAccountProfileImage } from "@/modules/safecheck/branding";
 import { cn } from "@/shared/lib/cn";
 
 const roleLabels: Record<AccountType, string> = {
@@ -16,12 +18,6 @@ const roleLabels: Record<AccountType, string> = {
   hospital: "HOPITAL",
   enterprise: "ENTREPRISE",
 };
-
-const profileAvatars: Partial<Record<AccountType, string>> = {
-  admin: "/EK.PNG",
-};
-
-const defaultAvatar = "https://i.pravatar.cc/88?img=12";
 
 export function UserMenu() {
   const { t } = useTranslation();
@@ -58,14 +54,13 @@ export function UserMenu() {
   const accountLabel =
     accountType === "admin"
       ? t.header.userNames.admin
-      : accountType
-        ? t.safecheck.accountType.types[accountType].title
-        : t.header.profile;
+      : accountType === "auditor"
+        ? t.header.userNames.auditor
+        : accountType
+          ? t.safecheck.accountType.types[accountType].title
+          : t.header.profile;
   const roleLabel = accountType ? roleLabels[accountType] : "ADMIN";
-  const avatarSrc =
-    accountType && profileAvatars[accountType]
-      ? profileAvatars[accountType]
-      : defaultAvatar;
+  const profileImage = getAccountProfileImage(accountType);
 
   const handleChangeSession = () => {
     clearSession();
@@ -80,7 +75,7 @@ export function UserMenu() {
   };
 
   return (
-    <div ref={menuRef} className="relative flex items-center gap-3 border-l border-border pl-4">
+    <div ref={menuRef} className="relative flex items-center gap-2 border-l border-border pl-2 sm:gap-3 sm:pl-4">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -96,22 +91,30 @@ export function UserMenu() {
         </div>
         <div
           className={cn(
-            "relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-primary/20",
+            "relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-primary/20 sm:h-11 sm:w-11",
             isOpen && "ring-primary/50",
           )}
         >
-          <Image
-            src={avatarSrc}
-            alt={accountLabel}
-            width={44}
-            height={44}
-            className="h-full w-full object-cover"
-          />
+          {profileImage ? (
+            <Image
+              src={profileImage}
+              alt={accountLabel}
+              width={44}
+              height={44}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <ProfileAvatar
+              initials={getAccountAvatarInitials(accountType)}
+              size={44}
+              className="h-full w-full"
+            />
+          )}
         </div>
       </button>
 
       {isOpen && (
-        <div className="card-shadow absolute right-0 top-full z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="card-shadow absolute right-0 top-full z-50 mt-3 w-[min(14rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card sm:w-56">
           <div className="border-b border-border px-4 py-3">
             <p className="text-sm font-semibold text-foreground">{accountLabel}</p>
             <p className="text-xs text-muted">{t.header.sessionActive}</p>

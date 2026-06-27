@@ -58,44 +58,55 @@
 }
 
 .dark {
-  --background: #0a0f1a;
-  --foreground: #ffffff;
-  --card: #1a2f55;
-  --card-muted: #142647;
-  --border: #284380;
-  --muted: #8fa4c4;
-  --muted-foreground: #b8c5db;
+  /* Surfaces — hiérarchie navy cohérente */
+  --background: #0b1120;
+  --foreground: #e8edf5;
+  --card: #152645;
+  --card-muted: #101c32;
+  --border: rgb(74 107 170 / 0.28);
+  --muted: #7d94b8;
+  --muted-foreground: #b0bdd4;
 
+  /* Actions — lime Safecheck */
   --primary: #b8e417;
-  --primary-soft: #1e2a12;
-  --primary-foreground: #000000;
+  --primary-soft: rgb(184 228 23 / 0.12);
+  --primary-foreground: #0b1120;
 
   --accent: #b8e417;
-  --accent-soft: #1e2a12;
-  --accent-foreground: #000000;
+  --accent-soft: rgb(184 228 23 / 0.1);
+  --accent-foreground: #0b1120;
 
-  --sidebar-bg: #000000;
-  --sidebar-fg: #ffffff;
-  --sidebar-muted: rgba(255, 255, 255, 0.55);
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  /* Sidebar — navy profond (aligné avec la charte, pas noir pur) */
+  --sidebar-bg: #070d18;
+  --sidebar-fg: #f0f4fa;
+  --sidebar-muted: rgb(255 255 255 / 0.48);
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-hover: rgb(255 255 255 / 0.06);
 
-  --pink-soft: #142647;
-  --pink-icon: #1a2f55;
-  --purple-soft: #142647;
-  --purple-icon: #1a2f55;
-  --teal-soft: #142647;
-  --teal-icon: #1a2f55;
-  --yellow-soft: #1e2a12;
-  --danger-soft: #1a1a1a;
-  --toggle-bg: #1a2f55;
-  --chart-inactive: #284380;
-  --chart-grid: #4a6baa;
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
-  --tooltip-bg: #1a2f55;
-  --tooltip-border: #284380;
+  /* Accents sémantiques — lisibles sur fond sombre */
+  --pink: #7ec8ff;
+  --pink-soft: rgb(126 200 255 / 0.14);
+  --pink-icon: rgb(126 200 255 / 0.22);
+  --purple: #9db4f0;
+  --purple-soft: rgb(157 180 240 / 0.14);
+  --purple-icon: rgb(157 180 240 / 0.22);
+  --teal: #6dd4c4;
+  --teal-soft: rgb(109 212 196 / 0.12);
+  --teal-icon: rgb(109 212 196 / 0.2);
+  --yellow: #d4ee4a;
+  --yellow-soft: rgb(212 238 74 / 0.12);
+  --green: #b8e417;
+  --danger: #f87171;
+  --danger-soft: rgb(248 113 113 / 0.14);
+
+  --toggle-bg: #152645;
+  --chart-inactive: rgb(74 107 170 / 0.32);
+  --chart-grid: rgb(74 107 170 / 0.42);
+  --shadow: 0 20px 50px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 8px 24px rgb(0 0 0 / 0.28);
+  --shadow-card: 0 12px 40px rgb(0 0 0 / 0.22);
+  --tooltip-bg: #1a3057;
+  --tooltip-border: rgb(74 107 170 / 0.38);
 }
 
 @theme inline {
@@ -114,6 +125,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-sidebar-bg: var(--sidebar-bg);
   --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-hover: var(--sidebar-hover);
   --color-pink: var(--pink);
   --color-pink-soft: var(--pink-soft);
   --color-pink-icon: var(--pink-icon);
@@ -153,6 +167,20 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--chart-grid);
   border-radius: 3px;
+}
+
+.sidebar-nav-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: thin;
+}
+
+.sidebar-nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: var(--sidebar-border);
 }
 
 .card-shadow {
@@ -236,4 +264,63 @@ button.theme-card:hover,
   background: var(--tooltip-bg);
   box-shadow: var(--shadow-sm);
   font-size: 12px;
+}
+
+/* ── Mode sombre — harmonisation globale ── */
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(74 107 170 / 0.45);
+}
+
+.dark header.dashboard-header {
+  background: color-mix(in srgb, var(--card) 88%, var(--background));
+  border-color: var(--border);
+}
+
+.dark .main-sidebar,
+.dark .main-sidebar .sidebar-inner,
+.dark .main-sidebar .sidebar-header,
+.dark .main-sidebar .sidebar-nav {
+  background-color: var(--sidebar-bg);
+}
+
+.dark .main-sidebar {
+  box-shadow: none;
+}
+
+.dark .main-sidebar .sidebar-nav-scroll {
+  scrollbar-color: var(--sidebar-border) var(--sidebar-bg);
+}
+
+.dark .main-sidebar .sidebar-nav-scroll::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+.dark .main-sidebar .sidebar-nav-scroll::-webkit-scrollbar-thumb {
+  background: var(--sidebar-border);
+}
+
+.dark .theme-card tbody tr:hover,
+.dark .safecheck-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--card-muted) 80%, var(--accent-soft));
+}
+
+.dark .rhythm-icon-btn {
+  background: var(--card-muted);
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.dark .rhythm-icon-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.dark :is(.bg-primary, .bg-green, .bg-yellow, .bg-accent).text-white {
+  color: var(--primary-foreground);
+}
+
+.dark select option,
+.dark input[type="date"] {
+  color-scheme: dark;
 }

@@ -1,3 +1,4 @@
+import type { AccountType } from "./auth";
 
 export const hospitalBrand = {
   logo: "/mdn.png",
@@ -13,6 +14,21 @@ export const enterpriseBrand = {
 
 export const accountProfileImages: Partial<Record<AccountType, string>> = {
   admin: "/EK.PNG",
-  hospital: hospitalBrand.profile,
-  enterprise: enterpriseBrand.profile,
 };
+
+export const accountAvatarInitials: Record<AccountType, string> = {
+  admin: "EK",
+  auditor: "GM",
+  hospital: "MD",
+  enterprise: "CE",
+};
+
+export function getAccountAvatarInitials(accountType: AccountType | null) {
+  if (!accountType) return "SC";
+  return accountAvatarInitials[accountType];
+}
+
+export function getAccountProfileImage(accountType: AccountType | null) {
+  if (!accountType) return undefined;
+  return accountProfileImages[accountType];
+}

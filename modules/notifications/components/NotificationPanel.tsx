@@ -44,7 +44,7 @@ export function NotificationPanel() {
   return (
     <div
       ref={panelRef}
-      className="card-shadow absolute right-0 top-full z-50 mt-2 w-[380px] overflow-hidden rounded-2xl border border-border bg-card"
+      className="card-shadow absolute right-0 top-full z-50 mt-2 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">

@@ -40,7 +40,7 @@ export function HeaderSettingsMenu() {
       </button>
 
       {isOpen && (
-        <div className="card-shadow absolute right-0 top-full z-50 mt-3 w-52 rounded-2xl border border-border bg-card p-3">
+        <div className="card-shadow absolute right-0 top-full z-50 mt-3 w-[min(13rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-3 sm:w-52">
           <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
             {t.header.settings}
           </p>

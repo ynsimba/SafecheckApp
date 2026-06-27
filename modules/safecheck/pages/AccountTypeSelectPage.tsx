@@ -3,12 +3,11 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import { SafecheckLogo } from "../components/SafecheckLogo";
 import { cn } from "@/shared/lib/cn";
 import {
   ACCOUNT_STORAGE_KEY,
   accountRoutes,
-   AccountType,
+  AccountType,
 } from "../auth";
 
 const accountTypes: AccountType[] = ["admin", "auditor", "hospital", "enterprise"];
@@ -30,10 +29,6 @@ export function AccountTypeSelectPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <div className="bg-sidebar-bg px-6 py-5">
-        <SafecheckLogo size="lg" variant="onDark" />
-      </div>
-
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
         <div className="w-full max-w-md text-center">
           <h1 className="text-2xl font-bold text-foreground">{t.safecheck.accountType.title}</h1>

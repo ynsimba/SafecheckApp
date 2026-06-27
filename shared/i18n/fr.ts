@@ -22,6 +22,7 @@ export const fr: Translations = {
     sessionActive: "Session active",
     userNames: {
       admin: "Elvis KATUALA",
+      auditor: "Guystave MONYAWANGERE",
     },
   },
   shell: {

@@ -37,7 +37,7 @@ export function SearchBar({ className }: SearchBarProps) {
         <button
           type="button"
           aria-label="Close search"
-          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
           onClick={close}
         />
       )}
@@ -46,7 +46,7 @@ export function SearchBar({ className }: SearchBarProps) {
         ref={containerRef}
         className={cn(
           "relative z-50 flex flex-1",
-          isOpen && "fixed inset-x-4 top-4 md:static md:inset-auto",
+          isOpen && "fixed inset-x-3 top-3 sm:inset-x-4 sm:top-4 lg:static lg:inset-auto",
           className,
         )}
       >
@@ -65,7 +65,7 @@ export function SearchBar({ className }: SearchBarProps) {
             }}
             onFocus={open}
             placeholder={t.search.placeholder}
-            className="h-12 w-full rounded-full border border-border/80 bg-card-muted pl-12 pr-20 text-sm text-foreground shadow-[var(--shadow-sm)] outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-accent/30"
+            className="h-11 w-full rounded-full border border-border/80 bg-card-muted pl-11 pr-16 text-sm text-foreground shadow-[var(--shadow-sm)] outline-none transition-colors placeholder:text-muted focus:border-primary focus:bg-card focus:ring-2 focus:ring-accent/30 sm:h-12 sm:pl-12 sm:pr-20"
           />
           <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1">
             {query ? (

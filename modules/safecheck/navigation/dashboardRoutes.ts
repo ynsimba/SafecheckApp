@@ -38,6 +38,7 @@ const auditorStatRoutes: Record<string, string> = {
   approved: "/dashboard/invoices/approved",
   paid: "/dashboard/invoices/approved",
   modify: "/dashboard/invoices/rejected",
+  rejected: "/dashboard/invoices/rejected",
   validation: "/dashboard/requests",
 };
 
@@ -122,7 +123,7 @@ export const statisticsChartRoutes = {
   admissionStatuses: "/dashboard/admissions",
   invoiceStatuses: "/dashboard/invoices/pending",
   topMedicalActs: "/dashboard/acts",
-  frequentDiagnostics: "/dashboard/acts/diagnostics",
+  frequentDiagnostics: "/dashboard/acts/standard-diagnostics",
   companyExpenses: "/dashboard/employees",
   topHospitals: "/dashboard/providers",
 } as const;

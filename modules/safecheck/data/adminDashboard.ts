@@ -5,7 +5,7 @@ export const adminDashboardSummary = {
   totalInvoices: 22,
   inReview: 3,
   approved: 0,
-  admissions: 1459,
+  admissions: 1487,
 };
 
 export const adminKeyIndicators = [

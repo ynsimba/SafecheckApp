@@ -25,6 +25,7 @@ import {
   authorizationRequestUrgencyOptions,
   authorizationRequests,
 } from "../data";
+import { getStoredAccountType } from "../auth";
 import { cn } from "@/shared/lib/cn";
 import { authorizationSummaryRoutes } from "../navigation/dashboardRoutes";
 
@@ -33,10 +34,21 @@ type SortKey = keyof Pick<
   "id" | "patient" | "packageCode" | "hospital" | "company" | "urgency" | "date"
 >;
 
+function getDashboardHomeHref() {
+  const accountType = getStoredAccountType();
+  if (accountType === "auditor") return "/dashboard/auditor";
+  if (accountType === "hospital") return "/dashboard/hospital";
+  if (accountType === "enterprise") return "/dashboard/enterprise";
+  return "/dashboard/admin";
+}
+
 export function AuthorizationRequestsPage() {
   const { t } = useTranslation();
   const labels = t.safecheck.requests;
   const { exportTable, showToast } = usePageActions();
+  const accountType = getStoredAccountType();
+  const isAuditor = accountType === "auditor";
+  const pageTitle = isAuditor ? t.safecheck.nav.requestsToValidate : labels.title;
 
   const [toolbarSearch, setToolbarSearch] = useState("");
   const [tableSearch, setTableSearch] = useState("");
@@ -155,8 +167,8 @@ export function AuthorizationRequestsPage() {
       value: authorizationRequestSummary.rejected,
       sub: labels.summary.rejectedSub,
       icon: XCircle,
-      bg: "bg-pink-soft",
-      iconColor: "text-pink",
+      bg: "bg-danger-soft",
+      iconColor: "text-danger",
     },
   ];
 
@@ -172,18 +184,27 @@ export function AuthorizationRequestsPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: labels.title }]} />
+      <Breadcrumbs
+        homeHref={getDashboardHomeHref()}
+        items={
+          isAuditor
+            ? [{ label: t.safecheck.nav.proforma }, { label: pageTitle }]
+            : [{ label: pageTitle }]
+        }
+      />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
-        <button
-          type="button"
-          onClick={() => showToast(t.actions.saved)}
-          className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
-        >
-          <Plus size={16} />
-          {labels.add}
-        </button>
+        <h1 className="text-xl font-bold text-foreground">{pageTitle}</h1>
+        {!isAuditor && (
+          <button
+            type="button"
+            onClick={() => showToast(t.actions.saved)}
+            className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+          >
+            <Plus size={16} />
+            {labels.add}
+          </button>
+        )}
       </div>
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -302,7 +323,7 @@ export function AuthorizationRequestsPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1100px]">
+          <table className="safecheck-table w-full min-w-[1100px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/50">
                 {columns.map((column) => (
@@ -354,8 +375,9 @@ export function AuthorizationRequestsPage() {
                     <p className="text-xs text-muted">{request.patientId}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <StatusBadge variant="purple">{request.packageCode}</StatusBadge>
-                    <p className="mt-1 text-xs text-muted">{request.packageRef}</p>
+                    <StatusBadge variant="purple" className="max-w-xs whitespace-normal text-left leading-snug">
+                      {request.packageCode} / {request.packageRef}
+                    </StatusBadge>
                   </td>
                   <td className="px-4 py-3 text-sm text-foreground">{request.hospital}</td>
                   <td className="px-4 py-3 text-sm text-foreground">{request.company}</td>

@@ -1,10 +1,10 @@
 import { cn } from "@/shared/lib/cn";
 
 const variants: Record<BadgeVariant, string> = {
-  success: "bg-green text-white",
-  warning: "bg-yellow text-white",
-  danger: "bg-pink text-white",
-  info: "bg-teal text-white",
+  success: "bg-green/15 text-green",
+  warning: "bg-yellow/15 text-yellow",
+  danger: "bg-danger-soft text-danger",
+  info: "bg-teal/15 text-teal",
   purple: "bg-purple-soft text-purple",
   neutral: "bg-card-muted text-muted-foreground",
 };

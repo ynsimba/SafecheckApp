@@ -3,15 +3,21 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recha
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { useChartTheme } from "@/shared/hooks/useChartTheme";
+import { resolveChartData } from "@/shared/lib/resolveChartColor";
 import { adminRequestSummary } from "../../data";
 
 export function RequestsSummaryChart() {
   const { t } = useTranslation();
+  const { isDark } = useChartTheme();
 
-  const data = adminRequestSummary.map((item) => ({
-    ...item,
-    name: t.safecheck.adminDashboard.requestStatus[item.key as keyof typeof t.safecheck.adminDashboard.requestStatus],
-  }));
+  const data = resolveChartData(
+    adminRequestSummary.map((item) => ({
+      ...item,
+      name: t.safecheck.adminDashboard.requestStatus[item.key as keyof typeof t.safecheck.adminDashboard.requestStatus],
+    })),
+    isDark,
+  );
 
   const total = data.reduce((sum, item) => sum + item.value, 0);
 

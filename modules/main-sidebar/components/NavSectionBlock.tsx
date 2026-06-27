@@ -11,7 +11,7 @@ export function NavSectionBlock({ section }: NavSectionBlockProps) {
   return (
     <div>
       {section.titleKey && (
-        <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">
+        <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-sidebar-muted">
           {t.safecheck.nav[section.titleKey as SafecheckNavKey]}
         </p>
       )}

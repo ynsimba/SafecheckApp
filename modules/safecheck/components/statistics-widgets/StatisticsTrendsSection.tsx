@@ -24,7 +24,7 @@ import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
 import { cn } from "@/shared/lib/cn";
-import { brand } from "@/shared/lib/safecheckBrand";
+import { resolveChartColor, resolveChartData } from "@/shared/lib/resolveChartColor";
 import {
   statisticsAdmissionStatuses,
   statisticsInvoiceStatuses,
@@ -83,15 +83,20 @@ function ChartCard({ title, icon, badge, badgeClassName, href, children }: Chart
 function DonutLegend({
   items,
   labels,
+  isDark,
 }: {
   items: { key: string; color: string }[];
   labels: Record<string, string>;
+  isDark: boolean;
 }) {
   return (
     <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2">
       {items.map((item) => (
         <span key={item.key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: resolveChartColor(item.color, isDark) }}
+          />
           {labels[item.key]}
         </span>
       ))}
@@ -102,16 +107,21 @@ function DonutLegend({
 function DonutChart({
   data,
   labels,
+  isDark,
 }: {
   data: { key: string; value: number; color: string }[];
   labels: Record<string, string>;
+  isDark: boolean;
 }) {
-  const chartData = data
-    .filter((item) => item.value > 0)
-    .map((item) => ({
-      ...item,
-      name: labels[item.key],
-    }));
+  const chartData = resolveChartData(
+    data
+      .filter((item) => item.value > 0)
+      .map((item) => ({
+        ...item,
+        name: labels[item.key],
+      })),
+    isDark,
+  );
 
   const total = data.reduce((sum, item) => sum + item.value, 0);
 
@@ -149,14 +159,14 @@ function DonutChart({
           />
         </PieChart>
       </ResponsiveContainer>
-      <DonutLegend items={data} labels={labels} />
+      <DonutLegend items={data} labels={labels} isDark={isDark} />
     </>
   );
 }
 
 export function StatisticsTrendsSection() {
   const { t } = useTranslation();
-  const { tick, grid } = useChartTheme();
+  const { tick, grid, colors, isDark } = useChartTheme();
   const labels = t.safecheck.statistics.trends;
 
   return (
@@ -168,7 +178,7 @@ export function StatisticsTrendsSection() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ChartCard
           title={labels.monthlyAdmissions}
-          to={statisticsChartRoutes.monthlyAdmissions}
+          href={statisticsChartRoutes.monthlyAdmissions}
           badge={labels.last12Months}
           badgeClassName="bg-purple-soft text-purple"
           icon={
@@ -181,8 +191,8 @@ export function StatisticsTrendsSection() {
             <AreaChart data={statisticsMonthlyTrend} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
               <defs>
                 <linearGradient id="statsAdmissionsGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={brand.navy} stopOpacity={0.3} />
-                  <stop offset="100%" stopColor={brand.navy} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={colors.navy} stopOpacity={0.3} />
+                  <stop offset="100%" stopColor={colors.navy} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
@@ -200,8 +210,8 @@ export function StatisticsTrendsSection() {
                 axisLine={false}
                 tickLine={false}
                 tick={{ fill: tick, fontSize: 11 }}
-                domain={[0, 320]}
-                ticks={[0, 80, 160, 240, 320]}
+                domain={[0, 350]}
+                ticks={[0, 35, 70, 105, 140, 175, 210, 245, 280, 315, 350]}
                 width={36}
               />
               <Tooltip content={<ChartTooltip />} />
@@ -209,7 +219,7 @@ export function StatisticsTrendsSection() {
                 type="monotone"
                 dataKey="value"
                 name={labels.monthlyAdmissions}
-                stroke={brand.navy}
+                stroke={colors.navy}
                 strokeWidth={2.5}
                 fill="url(#statsAdmissionsGrad)"
               />
@@ -219,7 +229,7 @@ export function StatisticsTrendsSection() {
 
         <ChartCard
           title={labels.monthlyInvoiced}
-          to={statisticsChartRoutes.monthlyInvoiced}
+          href={statisticsChartRoutes.monthlyInvoiced}
           badge={labels.months12}
           badgeClassName="bg-teal-soft text-teal"
           icon={
@@ -250,7 +260,7 @@ export function StatisticsTrendsSection() {
                 width={36}
               />
               <Tooltip content={<ChartTooltip />} />
-              <Bar dataKey="value" fill={brand.lime} radius={[4, 4, 0, 0]} maxBarSize={32} />
+              <Bar dataKey="value" fill={colors.lime} radius={[4, 4, 0, 0]} maxBarSize={32} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -259,33 +269,33 @@ export function StatisticsTrendsSection() {
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartCard
           title={labels.admissionStatuses}
-          to={statisticsChartRoutes.admissionStatuses}
+          href={statisticsChartRoutes.admissionStatuses}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-soft">
               <Clock size={16} className="text-yellow" />
             </div>
           }
         >
-          <DonutChart data={statisticsAdmissionStatuses} labels={labels.admissionStatusLabels} />
+          <DonutChart data={statisticsAdmissionStatuses} labels={labels.admissionStatusLabels} isDark={isDark} />
         </ChartCard>
 
         <ChartCard
           title={labels.invoiceStatuses}
-          to={statisticsChartRoutes.invoiceStatuses}
+          href={statisticsChartRoutes.invoiceStatuses}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft">
               <Crosshair size={16} className="text-primary" />
             </div>
           }
         >
-          <DonutChart data={statisticsInvoiceStatuses} labels={labels.invoiceStatusLabels} />
+          <DonutChart data={statisticsInvoiceStatuses} labels={labels.invoiceStatusLabels} isDark={isDark} />
         </ChartCard>
 
         <ChartCard
           title={labels.topMedicalActs}
-          to={statisticsChartRoutes.topMedicalActs}
+          href={statisticsChartRoutes.topMedicalActs}
           badge={labels.byFrequency2026}
-          badgeClassName="bg-pink-soft text-pink"
+          badgeClassName="bg-danger-soft text-danger"
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-soft">
               <List size={16} className="text-pink" />
@@ -317,7 +327,7 @@ export function StatisticsTrendsSection() {
                 hide={statisticsTopMedicalActs.length === 0}
               />
               <Tooltip content={<ChartTooltip />} />
-              <Bar dataKey="value" fill={brand.navy} radius={[0, 4, 4, 0]} maxBarSize={20} />
+              <Bar dataKey="value" fill={colors.navy} radius={[0, 4, 4, 0]} maxBarSize={20} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>

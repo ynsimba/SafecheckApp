@@ -24,7 +24,9 @@ function DashboardShellContent({ children }: DashboardShellProps) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        <main className="flex-1 px-4 pb-8 pt-2 sm:px-6 lg:px-8">{children}</main>
+        <main className="min-w-0 flex-1 px-3 pb-6 pt-2 sm:px-5 sm:pb-7 md:px-6 lg:px-8 lg:pb-8">
+          {children}
+        </main>
       </div>
     </div>
   );

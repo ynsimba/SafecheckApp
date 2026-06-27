@@ -9,10 +9,27 @@ export const brand = {
   limeDark: "#9bc420",
 } as const;
 
+/** Couleurs graphiques adaptées au mode sombre */
+export const brandDark = {
+  lime: "#B8E417",
+  navy: "#6b9fd4",
+  navyLight: "#8fb4e0",
+  navyDark: "#4a7ab8",
+  limeDark: "#c8e840",
+} as const;
+
 export const chartPalette = [
   brand.navy,
   brand.lime,
   brand.navyLight,
   brand.limeDark,
   brand.navyDark,
+] as const;
+
+export const chartPaletteDark = [
+  brandDark.navy,
+  brandDark.lime,
+  brandDark.navyLight,
+  brandDark.limeDark,
+  brandDark.navyDark,
 ] as const;

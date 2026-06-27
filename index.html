@@ -2,7 +2,8 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo-1.png" />
+    <link rel="icon" type="image/jpeg" href="/icon.jpg" />
+    <link rel="apple-touch-icon" href="/icon.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Plateforme de gestion des soins de santé" />
     <title>Safecheck RDC</title>
@@ -14,6 +15,66 @@
     />
   </head>
   <body>
+    <div id="app-splash" aria-live="polite" aria-label="Chargement en cours">
+      <style>
+        #app-splash {
+          position: fixed;
+          inset: 0;
+          z-index: 99999;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2rem;
+          background: #ffffff;
+          font-family: "Inter", system-ui, sans-serif;
+        }
+        #app-splash img {
+          height: 5rem;
+          width: auto;
+          display: block;
+        }
+        #app-splash-bar {
+          width: min(18rem, 70vw);
+          height: 4px;
+          border-radius: 9999px;
+          background: #e2e8f3;
+          overflow: hidden;
+        }
+        #app-splash-bar span {
+          display: block;
+          height: 100%;
+          width: 40%;
+          border-radius: 9999px;
+          background: #b8e417;
+          animation: app-splash-progress 1.2s ease-in-out infinite;
+        }
+        #app-splash p {
+          margin: 0;
+          font-size: 0.875rem;
+          font-weight: 500;
+          letter-spacing: 0.025em;
+          color: #284380;
+        }
+        #app-splash small {
+          margin-top: -1rem;
+          font-size: 0.75rem;
+          color: #7a8fae;
+        }
+        @keyframes app-splash-progress {
+          0% {
+            transform: translateX(-100%);
+          }
+          100% {
+            transform: translateX(350%);
+          }
+        }
+      </style>
+      <img src="/logo-1.png" alt="Safecheck RDC" width="280" height="74" />
+      <div id="app-splash-bar" aria-hidden="true"><span></span></div>
+      <p>Chargement en cours…</p>
+      <small>Plateforme de gestion des soins de santé</small>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

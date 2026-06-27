@@ -4,12 +4,18 @@ import { AppImage as Image } from "@/shared/ui/AppImage";
 import { LogOut, RefreshCw } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { BrandImage } from "@/shared/ui/BrandImage";
+import { ProfileAvatar } from "@/shared/ui/ProfileAvatar";
 import {
   clearSession,
   getStoredAccountType,
-   AccountType,
+  AccountType,
 } from "@/modules/safecheck/auth";
-import { accountProfileImages, enterpriseBrand, hospitalBrand } from "@/modules/safecheck/branding";
+import {
+  enterpriseBrand,
+  getAccountAvatarInitials,
+  getAccountProfileImage,
+  hospitalBrand,
+} from "@/modules/safecheck/branding";
 import { cn } from "@/shared/lib/cn";
 
 const roleLabels: Record<AccountType, string> = {
@@ -18,8 +24,6 @@ const roleLabels: Record<AccountType, string> = {
   hospital: "HOPITAL",
   enterprise: "ENTREPRISE",
 };
-
-const defaultAvatar = "https://i.pravatar.cc/88?img=12";
 
 export function SidebarProfile() {
   const { t } = useTranslation();
@@ -55,9 +59,11 @@ export function SidebarProfile() {
         ? enterpriseBrand.alt.toUpperCase()
         : accountType === "admin"
           ? t.header.userNames.admin
-          : accountType
-            ? t.safecheck.accountType.types[accountType].title
-            : t.header.profile;
+          : accountType === "auditor"
+            ? t.header.userNames.auditor
+            : accountType
+              ? t.safecheck.accountType.types[accountType].title
+              : t.header.profile;
   const roleLabel =
     accountType === "hospital"
       ? t.safecheck.accountType.types.hospital.title
@@ -73,14 +79,13 @@ export function SidebarProfile() {
         ? enterpriseBrand.alt
         : accountLabel;
   const isBrandAvatar = accountType === "hospital" || accountType === "enterprise";
+  const profileImage = getAccountProfileImage(accountType);
   const avatarSrc =
     accountType === "enterprise"
       ? enterpriseBrand.profile
       : accountType === "hospital"
         ? hospitalBrand.profile
-        : accountType && accountProfileImages[accountType]
-          ? accountProfileImages[accountType]
-          : defaultAvatar;
+        : profileImage ?? "";
 
   const handleChangeSession = () => {
     clearSession();
@@ -95,7 +100,7 @@ export function SidebarProfile() {
   };
 
   return (
-    <div ref={menuRef} className="relative mb-8 border-b border-white/10 pb-6">
+    <div ref={menuRef} className="relative mb-8 border-b border-sidebar-border pb-6">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -103,8 +108,9 @@ export function SidebarProfile() {
       >
         <div
           className={cn(
-            "relative h-16 w-16 overflow-hidden rounded-full ring-2 ring-white/20",
+            "relative overflow-hidden rounded-full ring-2 ring-sidebar-border",
             isOpen && "ring-accent",
+            isBrandAvatar || profileImage ? "h-16 w-16" : "",
           )}
         >
           {isBrandAvatar ? (
@@ -115,21 +121,27 @@ export function SidebarProfile() {
               height={64}
               className="h-full w-full bg-white object-contain object-center p-2"
             />
-          ) : (
+          ) : profileImage ? (
             <Image
-              src={avatarSrc}
+              src={profileImage}
               alt={avatarAlt}
               width={64}
               height={64}
               className="h-full w-full object-cover object-center"
             />
+          ) : (
+            <ProfileAvatar
+              initials={getAccountAvatarInitials(accountType)}
+              size={64}
+              variant="sidebar"
+            />
           )}
         </div>
         <div>
-          <p className="text-sm font-semibold text-white">{accountLabel}</p>
+          <p className="text-sm font-semibold text-sidebar-fg">{accountLabel}</p>
           <p
             className={cn(
-              "max-w-[200px] leading-snug text-white/50",
+              "max-w-[200px] leading-snug text-sidebar-muted",
               isBrandAvatar
                 ? "font-roboto text-sm font-medium tracking-normal"
                 : "text-[10px] font-bold tracking-[0.14em] uppercase",

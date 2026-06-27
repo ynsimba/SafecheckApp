@@ -89,6 +89,13 @@ export type Dispute = {
   createdAt: string;
 };
 
+export type DisputeListItem = Dispute & {
+  displayId: number;
+  hospital: string;
+  amount: number;
+  submittedDate: string;
+};
+
 export type Admission = {
   id: string;
   date: string;

@@ -3,8 +3,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   XAxis,
   YAxis,
@@ -13,7 +11,7 @@ import { Asterisk, Building2, PlusCircle } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";
 import { cn } from "@/shared/lib/cn";
-import { brand } from "@/shared/lib/safecheckBrand";
+import { resolveChartColor } from "@/shared/lib/resolveChartColor";
 import {
   statisticsCompanyExpenses,
   statisticsFrequentDiagnostics,
@@ -69,7 +67,7 @@ function ChartCard({ title, icon, badge, badgeClassName, href, children }: Chart
 
 export function StatisticsInsightsSection() {
   const { t, locale } = useTranslation();
-  const { tick, grid } = useChartTheme();
+  const { tick, grid, colors, isDark } = useChartTheme();
   const labels = t.safecheck.statistics.insights;
 
   const maxAdmissions = Math.max(...statisticsTopHospitals.map((hospital) => hospital.admissions), 1);
@@ -85,7 +83,7 @@ export function StatisticsInsightsSection() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartCard
           title={labels.frequentDiagnostics}
-          to={statisticsChartRoutes.frequentDiagnostics}
+          href={statisticsChartRoutes.frequentDiagnostics}
           badge={labels.top8}
           badgeClassName="bg-purple-soft text-purple"
           icon={
@@ -105,24 +103,26 @@ export function StatisticsInsightsSection() {
                 axisLine={false}
                 tickLine={false}
                 tick={{ fill: tick, fontSize: 11 }}
-                hide={statisticsFrequentDiagnostics.length === 0}
+                hide
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
                 tick={{ fill: tick, fontSize: 11 }}
                 domain={[0, 1]}
-                ticks={[0, 0.25, 0.5, 0.75, 1]}
+                ticks={[0, 1]}
                 width={36}
               />
-              <Bar dataKey="value" fill={brand.navy} radius={[4, 4, 0, 0]} maxBarSize={32} />
+              {statisticsFrequentDiagnostics.length > 0 && (
+                <Bar dataKey="value" fill={colors.navy} radius={[4, 4, 0, 0]} maxBarSize={32} />
+              )}
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
 
         <ChartCard
           title={labels.companyExpenses}
-          to={statisticsChartRoutes.companyExpenses}
+          href={statisticsChartRoutes.companyExpenses}
           badge={labels.year2026}
           badgeClassName="bg-teal-soft text-teal"
           icon={
@@ -131,39 +131,23 @@ export function StatisticsInsightsSection() {
             </div>
           }
         >
-          <ResponsiveContainer width="100%" height={220}>
-            <PieChart>
-              {statisticsCompanyExpenses.length > 0 ? (
-                <Pie
-                  data={statisticsCompanyExpenses}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={52}
-                  outerRadius={78}
-                  dataKey="value"
-                  stroke="none"
-                  paddingAngle={2}
-                />
-              ) : (
-                <Pie
-                  data={[{ value: 1 }]}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={52}
-                  outerRadius={78}
-                  dataKey="value"
-                  stroke="none"
-                  fill="var(--chart-inactive)"
-                  isAnimationActive={false}
-                />
-              )}
-            </PieChart>
-          </ResponsiveContainer>
+          {statisticsCompanyExpenses.length > 0 ? (
+            <ResponsiveContainer width="100%" height={220}>
+              <BarChart data={statisticsCompanyExpenses} margin={{ top: 4, right: 8, left: -12, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="key" axisLine={false} tickLine={false} tick={{ fill: tick, fontSize: 11 }} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fill: tick, fontSize: 11 }} width={36} />
+                <Bar dataKey="value" fill={colors.lime} radius={[4, 4, 0, 0]} maxBarSize={32} />
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="min-h-[220px]" aria-hidden />
+          )}
         </ChartCard>
 
         <ChartCard
           title={labels.topHospitals}
-          to={statisticsChartRoutes.topHospitals}
+          href={statisticsChartRoutes.topHospitals}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-soft">
               <PlusCircle size={16} className="text-yellow" />
@@ -171,7 +155,7 @@ export function StatisticsInsightsSection() {
           }
         >
           <div className="space-y-5 pt-2">
-            {statisticsTopHospitals.map((hospital) => {
+            {statisticsTopHospitals.map((hospital, index) => {
               const widthPct = Math.max((hospital.admissions / maxAdmissions) * 100, 2);
 
               return (
@@ -182,10 +166,18 @@ export function StatisticsInsightsSection() {
                       {formatAdmissions(hospital.admissions)}
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-card-muted">
+                  <div
+                    className={cn(
+                      "w-full overflow-hidden rounded-full bg-card-muted",
+                      index === 0 ? "h-3" : "h-1.5",
+                    )}
+                  >
                     <div
                       className="h-full rounded-full transition-all"
-                      style={{ width: `${widthPct}%`, backgroundColor: hospital.color }}
+                      style={{
+                        width: `${widthPct}%`,
+                        backgroundColor: resolveChartColor(hospital.color, isDark),
+                      }}
                     />
                   </div>
                 </div>

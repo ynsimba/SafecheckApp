@@ -1,24 +1,22 @@
 import { useLocation } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  ChevronDown,
-  ChevronUp,
-  Download,
-  Info,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Trash2,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, Download, RotateCcw } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { inputClass, selectClass } from "../components/FormField";
-import {
-  deleteStandardDiagnosticCode,
-  exportStandardDiagnosticCodesCsv,
-  loadStandardDiagnosticCodes,
-} from "../standardDiagnosticCodesStorage";
+import { getStoredAccountType } from "../auth";
+import { loadStandardDiagnosticCodes } from "../standardDiagnosticCodesStorage";
+import { cn } from "@/shared/lib/cn";
+
+type SortKey = "code" | "label" | "type" | "description";
+
+function getDashboardHomeHref() {
+  const accountType = getStoredAccountType();
+  if (accountType === "auditor") return "/dashboard/auditor";
+  if (accountType === "hospital") return "/dashboard/hospital";
+  if (accountType === "enterprise") return "/dashboard/enterprise";
+  return "/dashboard/admin";
+}
 
 export function StandardDiagnosticCodesPage() {
   const { t } = useTranslation();
@@ -28,6 +26,8 @@ export function StandardDiagnosticCodesPage() {
   const [tableSearch, setTableSearch] = useState("");
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
+  const [sortKey, setSortKey] = useState<SortKey>("code");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [diagnostics, setDiagnostics] = useState<StandardDiagnosticCode[]>([]);
 
   useEffect(() => {
@@ -36,19 +36,27 @@ export function StandardDiagnosticCodesPage() {
 
   const filtered = useMemo(() => {
     return diagnostics.filter((item) => {
-      const haystack = `${item.code} ${item.label} ${item.type} ${item.description}`.toLowerCase();
+      const haystack =
+        `${item.code} ${item.label} ${item.type} ${item.description}`.toLowerCase();
       const byTopSearch = topSearch ? haystack.includes(topSearch.toLowerCase()) : true;
       const byTableSearch = tableSearch ? haystack.includes(tableSearch.toLowerCase()) : true;
       return byTopSearch && byTableSearch;
     });
   }, [diagnostics, topSearch, tableSearch]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const sorted = useMemo(() => {
+    const copy = [...filtered];
+    copy.sort((a, b) => {
+      const cmp = String(a[sortKey]).localeCompare(String(b[sortKey]));
+      return sortDir === "asc" ? cmp : -cmp;
+    });
+    return copy;
+  }, [filtered, sortKey, sortDir]);
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const currentPage = Math.min(page, totalPages);
-  const start = filtered.length === 0 ? 0 : (currentPage - 1) * pageSize;
-  const pageData = filtered.slice(start, start + pageSize);
-  const from = filtered.length === 0 ? 0 : start + 1;
-  const to = Math.min(start + pageSize, filtered.length);
+  const start = sorted.length === 0 ? 0 : (currentPage - 1) * pageSize;
+  const pageData = sorted.slice(start, start + pageSize);
 
   const resetFilters = () => {
     setTopSearch("");
@@ -57,46 +65,57 @@ export function StandardDiagnosticCodesPage() {
     setDiagnostics(loadStandardDiagnosticCodes());
   };
 
-  const handleDelete = (id: string) => {
-    if (!window.confirm(labels.deleteConfirm)) return;
-    setDiagnostics(deleteStandardDiagnosticCode(diagnostics, id));
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir((dir) => (dir === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortKey(key);
+    setSortDir("asc");
   };
 
   const handleExportCsv = () => {
-    exportStandardDiagnosticCodesCsv(filtered, {
-      code: labels.columns.code,
-      name: labels.columns.name,
-      type: labels.columns.type,
-      description: labels.columns.description,
-    });
+    const headers = [
+      labels.columns.code,
+      labels.columns.name,
+      labels.columns.type,
+      labels.columns.description,
+    ];
+    const rows = [
+      headers.join(","),
+      ...sorted.map((item) =>
+        [item.code, item.label, item.type, item.description]
+          .map((value) => `"${String(value).replaceAll('"', '""')}"`)
+          .join(","),
+      ),
+    ];
+    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "diagnostics-standards.csv";
+    link.click();
+    URL.revokeObjectURL(url);
   };
+
+  const columns: { key: SortKey; label: string }[] = [
+    { key: "code", label: labels.columns.code },
+    { key: "label", label: labels.columns.name },
+    { key: "type", label: labels.columns.type },
+    { key: "description", label: labels.columns.description },
+  ];
 
   const renderCell = (value: string) => value || "—";
 
   return (
     <>
       <Breadcrumbs
+        homeHref={getDashboardHomeHref()}
         items={[
-          { label: t.safecheck.nav.acts },
+          { label: t.safecheck.nav.systemSection },
           { label: labels.title },
         ]}
       />
-
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
-        <Link
-          to="/dashboard/acts/standard-diagnostics/create"
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
-        >
-          <Plus size={16} />
-          {labels.add}
-        </Link>
-      </div>
-
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-primary/20 bg-primary-soft px-4 py-3">
-        <Info size={18} className="mt-0.5 shrink-0 text-primary" />
-        <p className="text-sm leading-relaxed text-foreground">{labels.infoBanner}</p>
-      </div>
 
       <div className="theme-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -122,6 +141,7 @@ export function StandardDiagnosticCodesPage() {
               type="button"
               onClick={resetFilters}
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-card-muted"
+              aria-label={t.safecheck.reset}
             >
               <RotateCcw size={15} />
             </button>
@@ -139,7 +159,7 @@ export function StandardDiagnosticCodesPage() {
               }}
               className={selectClass}
             >
-              {[10, 25, 50].map((size) => (
+              {[10, 25, 50, 100].map((size) => (
                 <option key={size} value={size}>
                   {size}
                 </option>
@@ -161,81 +181,98 @@ export function StandardDiagnosticCodesPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[800px]">
+          <table className="safecheck-table w-full min-w-[800px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/50">
-                {Object.values(labels.columns).map((header) => (
+                {columns.map((column) => (
                   <th
-                    key={header}
+                    key={column.key}
                     className="px-4 py-3 text-left text-[11px] font-semibold tracking-wide text-muted"
                   >
-                    <span className="inline-flex items-center gap-1 uppercase">
-                      {header}
+                    <button
+                      type="button"
+                      onClick={() => toggleSort(column.key)}
+                      className="inline-flex items-center gap-1 uppercase"
+                    >
+                      {column.label}
                       <span className="flex flex-col">
-                        <ChevronUp size={10} className="-mb-1" />
-                        <ChevronDown size={10} />
+                        <ChevronUp
+                          size={10}
+                          className={cn(
+                            "-mb-1",
+                            sortKey === column.key && sortDir === "asc" && "text-primary",
+                          )}
+                        />
+                        <ChevronDown
+                          size={10}
+                          className={cn(
+                            sortKey === column.key && sortDir === "desc" && "text-primary",
+                          )}
+                        />
                       </span>
-                    </span>
+                    </button>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {pageData.map((item) => (
-                <tr key={item.id} className="border-b border-border last:border-0 hover:bg-card-muted/30">
-                  <td className="px-4 py-3 text-sm text-foreground">{item.code}</td>
-                  <td className="px-4 py-3 text-sm font-bold uppercase text-foreground">{item.label}</td>
-                  <td className="px-4 py-3 text-sm text-foreground">{item.type}</td>
-                  <td className="px-4 py-3 text-sm text-muted">{renderCell(item.description)}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-1">
-                      <Link
-                        to={`/dashboard/acts/standard-diagnostics/${item.id}/edit`}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-yellow/50 bg-yellow/10 text-yellow hover:bg-yellow-soft"
-                      >
-                        <Pencil size={13} />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(item.id)}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-pink/50 bg-pink/10 text-pink hover:bg-pink-soft"
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
+              {pageData.map((item, index) => (
+                <tr
+                  key={item.id}
+                  className={cn(
+                    "border-b border-border last:border-0 hover:bg-card-muted/30",
+                    index % 2 === 1 ? "bg-card-muted/20" : "bg-card",
+                  )}
+                >
+                  <td className="px-4 py-3 text-sm font-semibold text-pink">{item.code}</td>
+                  <td className="px-4 py-3 text-sm font-bold uppercase text-foreground">
+                    {item.label}
                   </td>
+                  <td className="px-4 py-3">
+                    <span className="inline-flex items-center rounded-md bg-teal px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+                      {item.type}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-sm text-muted">{renderCell(item.description)}</td>
                 </tr>
               ))}
+              {pageData.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="px-4 py-10 text-center text-sm text-muted">
+                    {labels.empty}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4">
-          <p className="text-sm text-muted">
-            {labels.pagination
-              .replace("{from}", String(from))
-              .replace("{to}", String(to))
-              .replace("{total}", String(filtered.length))}
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 text-sm text-muted">
+          <span>
+            {labels.pagination.showing} {sorted.length === 0 ? 0 : start + 1}{" "}
+            {labels.pagination.to} {Math.min(start + pageSize, sorted.length)}{" "}
+            {labels.pagination.of} {sorted.length} {labels.pagination.entries}
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setPage((current) => Math.max(1, current - 1))}
               disabled={currentPage === 1}
-              className="rounded-lg border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {labels.previous}
+              {labels.pagination.previous}
             </button>
             {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
               <button
                 key={pageNumber}
                 type="button"
                 onClick={() => setPage(pageNumber)}
-                className={`rounded-lg border px-3 py-1.5 text-sm ${
+                className={cn(
+                  "rounded-lg border px-3 py-1.5 text-sm transition-colors",
                   pageNumber === currentPage
-                    ? "border-primary bg-primary text-white"
-                    : "border-border text-muted-foreground hover:bg-card-muted"
-                }`}
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:bg-card-muted",
+                )}
               >
                 {pageNumber}
               </button>
@@ -244,9 +281,9 @@ export function StandardDiagnosticCodesPage() {
               type="button"
               onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
               disabled={currentPage === totalPages}
-              className="rounded-lg border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:bg-card-muted disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {labels.next}
+              {labels.pagination.next}
             </button>
           </div>
         </div>

@@ -21,7 +21,7 @@ export function WelcomeBanner({
   return (
     <Link
       to={href}
-      className="theme-card mb-6 flex items-center justify-between p-6 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
+      className="theme-card mb-4 flex flex-col gap-4 p-4 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)] sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
       <div>
         <h1 className="text-xl font-bold text-primary">
@@ -31,7 +31,7 @@ export function WelcomeBanner({
         <p className="mt-1 text-sm text-muted">{subtitle}</p>
       </div>
       {imageSrc ? (
-        <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white md:block">
+        <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-card md:block">
           <BrandImage
             src={imageSrc}
             alt={imageAlt}

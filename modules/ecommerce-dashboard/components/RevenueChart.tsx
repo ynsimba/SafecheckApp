@@ -10,7 +10,7 @@ export function RevenueChart() {
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={t.ecommerce.revenueOverview} className="col-span-2">
+    <DashboardCard title={t.ecommerce.revenueOverview} className="col-span-full md:col-span-2">
       <ResponsiveContainer width="100%" height={240}>
         <AreaChart data={revenueData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
           <defs>

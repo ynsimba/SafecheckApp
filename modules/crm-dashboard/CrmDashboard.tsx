@@ -14,7 +14,7 @@ export function CrmDashboard() {
   return (
     <>
       <PageHeader title={t.crm.pageTitle} description={t.crm.pageDescription} />
-      <div className="grid grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 md:gap-5">
         <OverallBalance />
         <ROIChart />
         <StatCardsRow />

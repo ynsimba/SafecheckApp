@@ -2,19 +2,25 @@ import { Link } from "react-router-dom";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { PieChart as PieChartIcon } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { useChartTheme } from "@/shared/hooks/useChartTheme";
+import { resolveChartColor, resolveChartData } from "@/shared/lib/resolveChartColor";
 import { adminInvoiceDistribution } from "../../data/adminDashboard";
 import { invoiceDistributionRoutes } from "../../navigation/dashboardRoutes";
 
 export function InvoiceDistributionChart() {
   const { t } = useTranslation();
+  const { isDark } = useChartTheme();
   const labels = t.safecheck.adminDashboard.invoiceDistribution.labels;
 
-  const chartData = adminInvoiceDistribution
-    .filter((item) => item.value > 0)
-    .map((item) => ({
-      ...item,
-      name: labels[item.key as keyof typeof labels],
-    }));
+  const chartData = resolveChartData(
+    adminInvoiceDistribution
+      .filter((item) => item.value > 0)
+      .map((item) => ({
+        ...item,
+        name: labels[item.key as keyof typeof labels],
+      })),
+    isDark,
+  );
 
   const total = adminInvoiceDistribution.reduce((sum, item) => sum + item.value, 0);
 
@@ -73,7 +79,10 @@ export function InvoiceDistributionChart() {
             onClick={(event) => event.stopPropagation()}
             className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
           >
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: resolveChartColor(item.color, isDark) }}
+            />
             {labels[item.key as keyof typeof labels]}
           </Link>
         ))}

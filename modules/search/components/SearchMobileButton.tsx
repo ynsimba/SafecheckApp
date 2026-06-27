@@ -14,7 +14,7 @@ export function SearchMobileButton() {
         inputRef.current?.focus();
       }}
       aria-label={t.header.search}
-      className="rhythm-icon-btn md:hidden"
+      className="rhythm-icon-btn shrink-0 lg:hidden"
     >
       <Search size={20} strokeWidth={1.75} />
     </button>

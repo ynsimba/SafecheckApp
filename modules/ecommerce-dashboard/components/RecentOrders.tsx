@@ -18,7 +18,7 @@ export function RecentOrders() {
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={t.ecommerce.recentOrders} className="col-span-2">
+    <DashboardCard title={t.ecommerce.recentOrders} className="col-span-full md:col-span-2">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>

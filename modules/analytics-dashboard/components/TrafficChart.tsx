@@ -10,7 +10,7 @@ export function TrafficChart() {
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={t.analytics.trafficOverview} className="col-span-2">
+    <DashboardCard title={t.analytics.trafficOverview} className="col-span-full md:col-span-2">
       <ResponsiveContainer width="100%" height={240}>
         <BarChart data={trafficData} barCategoryGap="20%">
           <XAxis

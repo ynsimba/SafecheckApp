@@ -35,6 +35,10 @@ export type SafecheckTranslations = {
     tagline: string;
     backToHome: string;
   };
+  startup: {
+    loading: string;
+    platform: string;
+  };
   accountType: {
     title: string;
     subtitle: string;
@@ -219,6 +223,56 @@ export type SafecheckTranslations = {
           invoice: string;
           actions: string;
         };
+      };
+    };
+    auditorBoard: {
+      pageTitle: string;
+      subtitle: string;
+      indicators: Record<
+        "invoices" | "submitted" | "review" | "approved" | "paid" | "rejected" | "validation",
+        string
+      >;
+      indicatorFooters: Record<
+        "cumulative" | "pending" | "settled" | "inProgress" | "validated" | "toFix",
+        string
+      >;
+      quickActions: Record<"toAudit" | "approved" | "rejected" | "admissions", string>;
+      invoiceDistribution: {
+        title: string;
+        labels: Record<"submitted" | "review" | "approved" | "paid" | "modify", string>;
+      };
+      productivity: {
+        title: string;
+        auditedToday: string;
+        avgAuditTime: string;
+        pendingOver48h: string;
+      };
+      filters: {
+        search: string;
+        searchPlaceholder: string;
+        hospital: string;
+        allHospitals: string;
+        company: string;
+        allCompanies: string;
+        from: string;
+        to: string;
+        reset: string;
+      };
+      submittedInvoices: {
+        title: string;
+        show: string;
+        entries: string;
+        search: string;
+        urgent: string;
+        normal: string;
+        submitted: string;
+        previous: string;
+        next: string;
+        pagination: string;
+        columns: Record<
+          "id" | "hospital" | "company" | "amount" | "submittedDate" | "delay" | "priority" | "status",
+          string
+        >;
       };
     };
   };
@@ -473,6 +527,15 @@ export type SafecheckTranslations = {
     };
     patientTypes: Record<"employee" | "beneficiary", string>;
     statuses: Record<"inProgress" | "completed" | "cancelled", string>;
+    empty: string;
+    pagination: {
+      showing: string;
+      to: string;
+      of: string;
+      entries: string;
+      previous: string;
+      next: string;
+    };
     enterpriseList: {
       pageTitle: string;
       searchPlaceholder: string;
@@ -773,6 +836,7 @@ export type SafecheckTranslations = {
     pageTitle: string;
     summary: string;
     badge: string;
+    auditBadge: string;
     keyIndicators: string;
     indicators: Record<
       "admissions" | "invoicedAmount" | "avgCost" | "companies" | "hospitals" | "employees",
@@ -793,7 +857,7 @@ export type SafecheckTranslations = {
       months12: string;
       byFrequency2026: string;
       admissionStatusLabels: Record<"pending" | "inProgress" | "completed" | "transferred", string>;
-      invoiceStatusLabels: Record<"submitted" | "underReview", string>;
+      invoiceStatusLabels: Record<"submitted" | "underReview" | "approved", string>;
     };
     insights: {
       frequentDiagnostics: string;
@@ -808,6 +872,22 @@ export type SafecheckTranslations = {
     legend: string;
   };
   acts: {
+    overview: {
+      title: string;
+      subtitle: string;
+      actsCard: {
+        title: string;
+        description: string;
+        countLabel: string;
+        link: string;
+      };
+      diagnosticsCard: {
+        title: string;
+        description: string;
+        countLabel: string;
+        link: string;
+      };
+    };
     standardCodes: {
       title: string;
       add: string;
@@ -815,6 +895,15 @@ export type SafecheckTranslations = {
       exportCsv: string;
       searchPlaceholder: string;
       deleteConfirm: string;
+      empty: string;
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
       columns: Record<"code" | "name" | "category" | "specialty" | "description" | "actions", string>;
       create: {
         title: string;
@@ -841,9 +930,15 @@ export type SafecheckTranslations = {
       exportCsv: string;
       searchPlaceholder: string;
       deleteConfirm: string;
-      pagination: string;
-      previous: string;
-      next: string;
+      empty: string;
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
       columns: Record<"code" | "name" | "type" | "description" | "actions", string>;
       create: {
         title: string;
@@ -963,9 +1058,70 @@ export type SafecheckTranslations = {
     };
   };
   system: {
-    backup: { description: string };
-    logs: { description: string };
-    cache: { description: string };
+    backup: {
+      description: string;
+      createDescription: string;
+      restoreDescription: string;
+      exportInstruction: string;
+      exportButton: string;
+      exportSuccess: string;
+      importInstruction: string;
+      chooseFile: string;
+      noFileSelected: string;
+      importButton: string;
+      importSuccess: string;
+      importInvalidFile: string;
+    };
+    logs: {
+      description: string;
+      breadcrumb: string;
+      historyTitle: string;
+      columns: {
+        id: string;
+        date: string;
+        user: string;
+        action: string;
+      };
+    };
+    cache: {
+      description: string;
+      clearAll: string;
+      clearAllSuccess: string;
+      cleanExpiredSuccess: string;
+      clearOpcacheSuccess: string;
+      disableCacheSuccess: string;
+      stats: {
+        totalEntries: string;
+        validEntries: string;
+        expiredEntries: string;
+        totalSize: string;
+        usagePercent: string;
+      };
+      spaceUsage: {
+        title: string;
+      };
+      quickActions: {
+        title: string;
+        cleanExpired: string;
+        clearOpcache: string;
+        disableCache: string;
+      };
+      entries: {
+        title: string;
+        columns: {
+          key: string;
+          size: string;
+          created: string;
+          expires: string;
+          ttl: string;
+          status: string;
+          actions: string;
+        };
+        expired: string;
+        deleteSuccess: string;
+        empty: string;
+      };
+    };
   };
   disputes: {
     title: string;
@@ -976,19 +1132,44 @@ export type SafecheckTranslations = {
     processedPlaceholder: string;
     createForm: {
       backToList: string;
+      back: string;
+      infoBanner: string;
     };
     list: {
       pageTitle: string;
       createButton: string;
+      searchPlaceholder: string;
+      exportCsv: string;
       allStatuses: string;
       empty: string;
+      emptyRegistered: string;
       statuses: Record<"inProgress" | "resolved" | "rejected" | "closed", string>;
+      columns: Record<
+        "id" | "date" | "hospital" | "company" | "amount" | "status" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+    };
+    inProgress: {
+      cardTitle: string;
+      emptySuccess: string;
+      viewAll: string;
     };
     fields: {
       invoice: string;
       invoicePlaceholder: string;
-      title: string;
+      invoiceHint: string;
       description: string;
+      descriptionPlaceholder: string;
+      descriptionHelpIntro: string;
+      descriptionHelpBullets: {
+        problem: string;
+        amounts: string;
+        documents: string;
+        other: string;
+      };
     };
   };
   invoices: {
@@ -1049,10 +1230,21 @@ export type SafecheckTranslations = {
         "inReview" | "submitted" | "pendingAudit" | "approved" | "rejected",
         string
       >;
-      columns: Record<string, string>;
+      columns: Record<
+        "id" | "date" | "hospital" | "company" | "amount" | "status" | "actions",
+        string
+      >;
       actions: {
         view: string;
         edit: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
       };
     };
     enterpriseAll: {
@@ -1156,29 +1348,63 @@ export type SafecheckTranslations = {
     approved: {
       title: string;
       searchPlaceholder: string;
-      exportExcel: string;
-      exportPdf: string;
-      download: string;
+      exportCsv: string;
       empty: string;
       status: string;
-      columns: Record<string, string>;
+      columns: Record<
+        "id" | "date" | "hospital" | "company" | "amount" | "status" | "actions",
+        string
+      >;
       actions: {
         view: string;
-        edit: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
       };
     };
     rejected: {
       title: string;
       searchPlaceholder: string;
-      exportExcel: string;
-      exportPdf: string;
-      download: string;
+      exportCsv: string;
       empty: string;
       status: string;
-      columns: Record<string, string>;
+      columns: Record<
+        "id" | "date" | "hospital" | "company" | "amount" | "status" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+    };
+    audited: {
+      title: string;
+      searchPlaceholder: string;
+      allStatuses: string;
+      download: string;
+      empty: string;
+      statusApproved: string;
+      statusRejected: string;
+      actsDiagnostics: string;
+      columns: Record<
+        "id" | "hospital" | "company" | "invoice" | "status" | "actions",
+        string
+      >;
       actions: {
         view: string;
         edit: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
       };
     };
     list: {
