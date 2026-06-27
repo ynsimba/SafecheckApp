@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
   Area,
   AreaChart,
@@ -72,7 +69,7 @@ function ChartCard({ title, icon, badge, badgeClassName, href, children }: Chart
   if (href) {
     return (
       <Link
-        href={href}
+        to={href}
         className="theme-card block p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
       >
         {content}
@@ -171,7 +168,7 @@ export function StatisticsTrendsSection() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ChartCard
           title={labels.monthlyAdmissions}
-          href={statisticsChartRoutes.monthlyAdmissions}
+          to={statisticsChartRoutes.monthlyAdmissions}
           badge={labels.last12Months}
           badgeClassName="bg-purple-soft text-purple"
           icon={
@@ -222,7 +219,7 @@ export function StatisticsTrendsSection() {
 
         <ChartCard
           title={labels.monthlyInvoiced}
-          href={statisticsChartRoutes.monthlyInvoiced}
+          to={statisticsChartRoutes.monthlyInvoiced}
           badge={labels.months12}
           badgeClassName="bg-teal-soft text-teal"
           icon={
@@ -262,7 +259,7 @@ export function StatisticsTrendsSection() {
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartCard
           title={labels.admissionStatuses}
-          href={statisticsChartRoutes.admissionStatuses}
+          to={statisticsChartRoutes.admissionStatuses}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-soft">
               <Clock size={16} className="text-yellow" />
@@ -274,7 +271,7 @@ export function StatisticsTrendsSection() {
 
         <ChartCard
           title={labels.invoiceStatuses}
-          href={statisticsChartRoutes.invoiceStatuses}
+          to={statisticsChartRoutes.invoiceStatuses}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-soft">
               <Crosshair size={16} className="text-primary" />
@@ -286,7 +283,7 @@ export function StatisticsTrendsSection() {
 
         <ChartCard
           title={labels.topMedicalActs}
-          href={statisticsChartRoutes.topMedicalActs}
+          to={statisticsChartRoutes.topMedicalActs}
           badge={labels.byFrequency2026}
           badgeClassName="bg-pink-soft text-pink"
           icon={

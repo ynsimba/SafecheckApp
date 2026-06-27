@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Building2, Users, UserCheck, Package } from "lucide-react";
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
@@ -28,7 +26,7 @@ export function PlatformMetricsWidget() {
           return (
             <Link
               key={metric.key}
-              href={platformMetricRoutes[metric.key] ?? "/dashboard/admin"}
+              to={platformMetricRoutes[metric.key] ?? "/dashboard/admin"}
               className="hover-zoom block rounded-xl border border-border bg-card-muted/50 p-4 transition-all hover:border-accent/40 hover:bg-card-muted/80"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft">

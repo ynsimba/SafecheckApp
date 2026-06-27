@@ -1,5 +1,3 @@
-"use client";
-
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { CreditCard } from "lucide-react";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";

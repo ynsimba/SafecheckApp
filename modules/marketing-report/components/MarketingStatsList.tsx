@@ -1,4 +1,3 @@
-import type { MarketingStat } from "../types";
 
 type MarketingStatsListProps = {
   stats: MarketingStat[];

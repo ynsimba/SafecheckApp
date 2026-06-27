@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import {
   ChevronDown,
@@ -21,7 +19,6 @@ import {
   invoiceHospitalFilterOptions,
   invoices,
 } from "../data";
-import type { Invoice, InvoiceStatus } from "../types";
 
 export type InvoiceListVariant = "all" | "pending" | "approved" | "rejected";
 

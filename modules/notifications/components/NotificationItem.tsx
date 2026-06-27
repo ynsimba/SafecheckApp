@@ -1,12 +1,9 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useNotifications } from "../NotificationProvider";
 import { formatNotificationTime } from "../utils";
 import { notificationTypeConfig } from "./notificationConfig";
-import type { Notification } from "../types";
 
 type NotificationItemProps = {
   notification: Notification;
@@ -14,7 +11,7 @@ type NotificationItemProps = {
 
 export function NotificationItem({ notification }: NotificationItemProps) {
   const { t, locale } = useTranslation();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { markAsRead, removeNotification, closePanel } = useNotifications();
   const content = t.notifications.items[notification.itemKey];
   const { icon: Icon, bg, color } = notificationTypeConfig[notification.type];
@@ -23,7 +20,7 @@ export function NotificationItem({ notification }: NotificationItemProps) {
     if (!notification.read) markAsRead(notification.id);
     if (notification.href) {
       closePanel();
-      router.push(notification.href);
+      navigate(notification.href);
     }
   };
 

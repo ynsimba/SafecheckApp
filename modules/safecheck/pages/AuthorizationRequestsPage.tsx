@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   CheckCircle,
   ChevronDown,
@@ -27,7 +25,6 @@ import {
   authorizationRequestUrgencyOptions,
   authorizationRequests,
 } from "../data";
-import type { AuthorizationRequest } from "../types";
 import { cn } from "@/shared/lib/cn";
 import { authorizationSummaryRoutes } from "../navigation/dashboardRoutes";
 
@@ -193,7 +190,7 @@ export function AuthorizationRequestsPage() {
         {summaryCards.map((card) => (
           <Link
             key={card.label}
-            href={authorizationSummaryRoutes[card.id as keyof typeof authorizationSummaryRoutes]}
+            to={authorizationSummaryRoutes[card.id as keyof typeof authorizationSummaryRoutes]}
             className={cn(
               "theme-card p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]",
               card.bg,

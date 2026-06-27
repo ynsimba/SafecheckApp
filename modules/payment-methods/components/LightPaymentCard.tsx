@@ -1,8 +1,5 @@
-"use client";
-
 import { useState } from "react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { PaymentCard } from "../types";
 
 type LightPaymentCardProps = {
   card: PaymentCard;

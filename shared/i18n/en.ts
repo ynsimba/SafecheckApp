@@ -1,4 +1,3 @@
-import type { Translations } from "./types";
 import { safecheckEn } from "./safecheck/en";
 
 export const en: Translations = {

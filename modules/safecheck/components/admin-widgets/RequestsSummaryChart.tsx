@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
@@ -18,7 +16,7 @@ export function RequestsSummaryChart() {
   const total = data.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <Link href="/dashboard/requests">
+    <Link to="/dashboard/requests">
       <DashboardCard title={t.safecheck.adminDashboard.requestsOverview} className="transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]">
       <div className="flex flex-col items-center gap-2">
         <p className="text-3xl font-bold text-foreground">{total}</p>

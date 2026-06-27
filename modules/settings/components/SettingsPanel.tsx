@@ -1,13 +1,9 @@
-"use client";
-
 import { useEffect } from "react";
 import { X, Sun, Moon, Monitor, Globe, PanelLeft } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { Locale } from "@/shared/i18n";
 import { cn } from "@/shared/lib/cn";
 import { useSettings } from "../SettingsProvider";
-import type { ThemePreference } from "../types";
 
 const themeOptions: { value: ThemePreference; icon: typeof Sun }[] = [
   { value: "light", icon: Sun },

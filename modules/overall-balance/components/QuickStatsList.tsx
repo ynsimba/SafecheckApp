@@ -1,5 +1,4 @@
 import { ShoppingBag, DollarSign, Users, Wallet } from "lucide-react";
-import type { QuickStat } from "../types";
 
 const iconMap = {
   "shopping-bag": ShoppingBag,

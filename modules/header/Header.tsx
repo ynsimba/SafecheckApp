@@ -1,5 +1,3 @@
-"use client";
-
 import { FullscreenToggle } from "./components/FullscreenToggle";
 import { HeaderSettingsMenu } from "./components/HeaderSettingsMenu";
 import { NotificationBell } from "@/modules/notifications";

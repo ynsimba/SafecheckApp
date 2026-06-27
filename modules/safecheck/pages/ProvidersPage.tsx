@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ChevronUp,
@@ -94,7 +92,7 @@ export function ProvidersPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{t.safecheck.providers.listTitle}</h1>
         <Link
-          href="/dashboard/providers/create"
+          to="/dashboard/providers/create"
           className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
         >
           <Plus size={16} />

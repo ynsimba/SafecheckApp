@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -107,7 +105,7 @@ export function CreatePackagePage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/packages"
+          to="/dashboard/packages"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />
@@ -320,7 +318,7 @@ export function CreatePackagePage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
           {step === 0 ? (
             <Link
-              href="/dashboard/packages"
+              to="/dashboard/packages"
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-card-muted"
             >
               <ChevronLeft size={16} />

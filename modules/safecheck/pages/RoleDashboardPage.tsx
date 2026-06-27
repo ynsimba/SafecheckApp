@@ -1,11 +1,18 @@
-"use client";
-
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { WelcomeBanner } from "../components/WelcomeBanner";
 import { StatCard } from "../components/StatCard";
-import { hospitalBrand } from "../branding";
+import { hospitalBrand, enterpriseBrand } from "../branding";
 import { getRoleStatRoute } from "../navigation/dashboardRoutes";
-import type { DashboardStat } from "../types";
+
+const roleBrand = {
+  hospital: hospitalBrand,
+  enterprise: enterpriseBrand,
+} as const;
+
+const roleDashboardHref = {
+  hospital: "/dashboard/hospital",
+  enterprise: "/dashboard/enterprise",
+} as const;
 
 type RoleDashboardPageProps = {
   welcomeTitle: string;
@@ -17,15 +24,21 @@ export function RoleDashboardPage({ welcomeTitle, stats, statLabelPrefix }: Role
   const { t } = useTranslation();
   const statLabels = t.safecheck.dashboard.stats[statLabelPrefix];
 
+  const brand = statLabelPrefix in roleBrand ? roleBrand[statLabelPrefix as keyof typeof roleBrand] : null;
+
   return (
     <>
       <WelcomeBanner
         title={welcomeTitle}
         subtitle={t.safecheck.dashboard.welcome}
-        imageSrc={statLabelPrefix === "hospital" ? hospitalBrand.logo : undefined}
-        imageAlt={hospitalBrand.alt}
-        emoji={statLabelPrefix === "hospital" ? "" : undefined}
-        href={statLabelPrefix === "hospital" ? "/dashboard/hospital" : "/dashboard/statistics"}
+        imageSrc={brand?.logo}
+        imageAlt={brand?.alt ?? ""}
+        emoji={brand ? "" : undefined}
+        to={
+          statLabelPrefix in roleDashboardHref
+            ? roleDashboardHref[statLabelPrefix as keyof typeof roleDashboardHref]
+            : "/dashboard/statistics"
+        }
       />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
@@ -33,7 +46,7 @@ export function RoleDashboardPage({ welcomeTitle, stats, statLabelPrefix }: Role
             key={stat.id}
             stat={stat}
             label={statLabels[stat.labelKey as keyof typeof statLabels]}
-            href={getRoleStatRoute(statLabelPrefix, stat.id)}
+            to={getRoleStatRoute(statLabelPrefix, stat.id)}
           />
         ))}
       </div>

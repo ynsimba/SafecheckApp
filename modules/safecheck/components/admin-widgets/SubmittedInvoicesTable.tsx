@@ -1,7 +1,5 @@
-"use client";
-
+import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown, Download } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useToast } from "@/shared/providers/ToastProvider";
@@ -20,7 +18,7 @@ function formatAmount(value: number) {
 export function SubmittedInvoicesTable() {
   const { t } = useTranslation();
   const { showToast } = useToast();
-  const router = useRouter();
+  const navigate = useNavigate();
   const labels = t.safecheck.adminDashboard.submittedInvoices;
   const [search, setSearch] = useState("");
   const [pageSize, setPageSize] = useState(10);
@@ -135,7 +133,7 @@ export function SubmittedInvoicesTable() {
             {pageData.map((row, index) => (
               <tr
                 key={row.id}
-                onClick={() => router.push("/dashboard/invoices/pending")}
+                onClick={() => navigate("/dashboard/invoices/pending")}
                 className={`cursor-pointer border-b border-border last:border-0 hover:bg-primary-soft/30 ${
                   index % 2 === 0 ? "bg-card" : "bg-card-muted/30"
                 }`}

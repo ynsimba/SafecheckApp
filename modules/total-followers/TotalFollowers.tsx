@@ -1,5 +1,3 @@
-"use client";
-
 import { BarChart, Bar, ResponsiveContainer } from "recharts";
 import { Users } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";

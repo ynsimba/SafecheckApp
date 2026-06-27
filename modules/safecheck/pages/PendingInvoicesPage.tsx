@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ChevronUp,
@@ -22,7 +20,6 @@ import {
   pendingAuditHospitalFilterOptions,
   pendingAuditStatusFilterOptions,
 } from "../data";
-import type { InvoiceReviewStatus } from "../types";
 
 export function PendingInvoicesPage() {
   const { t } = useTranslation();
@@ -144,7 +141,7 @@ export function PendingInvoicesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/invoices/submit"
+          to="/dashboard/invoices/submit"
           className="inline-flex items-center gap-2 rounded-lg bg-purple px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-purple/90"
         >
           <Plus size={16} />

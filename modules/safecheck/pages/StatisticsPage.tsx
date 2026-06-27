@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   BarChart3,
   Building2,
@@ -75,7 +73,7 @@ export function StatisticsPage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Breadcrumbs items={[{ label: t.safecheck.nav.statistics }]} />
         <Link
-          href="/dashboard/admin"
+          to="/dashboard/admin"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-card-muted"
         >
           <LayoutGrid size={16} />
@@ -119,7 +117,7 @@ export function StatisticsPage() {
             return (
               <Link
                 key={indicator.id}
-                href={statisticsIndicatorRoutes[indicator.id] ?? "/dashboard/statistics"}
+                to={statisticsIndicatorRoutes[indicator.id] ?? "/dashboard/statistics"}
                 className="theme-card flex items-center gap-4 p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
               >
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft">

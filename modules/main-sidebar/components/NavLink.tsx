@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import {
   Home,
@@ -17,13 +15,13 @@ import {
   Search,
   AlertCircle,
   ChevronDown,
+  MessageCircle,
+  MessageCircleWarning,
 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useSidebar } from "@/modules/dashboard-shell/SidebarProvider";
 import { cn } from "@/shared/lib/cn";
 import { useNavActive } from "../useNavActive";
-import type { IconName, NavChild, NavItem } from "../types";
-import type { SafecheckNavKey } from "@/shared/i18n/safecheck/en";
 
 const iconMap = {
   home: Home,
@@ -40,6 +38,8 @@ const iconMap = {
   search: Search,
   "alert-circle": AlertCircle,
   "file-plus": FileText,
+  "message-circle": MessageCircle,
+  "message-alert": MessageCircleWarning,
 } satisfies Record<IconName, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>>;
 
 const navItemClass = (active: boolean) =>
@@ -63,7 +63,7 @@ function NavChildLink({ child }: { child: NavChild }) {
 
   return (
     <Link
-      href={child.href}
+      to={child.href}
       onClick={() => {
         if (window.innerWidth < 1024) close();
       }}
@@ -124,7 +124,7 @@ export function NavLink({ item }: NavLinkProps) {
 
   return (
     <Link
-      href={href!}
+      to={href!}
       onClick={() => {
         if (window.innerWidth < 1024) close();
       }}

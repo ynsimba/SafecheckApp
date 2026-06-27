@@ -1,18 +1,16 @@
-"use client";
-
+import { useLocation } from "react-router-dom";
 import { useMemo } from "react";
-import { usePathname } from "next/navigation";
-import { mainSidebarConfig } from "./data";
+import { useSidebarConfig } from "./SidebarConfigContext";
 import {
   flattenNavEntries,
   isNavEntryActive,
   isParentActive,
 } from "./navActive";
-import type { NavItem } from "./types";
 
 export function useNavActive() {
-  const pathname = usePathname();
-  const entries = useMemo(() => flattenNavEntries(mainSidebarConfig), []);
+  const { pathname } = useLocation();
+  const config = useSidebarConfig();
+  const entries = useMemo(() => flattenNavEntries(config), [config]);
 
   return {
     isEntryActive: (id: string, href: string) =>

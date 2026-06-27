@@ -4,6 +4,7 @@ export type TableColumn<T> = {
   key: string;
   header: string;
   sortable?: boolean;
+  sortValue?: (row: T) => string | number;
   render: (row: T) => React.ReactNode;
 };
 
@@ -63,8 +64,29 @@ export type Beneficiary = {
   gender: string;
   employee: string;
   matricule: string;
+  companyMatricule?: string;
   company: string;
   status: "active" | "inactive";
+};
+
+export type AdmissionPatientCandidate = {
+  id: string;
+  name: string;
+  systemId: string;
+  type: "employee" | "beneficiary";
+  company: string;
+  subtitle?: string;
+};
+
+export type DisputeStatus = "inProgress" | "resolved" | "rejected" | "closed";
+
+export type Dispute = {
+  id: string;
+  reference: string;
+  invoice: string;
+  company: string;
+  status: DisputeStatus;
+  createdAt: string;
 };
 
 export type Admission = {
@@ -77,6 +99,7 @@ export type Admission = {
   hospital: string;
   company: string;
   status: "inProgress" | "completed" | "cancelled";
+  motif?: string;
 };
 
 export type Package = {
@@ -151,6 +174,23 @@ export type HospitalAct = {
   status: "active" | "inactive";
 };
 
+export type ProviderMedicalActCareType =
+  | "pharmacy"
+  | "nursing"
+  | "surgery"
+  | "consultation"
+  | "imagingLab";
+
+export type ProviderMedicalAct = {
+  id: string;
+  code: string;
+  label: string;
+  careType: ProviderMedicalActCareType;
+  costUsd: number;
+  createdAt: string;
+  pendingValidation?: boolean;
+};
+
 export type CategoryValidationFilter =
   | "toValidate"
   | "classified"
@@ -220,4 +260,69 @@ export type Invoice = {
   createdAt: string;
   fileName: string;
   urgent: boolean;
+};
+
+export type InvoiceMedicalAct = {
+  id: string;
+  code: string;
+  label: string;
+  cost: number;
+  date: string;
+};
+
+export type EnterpriseInvoiceDetail = {
+  displayId: number;
+  patientEmployee: string | null;
+  company: string;
+  hospital: string;
+  treatmentType: "forfaitaire" | "standard";
+  invoiceNature: "forfait_mensuel" | "classique";
+  providerReference: string;
+  periodStart: string;
+  periodEnd: string;
+  submissionNotes: string;
+  medicalActs: InvoiceMedicalAct[];
+  totalAmount: number;
+  coveredAmount: number;
+  submittedAt: string;
+  status: Extract<InvoiceDisplayStatus, "submitted" | "inReview" | "approved">;
+  fileName: string;
+};
+
+export type MessageSender = "me" | "them";
+
+export type ChatMessage = {
+  id: string;
+  threadId: string;
+  sender: MessageSender;
+  content: string;
+  time: string;
+  date: string;
+};
+
+export type MessageThread = {
+  id: string;
+  name: string;
+  subtitle: string;
+  avatar?: string;
+  avatarFallback: string;
+  lastMessage: string;
+  lastMessageAt: string;
+  lastMessageDate: string;
+  unreadCount: number;
+  online?: boolean;
+};
+
+export type EnterpriseUserProfile = {
+  photo: string;
+  username: string;
+  email: string;
+  companyName: string;
+  shortName: string;
+  address: string;
+  phone: string;
+};
+
+export type EnterpriseCompanyProfile = {
+  name: string;
 };

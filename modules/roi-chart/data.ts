@@ -1,4 +1,3 @@
-import type { ROIConfig } from "./types";
 
 export const roiChartConfig: ROIConfig = {
   title: "Return On Investment",

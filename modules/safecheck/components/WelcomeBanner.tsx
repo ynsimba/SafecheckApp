@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "react-router-dom";
+import { BrandImage } from "@/shared/ui/BrandImage";
 
 type WelcomeBannerProps = {
   title: string;
@@ -20,7 +20,7 @@ export function WelcomeBanner({
 }: WelcomeBannerProps) {
   return (
     <Link
-      href={href}
+      to={href}
       className="theme-card mb-6 flex items-center justify-between p-6 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
     >
       <div>
@@ -31,8 +31,13 @@ export function WelcomeBanner({
         <p className="mt-1 text-sm text-muted">{subtitle}</p>
       </div>
       {imageSrc ? (
-        <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-primary-soft md:block">
-          <Image src={imageSrc} alt={imageAlt} fill className="object-contain p-2" />
+        <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-white md:block">
+          <BrandImage
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            className="object-contain object-center p-2"
+          />
         </div>
       ) : (
         <div className="hidden h-24 w-40 items-center justify-center rounded-xl bg-primary-soft text-5xl md:flex">

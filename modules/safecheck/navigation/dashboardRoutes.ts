@@ -1,4 +1,3 @@
-import type { AccountType } from "../auth";
 
 export const adminIndicatorRoutes = {
   totalInvoices: "/dashboard/invoices",

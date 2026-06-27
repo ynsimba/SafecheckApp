@@ -1,5 +1,5 @@
-import { ApprovedInvoicesPage } from "@/modules/safecheck";
+import { ApprovedInvoicesPageRouter } from "@/modules/safecheck/pages/ApprovedInvoicesPageRouter";
 
 export default function ApprovedInvoicesRoute() {
-  return <ApprovedInvoicesPage />;
+  return <ApprovedInvoicesPageRouter />;
 }

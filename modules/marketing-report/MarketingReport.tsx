@@ -1,5 +1,3 @@
-"use client";
-
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { Search, RotateCcw } from "lucide-react";
 import { CardShell } from "@/shared/ui/CardShell";

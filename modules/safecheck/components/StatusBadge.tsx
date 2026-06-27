@@ -1,4 +1,3 @@
-import type { BadgeVariant } from "../types";
 import { cn } from "@/shared/lib/cn";
 
 const variants: Record<BadgeVariant, string> = {

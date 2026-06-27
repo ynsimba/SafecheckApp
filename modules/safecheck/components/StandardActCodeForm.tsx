@@ -1,13 +1,9 @@
-"use client";
-
-import type { FormEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FileCode2, Save, Tag, Text, X } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { FormField, inputClass, selectClass, textareaClass } from "../components/FormField";
 import { standardActCategoryOptions } from "../data";
-import type { StandardActCode } from "../types";
 
 type StandardActCodeFormProps = {
   labels: {
@@ -28,7 +24,7 @@ export function StandardActCodeForm({
   onSubmit,
 }: StandardActCodeFormProps) {
   const { t } = useTranslation();
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -40,7 +36,7 @@ export function StandardActCodeForm({
       specialty: String(formData.get("specialty") ?? "").trim(),
       description: String(formData.get("description") ?? "").trim(),
     });
-    router.push("/dashboard/acts/standard-codes");
+    navigate("/dashboard/acts/standard-codes");
   };
 
   return (
@@ -112,7 +108,7 @@ export function StandardActCodeForm({
       <div className="mt-8 border-t border-border pt-6">
         <div className="flex flex-wrap items-center justify-end gap-3">
           <Link
-            href={cancelHref}
+            to={cancelHref}
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
           >
             <X size={14} />

@@ -1,5 +1,5 @@
-import { HospitalActsPage } from "@/modules/safecheck";
+import { HospitalActsPageRouter } from "@/modules/safecheck/pages/HospitalActsPageRouter";
 
 export default function HospitalActsRoute() {
-  return <HospitalActsPage />;
+  return <HospitalActsPageRouter />;
 }

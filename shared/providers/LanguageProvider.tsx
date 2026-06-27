@@ -1,7 +1,5 @@
-"use client";
-
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { translations, type Locale, type Translations } from "@/shared/i18n";
+import { translations, Locale,  Translations } from "@/shared/i18n";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -10,21 +8,23 @@ type LanguageContextValue = {
 };
 
 const LanguageContext = createContext<LanguageContextValue>({
-  locale: "en",
+  locale: "fr",
   setLocale: () => {},
-  t: translations.en,
+  t: translations.fr,
 });
 
 const STORAGE_KEY = "dashboard-locale";
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("fr");
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
     if (saved === "en" || saved === "fr") {
       setLocaleState(saved);
       document.documentElement.lang = saved;
+    } else {
+      document.documentElement.lang = "fr";
     }
   }, []);
 

@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, FileText, Calendar } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -96,7 +94,7 @@ export function GlobalInvoicePage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
           <Link
-            href="/dashboard/admin"
+            to="/dashboard/admin"
             className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground hover:bg-card-muted"
           >
             <ArrowLeft size={16} />

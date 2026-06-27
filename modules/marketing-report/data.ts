@@ -1,5 +1,4 @@
 import { Search, RotateCcw } from "lucide-react";
-import type { MarketingReportConfig } from "./types";
 
 export const marketingReportConfig: MarketingReportConfig = {
   title: "Marketing Report",

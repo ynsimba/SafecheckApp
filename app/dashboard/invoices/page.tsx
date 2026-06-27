@@ -1,5 +1,5 @@
-import { AllInvoicesPage } from "@/modules/safecheck";
+import { InvoicesPageRouter } from "@/modules/safecheck/pages/InvoicesPageRouter";
 
 export default function AllInvoicesRoute() {
-  return <AllInvoicesPage />;
+  return <InvoicesPageRouter />;
 }

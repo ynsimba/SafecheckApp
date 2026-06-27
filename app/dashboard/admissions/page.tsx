@@ -1,5 +1,5 @@
-import { AdmissionsPage } from "@/modules/safecheck";
+import { AdmissionsPageRouter } from "@/modules/safecheck/pages/AdmissionsPageRouter";
 
 export default function AdmissionsRoute() {
-  return <AdmissionsPage />;
+  return <AdmissionsPageRouter />;
 }

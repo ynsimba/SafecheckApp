@@ -1,12 +1,10 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useToast } from "@/shared/providers/ToastProvider";
 import { exportCsv } from "@/shared/lib/exportCsv";
 
 export function usePageActions() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const { t } = useTranslation();
 
@@ -22,10 +20,6 @@ export function usePageActions() {
 
   const notifyDeleted = () => {
     showToast(t.actions.deleted);
-  };
-
-  const navigate = (href: string) => {
-    router.push(href);
   };
 
   return { exportTable, printPage, notifyDeleted, navigate, showToast };

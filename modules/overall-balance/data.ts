@@ -1,4 +1,3 @@
-import type { OverallBalanceConfig } from "./types";
 
 export const overallBalanceConfig: OverallBalanceConfig = {
   title: "Overall Balance",

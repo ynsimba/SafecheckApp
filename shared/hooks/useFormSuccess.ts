@@ -1,14 +1,12 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useToast } from "@/shared/providers/ToastProvider";
 
 export function useFormSuccess() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { showToast } = useToast();
 
   return (href: string, message: string) => {
     showToast(message);
-    router.push(href);
+    navigate(href);
   };
 }

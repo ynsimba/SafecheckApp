@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import { AlertTriangle, Check, Download, UserRound } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
@@ -13,7 +11,6 @@ import {
   categoryValidations,
 } from "../data";
 import { CategoryActionSelect } from "../components/CategoryActionSelect";
-import type { CategoryValidation, CategoryValidationFilter } from "../types";
 import { cn } from "@/shared/lib/cn";
 
 const summaryStyles: Record<

@@ -1,5 +1,3 @@
-"use client";
-
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { EcommerceStatsRow } from "./components/EcommerceStatsRow";

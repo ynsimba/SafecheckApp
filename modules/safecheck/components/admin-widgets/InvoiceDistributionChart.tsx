@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { PieChart as PieChartIcon } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
@@ -22,7 +20,7 @@ export function InvoiceDistributionChart() {
 
   return (
     <Link
-      href="/dashboard/invoices"
+      to="/dashboard/invoices"
       className="theme-card block p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
     >
       <div className="flex items-center justify-between">
@@ -71,7 +69,7 @@ export function InvoiceDistributionChart() {
         {adminInvoiceDistribution.map((item) => (
           <Link
             key={item.key}
-            href={invoiceDistributionRoutes[item.key as keyof typeof invoiceDistributionRoutes]}
+            to={invoiceDistributionRoutes[item.key as keyof typeof invoiceDistributionRoutes]}
             onClick={(event) => event.stopPropagation()}
             className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
           >

@@ -1,5 +1,3 @@
-"use client";
-
 type ChartTooltipProps = {
   active?: boolean;
   payload?: Array<{ name?: string; value?: number; color?: string }>;

@@ -1,5 +1,3 @@
-"use client";
-
 import { LineChart, Line, ResponsiveContainer } from "recharts";
 import { Wallet } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";

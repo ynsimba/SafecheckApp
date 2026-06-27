@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   BarChart,
   Bar,
@@ -27,7 +25,7 @@ export function InvoiceStatusChart() {
   }));
 
   return (
-    <Link href="/dashboard/invoices">
+    <Link to="/dashboard/invoices">
       <DashboardCard title={t.safecheck.adminDashboard.invoiceOverview} className="transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]">
       <ResponsiveContainer width="100%" height={260}>
         <BarChart data={data} layout="vertical" margin={{ top: 4, right: 8, left: 4, bottom: 0 }}>

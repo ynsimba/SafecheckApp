@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-roboto: "Roboto", system-ui, sans-serif;
+
+  /* Charte Safecheck */
+  --brand-lime: #b8e417;
+  --brand-navy: #284380;
+  --brand-white: #ffffff;
+  --brand-black: #000000;
+
+  --background: #eef1f8;
+  --foreground: #284380;
+  --card: #ffffff;
+  --card-muted: #f5f7fc;
+  --border: #e2e8f3;
+  --muted: #7a8fae;
+  --muted-foreground: #4a6085;
+
+  --primary: #284380;
+  --primary-soft: #e9eef6;
+  --primary-foreground: #ffffff;
+
+  --accent: #b8e417;
+  --accent-soft: #f3f9d9;
+  --accent-foreground: #000000;
+
+  --sidebar-bg: #284380;
+  --sidebar-fg: #ffffff;
+  --sidebar-muted: rgba(255, 255, 255, 0.55);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+
+  --pink: #284380;
+  --pink-soft: #e9eef6;
+  --pink-icon: #d4deed;
+  --purple: #284380;
+  --purple-soft: #e9eef6;
+  --purple-icon: #d4deed;
+  --teal: #284380;
+  --teal-soft: #e9eef6;
+  --teal-icon: #d4deed;
+  --yellow: #b8e417;
+  --yellow-soft: #f3f9d9;
+  --green: #b8e417;
+  --danger: #000000;
+  --danger-soft: #f2f2f2;
+  --toggle-bg: #f5f7fc;
+  --chart-inactive: #e9eef6;
+  --chart-grid: #dce3ef;
+  --shadow: 0 20px 50px rgba(40, 67, 128, 0.12);
+  --shadow-sm: 0 8px 24px rgba(40, 67, 128, 0.08);
+  --shadow-card: 0 12px 40px rgba(40, 67, 128, 0.1);
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #e2e8f3;
+  --sidebar-width: 260px;
+  --radius-card: 1.5rem;
+}
+
+.dark {
+  --background: #0a0f1a;
+  --foreground: #ffffff;
+  --card: #1a2f55;
+  --card-muted: #142647;
+  --border: #284380;
+  --muted: #8fa4c4;
+  --muted-foreground: #b8c5db;
+
+  --primary: #b8e417;
+  --primary-soft: #1e2a12;
+  --primary-foreground: #000000;
+
+  --accent: #b8e417;
+  --accent-soft: #1e2a12;
+  --accent-foreground: #000000;
+
+  --sidebar-bg: #000000;
+  --sidebar-fg: #ffffff;
+  --sidebar-muted: rgba(255, 255, 255, 0.55);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+
+  --pink-soft: #142647;
+  --pink-icon: #1a2f55;
+  --purple-soft: #142647;
+  --purple-icon: #1a2f55;
+  --teal-soft: #142647;
+  --teal-icon: #1a2f55;
+  --yellow-soft: #1e2a12;
+  --danger-soft: #1a1a1a;
+  --toggle-bg: #1a2f55;
+  --chart-inactive: #284380;
+  --chart-grid: #4a6baa;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --tooltip-bg: #1a2f55;
+  --tooltip-border: #284380;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-muted: var(--card-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-icon: var(--pink-icon);
+  --color-purple: var(--purple);
+  --color-purple-soft: var(--purple-soft);
+  --color-purple-icon: var(--purple-icon);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-icon: var(--teal-icon);
+  --color-yellow: var(--yellow);
+  --color-yellow-soft: var(--yellow-soft);
+  --color-green: var(--green);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-toggle-bg: var(--toggle-bg);
+  --color-chart-inactive: var(--chart-inactive);
+  --font-sans: var(--font-inter);
+  --font-roboto: var(--font-roboto);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--chart-grid);
+  border-radius: 3px;
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+.theme-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+a.theme-card:hover,
+button.theme-card:hover,
+.theme-card-interactive:hover,
+.hover-zoom:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow);
+  z-index: 1;
+  position: relative;
+}
+
+.theme-card-static:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.theme-card tbody tr {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+  transform-origin: center;
+}
+
+.theme-card tbody tr:hover,
+.safecheck-table tbody tr:hover {
+  transform: scale(1.008);
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+  background-color: color-mix(in srgb, var(--card-muted) 65%, transparent);
+}
+
+.theme-card .overflow-x-auto {
+  padding-block: 4px;
+}
+
+.rhythm-icon-btn {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  box-shadow: var(--shadow-sm);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.rhythm-icon-btn:hover {
+  color: var(--primary);
+  background: var(--card-muted);
+}
+
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+.chart-tooltip {
+  border-radius: 16px;
+  border: 1px solid var(--tooltip-border);
+  background: var(--tooltip-bg);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+}

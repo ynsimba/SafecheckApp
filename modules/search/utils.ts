@@ -1,5 +1,3 @@
-import type { Translations } from "@/shared/i18n/types";
-import type { SearchItem } from "./types";
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string {
   const value = path.split(".").reduce<unknown>((acc, key) => {

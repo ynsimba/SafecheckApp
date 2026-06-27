@@ -1,8 +1,6 @@
-"use client";
-
+import { useLocation } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ChevronUp,
@@ -21,12 +19,11 @@ import {
   exportStandardDiagnosticCodesCsv,
   loadStandardDiagnosticCodes,
 } from "../standardDiagnosticCodesStorage";
-import type { StandardDiagnosticCode } from "../types";
 
 export function StandardDiagnosticCodesPage() {
   const { t } = useTranslation();
   const labels = t.safecheck.acts.standardDiagnostics;
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [topSearch, setTopSearch] = useState("");
   const [tableSearch, setTableSearch] = useState("");
   const [pageSize, setPageSize] = useState(25);
@@ -88,7 +85,7 @@ export function StandardDiagnosticCodesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/acts/standard-diagnostics/create"
+          to="/dashboard/acts/standard-diagnostics/create"
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />
@@ -193,7 +190,7 @@ export function StandardDiagnosticCodesPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       <Link
-                        href={`/dashboard/acts/standard-diagnostics/${item.id}/edit`}
+                        to={`/dashboard/acts/standard-diagnostics/${item.id}/edit`}
                         className="inline-flex h-7 w-7 items-center justify-center rounded border border-yellow/50 bg-yellow/10 text-yellow hover:bg-yellow-soft"
                       >
                         <Pencil size={13} />

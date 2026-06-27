@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   Building2,
@@ -39,7 +37,7 @@ export function AddEmployeePage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/employees"
+          to="/dashboard/employees"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />
@@ -246,7 +244,7 @@ export function AddEmployeePage() {
 
         <div className="mt-8 flex items-center justify-between">
           <Link
-            href="/dashboard/employees"
+            to="/dashboard/employees"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
           >
             {t.safecheck.back}

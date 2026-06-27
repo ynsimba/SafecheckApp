@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, Plus } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -23,7 +21,7 @@ export function AddStandardActCodePage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/acts/standard-codes"
+          to="/dashboard/acts/standard-codes"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />

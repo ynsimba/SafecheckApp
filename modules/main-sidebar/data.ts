@@ -1,4 +1,3 @@
-import type { MainSidebarConfig } from "./types";
 
 export const mainSidebarConfig: MainSidebarConfig = {
   sections: [
@@ -109,3 +108,121 @@ export const mainSidebarConfig: MainSidebarConfig = {
     },
   ],
 };
+
+/** Navigation compte entreprise (CEEC) */
+export const enterpriseSidebarConfig: MainSidebarConfig = {
+  sections: [
+    {
+      id: "enterprise-main",
+      items: [
+        {
+          id: "enterpriseDashboard",
+          iconName: "home",
+          href: "/dashboard/enterprise",
+        },
+        {
+          id: "invoices",
+          iconName: "file-text",
+          children: [
+            { id: "allInvoices", href: "/dashboard/invoices" },
+            { id: "approvedInvoicesToPay", href: "/dashboard/invoices/approved" },
+          ],
+        },
+        {
+          id: "employeeManagement",
+          iconName: "user-cog",
+          children: [
+            { id: "employeeList", href: "/dashboard/employees" },
+            { id: "beneficiaryList", href: "/dashboard/beneficiaries" },
+          ],
+        },
+        { id: "admissions", iconName: "plus-square", href: "/dashboard/admissions" },
+      ],
+    },
+    {
+      id: "communication",
+      titleKey: "communication",
+      items: [{ id: "messaging", iconName: "message-circle", href: "/dashboard/messaging" }],
+    },
+    {
+      id: "configuration",
+      titleKey: "configuration",
+      items: [
+        {
+          id: "settings",
+          iconName: "settings",
+          children: [
+            { id: "userProfile", href: "/dashboard/settings/user" },
+            { id: "companyProfile", href: "/dashboard/settings/company" },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+/** Navigation compte prestataire de soins (hôpital) */
+export const hospitalSidebarConfig: MainSidebarConfig = {
+  sections: [
+    {
+      id: "hospital-main",
+      items: [
+        {
+          id: "hospitalDashboard",
+          iconName: "home",
+          href: "/dashboard/hospital",
+        },
+      ],
+    },
+    {
+      id: "operations",
+      titleKey: "operations",
+      items: [
+        {
+          id: "invoices",
+          iconName: "file-text",
+          children: [{ id: "viewInvoices", href: "/dashboard/invoices" }],
+        },
+        {
+          id: "admissions",
+          iconName: "plus-square",
+          children: [
+            { id: "newAdmission", href: "/dashboard/admissions/create" },
+            { id: "allAdmissions", href: "/dashboard/admissions" },
+          ],
+        },
+        {
+          id: "disputes",
+          iconName: "message-alert",
+          children: [
+            { id: "allDisputes", href: "/dashboard/disputes" },
+            { id: "createDispute", href: "/dashboard/disputes/create" },
+            { id: "processedDisputes", href: "/dashboard/disputes/processed" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "configuration",
+      titleKey: "configuration",
+      items: [
+        {
+          id: "settings",
+          iconName: "settings",
+          children: [
+            { id: "userProfile", href: "/dashboard/settings/user" },
+            { id: "medicalActs", href: "/dashboard/acts/by-hospital" },
+            { id: "categoryValidation", href: "/dashboard/acts/category-validation" },
+            { id: "diagnostics", href: "/dashboard/acts/standard-diagnostics" },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export function getSidebarConfig(accountType: AccountType | null): MainSidebarConfig {
+  if (accountType === "enterprise") return enterpriseSidebarConfig;
+  if (accountType === "hospital") return hospitalSidebarConfig;
+  return mainSidebarConfig;
+}

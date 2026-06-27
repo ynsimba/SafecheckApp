@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ChevronDown, Download, MoreVertical, Plus } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { usePageActions } from "@/shared/hooks/usePageActions";
@@ -71,7 +69,7 @@ export function UsersPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/users/create"
+          to="/dashboard/users/create"
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />

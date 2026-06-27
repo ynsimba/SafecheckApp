@@ -1,5 +1,5 @@
-import { EmployeesPage } from "@/modules/safecheck";
+import { EmployeesPageRouter } from "@/modules/safecheck/pages/EmployeesPageRouter";
 
 export default function EmployeesRoute() {
-  return <EmployeesPage />;
+  return <EmployeesPageRouter />;
 }

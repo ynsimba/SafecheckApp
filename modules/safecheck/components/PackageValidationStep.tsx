@@ -1,10 +1,6 @@
-"use client";
-
-import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { Check, FileText, Info } from "lucide-react";
 import { getHospitalActsForPackage } from "../data";
-import type { SafecheckTranslations } from "@/shared/i18n/safecheck/types";
 import { cn } from "@/shared/lib/cn";
 
 type PackageValidationStepProps = {

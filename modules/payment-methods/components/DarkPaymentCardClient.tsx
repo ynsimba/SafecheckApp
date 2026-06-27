@@ -1,7 +1,4 @@
-"use client";
-
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { PaymentCard } from "../types";
 
 type DarkPaymentCardClientProps = {
   card: PaymentCard;

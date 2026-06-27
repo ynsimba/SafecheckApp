@@ -1,4 +1,3 @@
-import type { StandardActCode } from "./types";
 import { standardActCodes as defaultStandardActCodes } from "./data";
 
 const STORAGE_KEY = "safecheck-standard-act-codes";

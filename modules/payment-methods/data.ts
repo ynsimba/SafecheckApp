@@ -1,4 +1,3 @@
-import type { PaymentMethodsConfig } from "./types";
 
 export const paymentMethodsConfig: PaymentMethodsConfig = {
   title: "Payment Methods",

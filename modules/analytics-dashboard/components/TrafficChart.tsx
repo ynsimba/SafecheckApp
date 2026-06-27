@@ -1,5 +1,3 @@
-"use client";
-
 import { BarChart, Bar, XAxis, ResponsiveContainer, Tooltip } from "recharts";
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";

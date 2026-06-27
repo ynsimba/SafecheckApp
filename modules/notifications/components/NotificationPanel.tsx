@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import { CheckCheck, Trash2 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";

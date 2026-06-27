@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import { Moon, Settings, Sun } from "lucide-react";
 import { useTheme } from "next-themes";

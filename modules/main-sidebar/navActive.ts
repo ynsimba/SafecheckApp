@@ -1,4 +1,3 @@
-import type { MainSidebarConfig, NavItem } from "./types";
 
 export type FlatNavEntry = {
   id: string;

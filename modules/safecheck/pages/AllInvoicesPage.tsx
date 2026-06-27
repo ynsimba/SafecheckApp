@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronDown,
@@ -21,7 +19,6 @@ import {
   getInvoiceDisplayStatus,
   invoices,
 } from "../data";
-import type { InvoiceDisplayStatus } from "../types";
 import { cn } from "@/shared/lib/cn";
 
 const statusBadgeClass: Record<InvoiceDisplayStatus, string> = {

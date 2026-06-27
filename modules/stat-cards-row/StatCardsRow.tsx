@@ -1,5 +1,3 @@
-"use client";
-
 import { TotalFollowers } from "@/modules/total-followers";
 import { TotalIncome } from "@/modules/total-income";
 import { CurrentBalance } from "@/modules/current-balance";

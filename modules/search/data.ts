@@ -1,4 +1,3 @@
-import type { SearchItem } from "./types";
 
 export const searchIndex: SearchItem[] = [
   // — Pages principales —

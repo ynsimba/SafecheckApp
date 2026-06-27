@@ -1,7 +1,4 @@
-"use client";
-
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { HeaderActionConfig } from "../data";
 
 type HeaderIconButtonProps = {
   action: HeaderActionConfig;

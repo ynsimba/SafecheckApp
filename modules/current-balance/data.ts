@@ -1,4 +1,3 @@
-import type { StatCardConfig } from "../total-followers/types";
 
 export const currentBalanceConfig: StatCardConfig = {
   id: "balance",

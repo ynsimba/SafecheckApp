@@ -6,9 +6,8 @@ import {
   Building2,
   Database,
   UserPlus,
-  type LucideIcon,
+   LucideIcon,
 } from "lucide-react";
-import type { NotificationType } from "../types";
 
 export const notificationTypeConfig: Record<
   NotificationType,

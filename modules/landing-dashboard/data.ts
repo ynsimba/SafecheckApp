@@ -1,4 +1,3 @@
-import type { ABTest, CTAPerformance, ConversionPoint, LandingStat } from "./types";
 
 export const landingStats: LandingStat[] = [
   { id: "visitors", label: "Landing Visitors", value: "28.4k", change: "+22.1%", bg: "bg-primary-soft", color: "text-primary" },

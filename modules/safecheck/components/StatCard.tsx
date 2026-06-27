@@ -1,8 +1,5 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { MoreVertical } from "lucide-react";
-import type { DashboardStat } from "../types";
 import { cn } from "@/shared/lib/cn";
 import {
   FileText,
@@ -73,7 +70,7 @@ export function StatCard({ stat, label, href }: StatCardProps) {
 
   if (href) {
     return (
-      <Link href={href} className={className}>
+      <Link to={href} className={className}>
         <StatCardContent stat={stat} label={label} />
       </Link>
     );

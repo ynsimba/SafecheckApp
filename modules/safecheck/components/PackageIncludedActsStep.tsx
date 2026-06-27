@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo } from "react";
 import {
   Check,
@@ -10,7 +8,6 @@ import {
 } from "lucide-react";
 import { inputClass } from "./FormField";
 import { getHospitalActsForPackage } from "../data";
-import type { SafecheckTranslations } from "@/shared/i18n/safecheck/types";
 
 type PackageIncludedActsStepProps = {
   hospital: string;

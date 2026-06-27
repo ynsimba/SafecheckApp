@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   Building2,
@@ -197,7 +195,7 @@ export function CreateConventionPage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/conventions"
+          to="/dashboard/conventions"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />
@@ -500,7 +498,7 @@ export function CreateConventionPage() {
 
         <div className="flex justify-end gap-3">
           <Link
-            href="/dashboard/conventions"
+            to="/dashboard/conventions"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-card-muted"
           >
             <X size={16} />

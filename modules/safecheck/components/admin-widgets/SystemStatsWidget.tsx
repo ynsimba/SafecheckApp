@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Settings, Building2, UserCheck, TrendingUp, Hospital } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { adminSystemStats } from "../../data/adminDashboard";
@@ -34,7 +32,7 @@ export function SystemStatsWidget() {
           return (
             <Link
               key={stat.id}
-              href={adminSystemStatRoutes[stat.id as keyof typeof adminSystemStatRoutes]}
+              to={adminSystemStatRoutes[stat.id as keyof typeof adminSystemStatRoutes]}
               className="hover-zoom flex items-center gap-4 rounded-xl border border-border bg-card-muted/30 px-4 py-4 transition-all hover:border-accent/40 hover:bg-card-muted/60"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft">

@@ -1,11 +1,21 @@
-"use client";
-
-import { mainSidebarConfig } from "./data";
 import { NavSectionBlock } from "./components/NavSectionBlock";
 import { SidebarProfile } from "./components/SidebarProfile";
+import { SidebarConfigProvider, useSidebarConfig } from "./SidebarConfigContext";
 import { SafecheckLogo } from "@/modules/safecheck/components/SafecheckLogo";
 import { useSidebar } from "@/modules/dashboard-shell/SidebarProvider";
 import { cn } from "@/shared/lib/cn";
+
+function MainSidebarNav() {
+  const config = useSidebarConfig();
+
+  return (
+    <div className="space-y-5">
+      {config.sections.map((section) => (
+        <NavSectionBlock key={section.id} section={section} />
+      ))}
+    </div>
+  );
+}
 
 export function MainSidebar() {
   const { isOpen } = useSidebar();
@@ -20,15 +30,13 @@ export function MainSidebar() {
           : "-translate-x-full lg:w-0 lg:translate-x-0 lg:overflow-hidden lg:shadow-none",
       )}
     >
-      <div className="flex h-full w-[var(--sidebar-width)] shrink-0 flex-col overflow-y-auto px-4 py-6">
-        <SafecheckLogo size="lg" variant="onDark" className="mb-2 justify-center" />
-        <SidebarProfile />
-        <div className="space-y-5">
-          {mainSidebarConfig.sections.map((section) => (
-            <NavSectionBlock key={section.id} section={section} />
-          ))}
+      <SidebarConfigProvider>
+        <div className="flex h-full w-[var(--sidebar-width)] shrink-0 flex-col overflow-y-auto px-4 py-6">
+          <SafecheckLogo size="lg" variant="onDark" className="mb-2 justify-center" />
+          <SidebarProfile />
+          <MainSidebarNav />
         </div>
-      </div>
+      </SidebarConfigProvider>
     </aside>
   );
 }

@@ -1,16 +1,14 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import {
-  ChevronDown,
   ChevronRight,
-  ChevronUp,
   Download,
   RotateCcw,
   Search,
 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { sortByColumn, useTableSort } from "@/shared/hooks/useTableSort";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import { SortableTableHead } from "../components/SortableTableHead";
 import { StatusBadge } from "../components/StatusBadge";
 import { FormField, inputClass, selectClass } from "../components/FormField";
 import { beneficiaries, companyOptions, statusOptions } from "../data";
@@ -28,6 +26,12 @@ export function BeneficiariesPage() {
   const [tableSearch, setTableSearch] = useState("");
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
+  const { sortKey, sortDirection, toggleSort } = useTableSort("name", "asc");
+
+  const handleSort = (key: string) => {
+    toggleSort(key);
+    setPage(1);
+  };
 
   const filtered = useMemo(() => {
     return beneficiaries.filter((beneficiary) => {
@@ -77,10 +81,34 @@ export function BeneficiariesPage() {
     tableSearch,
   ]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const sorted = useMemo(
+    () =>
+      sortByColumn(filtered, sortKey, sortDirection, (beneficiary, key) => {
+        if (key === "name") return beneficiary.name.replace(/^\d+\.\s*/, "");
+        if (key === "relation") return beneficiary.relation;
+        if (key === "birthDate") return beneficiary.birthDate;
+        if (key === "gender") return beneficiary.gender;
+        if (key === "employee") return beneficiary.employee;
+        if (key === "matricule") return beneficiary.matricule;
+        return "";
+      }),
+    [filtered, sortKey, sortDirection],
+  );
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * pageSize;
-  const pageData = filtered.slice(start, start + pageSize);
+  const pageData = sorted.slice(start, start + pageSize);
+
+  const columnDefs = [
+    { key: "photo", label: t.safecheck.beneficiaries.columns.photo, sortable: false },
+    { key: "name", label: t.safecheck.beneficiaries.columns.name, sortable: true },
+    { key: "relation", label: t.safecheck.beneficiaries.columns.relation, sortable: true },
+    { key: "birthDate", label: t.safecheck.beneficiaries.columns.birthDate, sortable: true },
+    { key: "gender", label: t.safecheck.beneficiaries.columns.gender, sortable: true },
+    { key: "employee", label: t.safecheck.beneficiaries.columns.employee, sortable: true },
+    { key: "matricule", label: t.safecheck.beneficiaries.columns.matricule, sortable: true },
+  ] as const;
 
   return (
     <>
@@ -301,27 +329,16 @@ export function BeneficiariesPage() {
           <table className="w-full min-w-[1100px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/40">
-                {[
-                  t.safecheck.beneficiaries.columns.photo,
-                  t.safecheck.beneficiaries.columns.name,
-                  t.safecheck.beneficiaries.columns.relation,
-                  t.safecheck.beneficiaries.columns.birthDate,
-                  t.safecheck.beneficiaries.columns.gender,
-                  t.safecheck.beneficiaries.columns.employee,
-                  t.safecheck.beneficiaries.columns.matricule,
-                ].map((title) => (
-                  <th
-                    key={title}
-                    className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      {title}
-                      <span className="flex flex-col">
-                        <ChevronUp size={10} className="-mb-1" />
-                        <ChevronDown size={10} />
-                      </span>
-                    </span>
-                  </th>
+                {columnDefs.map((column) => (
+                  <SortableTableHead
+                    key={column.key}
+                    label={column.label}
+                    columnKey={column.key}
+                    activeKey={sortKey}
+                    direction={sortDirection}
+                    onSort={handleSort}
+                    sortable={column.sortable}
+                  />
                 ))}
               </tr>
             </thead>
@@ -359,7 +376,7 @@ export function BeneficiariesPage() {
 
         <div className="flex items-center justify-between pt-4 text-sm text-muted">
           <span>
-            Affichage de {filtered.length === 0 ? 0 : start + 1} à {Math.min(start + pageSize, filtered.length)} sur {filtered.length} entrées
+            Affichage de {sorted.length === 0 ? 0 : start + 1} à {Math.min(start + pageSize, sorted.length)} sur {sorted.length} entrées
           </span>
           <div className="flex items-center gap-1">
             <button

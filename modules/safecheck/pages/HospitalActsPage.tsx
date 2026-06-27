@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   Bot,
   Check,
@@ -19,7 +17,6 @@ import { StatusBadge } from "../components/StatusBadge";
 import { inputClass, selectClass } from "../components/FormField";
 import { hospitalActsSummaries, getHospitalActDetails } from "../data";
 import { HospitalActsModal } from "../components/HospitalActsModal";
-import type { HospitalActsSummary } from "../types";
 
 export function HospitalActsPage() {
   const { t } = useTranslation();
@@ -83,7 +80,7 @@ export function HospitalActsPage() {
 
       <div className="mb-4 flex flex-wrap gap-2">
         <Link
-          href="/dashboard/acts/category-validation"
+          to="/dashboard/acts/category-validation"
           className="inline-flex items-center gap-2 rounded-lg bg-yellow px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-yellow/90"
         >
           <Check size={15} />

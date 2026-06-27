@@ -1,5 +1,3 @@
-"use client";
-
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { topProducts } from "../data";

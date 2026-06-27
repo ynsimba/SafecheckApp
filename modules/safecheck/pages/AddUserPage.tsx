@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, Lock, Mail, Shield, Upload, User, EyeOff, Check } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useFormSuccess } from "@/shared/hooks/useFormSuccess";
@@ -29,7 +27,7 @@ export function AddUserPage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/users"
+          to="/dashboard/users"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />
@@ -120,7 +118,7 @@ export function AddUserPage() {
 
         <div className="mt-8 flex items-center justify-between">
           <Link
-            href="/dashboard/users"
+            to="/dashboard/users"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
           >
             {t.safecheck.cancel}

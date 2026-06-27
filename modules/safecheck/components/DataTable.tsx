@@ -1,8 +1,8 @@
-"use client";
-
-import { ChevronUp, ChevronDown, MoreVertical } from "lucide-react";
-import type { TableColumn } from "../types";
+import { useMemo } from "react";
+import { MoreVertical } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { sortByColumn, useTableSort } from "@/shared/hooks/useTableSort";
+import { SortableTableHead } from "./SortableTableHead";
 
 type DataTableProps<T> = {
   columns: TableColumn<T>[];
@@ -26,6 +26,16 @@ export function DataTable<T extends { id: string }>({
   onPageSizeChange,
 }: DataTableProps<T>) {
   const { t } = useTranslation();
+  const { sortKey, sortDirection, toggleSort } = useTableSort();
+
+  const sortedData = useMemo(
+    () =>
+      sortByColumn(data, sortKey, sortDirection, (row, key) => {
+        const column = columns.find((col) => col.key === key);
+        return column?.sortValue?.(row) ?? "";
+      }),
+    [columns, data, sortDirection, sortKey],
+  );
 
   return (
     <div className="theme-card theme-card-static">
@@ -74,25 +84,20 @@ export function DataTable<T extends { id: string }>({
           <thead>
             <tr className="border-b border-border bg-card-muted/50">
               {columns.map((col) => (
-                <th
+                <SortableTableHead
                   key={col.key}
-                  className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
-                >
-                  <span className="flex items-center gap-1">
-                    {col.header}
-                    {col.sortable && (
-                      <span className="flex flex-col">
-                        <ChevronUp size={10} className="-mb-1" />
-                        <ChevronDown size={10} />
-                      </span>
-                    )}
-                  </span>
-                </th>
+                  label={col.header}
+                  columnKey={col.key}
+                  activeKey={sortKey}
+                  direction={sortDirection}
+                  onSort={toggleSort}
+                  sortable={col.sortable ?? false}
+                />
               ))}
             </tr>
           </thead>
           <tbody>
-            {data.map((row) => (
+            {sortedData.map((row) => (
               <tr key={row.id} className="border-b border-border last:border-0 hover:bg-card-muted/30">
                 {columns.map((col) => (
                   <td key={col.key} className="px-4 py-3 text-sm text-foreground">

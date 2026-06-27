@@ -1,5 +1,3 @@
-"use client";
-
 import {
   AreaChart,
   Area,
@@ -11,7 +9,6 @@ import {
 import { ChartTooltip } from "@/shared/ui/ChartTooltip";
 import { useChartTheme } from "@/shared/hooks/useChartTheme";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { BalanceDataPoint, BalanceView } from "../types";
 
 type BalanceChartProps = {
   data: BalanceDataPoint[];

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   createContext,
   useCallback,
@@ -9,7 +7,6 @@ import {
   useState,
 } from "react";
 import { initialNotifications, STORAGE_KEY } from "./data";
-import type { Notification } from "./types";
 
 type NotificationContextValue = {
   notifications: Notification[];

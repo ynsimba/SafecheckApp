@@ -1,8 +1,6 @@
-"use client";
-
+import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   Building2,
@@ -38,7 +36,7 @@ function formatBudget(value: number) {
 export function ConventionsPage() {
   const { t } = useTranslation();
   const labels = t.safecheck.conventions;
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const [draftStatus, setDraftStatus] = useState("");
   const [draftCompany, setDraftCompany] = useState("");
@@ -123,7 +121,7 @@ export function ConventionsPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/conventions/create"
+          to="/dashboard/conventions/create"
           className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />
@@ -276,7 +274,7 @@ export function ConventionsPage() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => router.push(listActionRoutes.conventionView)}
+                        onClick={() => navigate(listActionRoutes.conventionView)}
                         className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-colors hover:bg-primary-soft"
                         aria-label="Voir"
                       >
@@ -284,7 +282,7 @@ export function ConventionsPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => router.push(listActionRoutes.conventionEdit)}
+                        onClick={() => navigate(listActionRoutes.conventionEdit)}
                         className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-yellow transition-colors hover:bg-yellow-soft"
                         aria-label="Modifier"
                       >

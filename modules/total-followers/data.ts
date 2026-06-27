@@ -1,4 +1,3 @@
-import type { StatCardConfig } from "./types";
 
 export const totalFollowersConfig: StatCardConfig = {
   id: "followers",

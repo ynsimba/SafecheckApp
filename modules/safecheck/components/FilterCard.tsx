@@ -1,5 +1,3 @@
-"use client";
-
 import { Filter, RotateCcw, Search } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 

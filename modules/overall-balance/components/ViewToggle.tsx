@@ -1,6 +1,3 @@
-"use client";
-
-import type { BalanceView } from "../types";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 
 type ViewToggleProps = {

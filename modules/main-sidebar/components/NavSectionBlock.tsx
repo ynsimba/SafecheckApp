@@ -1,8 +1,4 @@
-"use client";
-
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { NavSection } from "../types";
-import type { SafecheckNavKey } from "@/shared/i18n/safecheck/en";
 import { NavLink } from "./NavLink";
 
 type NavSectionBlockProps = {

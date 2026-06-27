@@ -1,8 +1,5 @@
-"use client";
-
 import { useState } from "react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
-import type { BalanceView } from "./types";
 import { overallBalanceConfig } from "./data";
 import { BalanceHeader } from "./components/BalanceHeader";
 import { BalanceChart } from "./components/BalanceChart";

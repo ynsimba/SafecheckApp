@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import {
   ChevronDown,
@@ -21,7 +19,6 @@ import {
   admissions,
 } from "../data";
 import { adminDashboardSummary } from "../data/adminDashboard";
-import type { Admission } from "../types";
 
 function parseAdmissionDate(date: string, time = "00:00"): Date {
   const [day, month, year] = date.split("/").map(Number);

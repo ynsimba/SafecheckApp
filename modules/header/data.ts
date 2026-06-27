@@ -1,4 +1,4 @@
-import { Menu, LayoutGrid, type LucideIcon } from "lucide-react";
+import { Menu, LayoutGrid,  LucideIcon } from "lucide-react";
 
 type HeaderActionItem = {
   id: string;

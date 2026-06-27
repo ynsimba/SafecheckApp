@@ -1,16 +1,15 @@
-"use client";
-
+import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { AppImage as Image } from "@/shared/ui/AppImage";
 import { LogOut, RefreshCw } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
+import { BrandImage } from "@/shared/ui/BrandImage";
 import {
   clearSession,
   getStoredAccountType,
-  type AccountType,
+   AccountType,
 } from "@/modules/safecheck/auth";
-import { accountProfileImages, hospitalBrand } from "@/modules/safecheck/branding";
+import { accountProfileImages, enterpriseBrand, hospitalBrand } from "@/modules/safecheck/branding";
 import { cn } from "@/shared/lib/cn";
 
 const roleLabels: Record<AccountType, string> = {
@@ -24,9 +23,12 @@ const defaultAvatar = "https://i.pravatar.cc/88?img=12";
 
 export function SidebarProfile() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const [accountType, setAccountType] = useState<AccountType | null>(null);
+  const [accountType, setAccountType] = useState<AccountType | null>(() => {
+    if (typeof window === "undefined") return null;
+    return getStoredAccountType();
+  });
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,32 +51,47 @@ export function SidebarProfile() {
   const accountLabel =
     accountType === "hospital"
       ? hospitalBrand.alt.toUpperCase()
-      : accountType === "admin"
-        ? t.header.userNames.admin
-        : accountType
-          ? t.safecheck.accountType.types[accountType].title
-          : t.header.profile;
+      : accountType === "enterprise"
+        ? enterpriseBrand.alt.toUpperCase()
+        : accountType === "admin"
+          ? t.header.userNames.admin
+          : accountType
+            ? t.safecheck.accountType.types[accountType].title
+            : t.header.profile;
   const roleLabel =
     accountType === "hospital"
       ? t.safecheck.accountType.types.hospital.title
-      : accountType
-        ? roleLabels[accountType]
-        : "ADMIN";
+      : accountType === "enterprise"
+        ? t.safecheck.accountType.types.enterprise.title
+        : accountType
+          ? roleLabels[accountType]
+          : "ADMIN";
+  const avatarAlt =
+    accountType === "hospital"
+      ? hospitalBrand.alt
+      : accountType === "enterprise"
+        ? enterpriseBrand.alt
+        : accountLabel;
+  const isBrandAvatar = accountType === "hospital" || accountType === "enterprise";
   const avatarSrc =
-    accountType && accountProfileImages[accountType]
-      ? accountProfileImages[accountType]
-      : defaultAvatar;
+    accountType === "enterprise"
+      ? enterpriseBrand.profile
+      : accountType === "hospital"
+        ? hospitalBrand.profile
+        : accountType && accountProfileImages[accountType]
+          ? accountProfileImages[accountType]
+          : defaultAvatar;
 
   const handleChangeSession = () => {
     clearSession();
     setIsOpen(false);
-    router.push("/select-account");
+    navigate("/select-account");
   };
 
   const handleLogout = () => {
     clearSession();
     setIsOpen(false);
-    router.push("/login");
+    navigate("/login");
   };
 
   return (
@@ -90,23 +107,30 @@ export function SidebarProfile() {
             isOpen && "ring-accent",
           )}
         >
-          <Image
-            src={avatarSrc}
-            alt={accountLabel}
-            width={64}
-            height={64}
-            className={cn(
-              "h-full w-full",
-              accountType === "hospital" ? "bg-white object-contain p-1.5" : "object-cover",
-            )}
-          />
+          {isBrandAvatar ? (
+            <BrandImage
+              src={avatarSrc}
+              alt={avatarAlt}
+              width={64}
+              height={64}
+              className="h-full w-full bg-white object-contain object-center p-2"
+            />
+          ) : (
+            <Image
+              src={avatarSrc}
+              alt={avatarAlt}
+              width={64}
+              height={64}
+              className="h-full w-full object-cover object-center"
+            />
+          )}
         </div>
         <div>
           <p className="text-sm font-semibold text-white">{accountLabel}</p>
           <p
             className={cn(
               "max-w-[200px] leading-snug text-white/50",
-              accountType === "hospital"
+              isBrandAvatar
                 ? "font-roboto text-sm font-medium tracking-normal"
                 : "text-[10px] font-bold tracking-[0.14em] uppercase",
             )}

@@ -1,11 +1,7 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
-  ChevronDown,
   ChevronRight,
-  ChevronUp,
   Download,
   Plus,
   Printer,
@@ -14,7 +10,9 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { usePageActions } from "@/shared/hooks/usePageActions";
+import { sortByColumn, useTableSort } from "@/shared/hooks/useTableSort";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import { SortableTableHead } from "../components/SortableTableHead";
 import { StatusBadge } from "../components/StatusBadge";
 import { FormField, inputClass, selectClass } from "../components/FormField";
 import { employees, companyOptions, provinceOptions, branchOptions, statusOptions } from "../data";
@@ -31,6 +29,12 @@ export function EmployeesPage() {
   const [tableSearch, setTableSearch] = useState("");
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
+  const { sortKey, sortDirection, toggleSort } = useTableSort("name", "asc");
+
+  const handleSort = (key: string) => {
+    toggleSort(key);
+    setPage(1);
+  };
 
   const filtered = useMemo(() => {
     return employees.filter((employee) => {
@@ -62,10 +66,32 @@ export function EmployeesPage() {
     });
   }, [topSearch, companyFilter, provinceFilter, branchFilter, systemIdFilter, statusFilter, tableSearch]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const sorted = useMemo(
+    () =>
+      sortByColumn(filtered, sortKey, sortDirection, (employee, key) => {
+        if (key === "name") return employee.name;
+        if (key === "systemId") return employee.systemId;
+        if (key === "matricule") return employee.companyMatricule;
+        if (key === "company") return employee.company;
+        if (key === "province") return employee.province;
+        return "";
+      }),
+    [filtered, sortKey, sortDirection],
+  );
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * pageSize;
-  const pageData = filtered.slice(start, start + pageSize);
+  const pageData = sorted.slice(start, start + pageSize);
+
+  const columnDefs = [
+    { key: "photo", label: t.safecheck.employees.columns.photo, sortable: false },
+    { key: "name", label: t.safecheck.employees.columns.name, sortable: true },
+    { key: "systemId", label: t.safecheck.employees.columns.systemId, sortable: true },
+    { key: "matricule", label: t.safecheck.employees.columns.matricule, sortable: true },
+    { key: "company", label: t.safecheck.employees.columns.company, sortable: true },
+    { key: "province", label: t.safecheck.employees.columns.province, sortable: true },
+  ] as const;
 
   const handleExport = () => {
     exportTable(
@@ -93,7 +119,7 @@ export function EmployeesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{t.safecheck.employees.title}</h1>
         <Link
-          href="/dashboard/employees/create"
+          to="/dashboard/employees/create"
           className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
         >
           <Plus size={16} />
@@ -292,26 +318,16 @@ export function EmployeesPage() {
           <table className="w-full min-w-[1100px]">
             <thead>
               <tr className="border-b border-border bg-card-muted/40">
-                {[
-                  t.safecheck.employees.columns.photo,
-                  t.safecheck.employees.columns.name,
-                  t.safecheck.employees.columns.systemId,
-                  t.safecheck.employees.columns.matricule,
-                  t.safecheck.employees.columns.company,
-                  t.safecheck.employees.columns.province,
-                ].map((title) => (
-                  <th
-                    key={title}
-                    className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      {title}
-                      <span className="flex flex-col">
-                        <ChevronUp size={10} className="-mb-1" />
-                        <ChevronDown size={10} />
-                      </span>
-                    </span>
-                  </th>
+                {columnDefs.map((column) => (
+                  <SortableTableHead
+                    key={column.key}
+                    label={column.label}
+                    columnKey={column.key}
+                    activeKey={sortKey}
+                    direction={sortDirection}
+                    onSort={handleSort}
+                    sortable={column.sortable}
+                  />
                 ))}
               </tr>
             </thead>
@@ -346,7 +362,7 @@ export function EmployeesPage() {
 
         <div className="flex items-center justify-between pt-4 text-sm text-muted">
           <span>
-            Affichage de {filtered.length === 0 ? 0 : start + 1} à {Math.min(start + pageSize, filtered.length)} sur {filtered.length} entrées
+            Affichage de {sorted.length === 0 ? 0 : start + 1} à {Math.min(start + pageSize, sorted.length)} sur {sorted.length} entrées
           </span>
           <div className="flex items-center gap-1">
             <button

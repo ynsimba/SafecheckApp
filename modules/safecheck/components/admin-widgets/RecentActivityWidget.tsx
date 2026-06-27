@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { FileText, UserPlus, ClipboardList, Package, Stethoscope } from "lucide-react";
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
@@ -29,7 +27,7 @@ export function RecentActivityWidget() {
           return (
             <li key={activity.id}>
               <Link
-                href={activityTypeRoutes[activity.type] ?? "/dashboard/admin"}
+                to={activityTypeRoutes[activity.type] ?? "/dashboard/admin"}
                 className="flex items-center gap-3 rounded-xl border border-border bg-card-muted/30 px-3 py-2.5 transition-colors hover:border-accent/40 hover:bg-card-muted/60"
               >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft">

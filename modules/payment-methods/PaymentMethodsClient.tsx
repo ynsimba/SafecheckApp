@@ -1,5 +1,3 @@
-"use client";
-
 import { CardShell } from "@/shared/ui/CardShell";
 import { CardMenu } from "@/shared/ui/CardMenu";
 import { useTranslation } from "@/shared/providers/LanguageProvider";

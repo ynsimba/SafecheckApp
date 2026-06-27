@@ -1,4 +1,3 @@
-import type { CategorySale, EcommerceStat, Order, Product, RevenuePoint } from "./types";
 
 export const ecommerceStats: EcommerceStat[] = [
   { id: "orders", label: "Total Orders", value: "1,284", change: "+12.5%", bg: "bg-primary-soft", color: "text-primary" },

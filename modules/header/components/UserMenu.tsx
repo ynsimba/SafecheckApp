@@ -1,14 +1,12 @@
-"use client";
-
+import { useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { AppImage as Image } from "@/shared/ui/AppImage";
 import { LogOut, RefreshCw } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import {
   clearSession,
   getStoredAccountType,
-  type AccountType,
+   AccountType,
 } from "@/modules/safecheck/auth";
 import { cn } from "@/shared/lib/cn";
 
@@ -27,7 +25,7 @@ const defaultAvatar = "https://i.pravatar.cc/88?img=12";
 
 export function UserMenu() {
   const { t } = useTranslation();
-  const router = useRouter();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [accountType, setAccountType] = useState<AccountType | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -72,13 +70,13 @@ export function UserMenu() {
   const handleChangeSession = () => {
     clearSession();
     setIsOpen(false);
-    router.push("/select-account");
+    navigate("/select-account");
   };
 
   const handleLogout = () => {
     clearSession();
     setIsOpen(false);
-    router.push("/login");
+    navigate("/login");
   };
 
   return (

@@ -1,5 +1,3 @@
-"use client";
-
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { DashboardCard } from "@/shared/ui/DashboardCard";
 import { useTranslation } from "@/shared/providers/LanguageProvider";

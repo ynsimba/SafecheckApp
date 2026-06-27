@@ -1,4 +1,3 @@
-import type { StandardDiagnosticCode } from "./types";
 import { standardDiagnosticCodes as defaultStandardDiagnosticCodes } from "./data";
 
 const STORAGE_KEY = "safecheck-standard-diagnostic-codes";

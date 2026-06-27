@@ -1,25 +1,5 @@
-import type {
-  Employee,
-  UserAccount,
-  Provider,
-  Beneficiary,
-  Branch,
-  Admission,
-  Package,
-  Convention,
-  AuthorizationRequest,
-  StandardActCode,
-  StandardDiagnosticCode,
-  HospitalActsSummary,
-  HospitalActDetail,
-  HospitalAct,
-  CategoryValidation,
-  DashboardStat,
-  InvoiceOption,
-  Invoice,
-  InvoiceDisplayStatus,
-} from "./types";
 import { brand } from "@/shared/lib/safecheckBrand";
+import providerMedicalActsData from "./data/providerMedicalActs.json";
 
 export const employees: Employee[] = [
   {
@@ -53,6 +33,153 @@ export const employees: Employee[] = [
     company: "Medecin de nuit",
     province: "Kinshasa",
     branch: "Antenne Centrale",
+    status: "active",
+  },
+];
+
+/** Employés CEEC — compte entreprise */
+export const enterpriseEmployees: Employee[] = [
+  {
+    id: "ent-emp-0",
+    photo: "",
+    name: "MWEMA MUNGU",
+    systemId: "SFC0002",
+    companyMatricule: "982",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Générale",
+    status: "active",
+  },
+  {
+    id: "ent-emp-1",
+    photo: "",
+    name: "ABEMBA ATEBA Juvenal",
+    systemId: "SFC0463",
+    companyMatricule: "680",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Financière",
+    status: "active",
+  },
+  {
+    id: "ent-emp-2",
+    photo: "",
+    name: "KALONJI KALONJI PAQUES",
+    systemId: "SFC0477",
+    companyMatricule: "712",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Générale",
+    status: "active",
+  },
+  {
+    id: "ent-emp-3",
+    photo: "",
+    name: "MUKENDI TSHILOMBO Marie",
+    systemId: "SFC0512",
+    companyMatricule: "801",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Ressources Humaines",
+    status: "active",
+  },
+  {
+    id: "ent-emp-4",
+    photo: "",
+    name: "KABONGO MULUMBA Paul",
+    systemId: "SFC0498",
+    companyMatricule: "756",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Financière",
+    status: "active",
+  },
+  {
+    id: "ent-emp-5",
+    photo: "",
+    name: "LUBOYA KASONGO Grace",
+    systemId: "SFC0520",
+    companyMatricule: "823",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Communication",
+    status: "active",
+  },
+  {
+    id: "ent-emp-6",
+    photo: "",
+    name: "NTUMBA ILUNGA David",
+    systemId: "SFC0441",
+    companyMatricule: "634",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Générale",
+    status: "active",
+  },
+  {
+    id: "ent-emp-7",
+    photo: "",
+    name: "MULONGO KAPENGA Sarah",
+    systemId: "SFC0533",
+    companyMatricule: "845",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Ressources Humaines",
+    status: "active",
+  },
+  {
+    id: "ent-emp-8",
+    photo: "",
+    name: "KASONGO MBIYA Joseph",
+    systemId: "SFC0428",
+    companyMatricule: "612",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Financière",
+    status: "inactive",
+  },
+  {
+    id: "ent-emp-9",
+    photo: "",
+    name: "BUYA TSHISEKEDI Anne",
+    systemId: "SFC0545",
+    companyMatricule: "867",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Communication",
+    status: "active",
+  },
+  {
+    id: "ent-emp-10",
+    photo: "",
+    name: "KAPENGA MULUMBA Eric",
+    systemId: "SFC0415",
+    companyMatricule: "598",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Générale",
+    status: "active",
+  },
+  {
+    id: "ent-emp-11",
+    photo: "",
+    name: "TSHILOMBO KABONGO Ruth",
+    systemId: "SFC0558",
+    companyMatricule: "891",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Ressources Humaines",
+    status: "active",
+  },
+  {
+    id: "ent-emp-12",
+    photo: "",
+    name: "ILUNGA MUKENDI Patrick",
+    systemId: "SFC0402",
+    companyMatricule: "571",
+    company: "ceec",
+    province: "Kinshasa",
+    branch: "Direction Financière",
     status: "active",
   },
 ];
@@ -342,6 +469,60 @@ export const beneficiaries: Beneficiary[] = [
   },
 ];
 
+export const CEEC_COMPANY_LABEL =
+  "Centre d'Expertise d'Evaluation et de Certification (CEEC)";
+
+/** Bénéficiaires CEEC — compte entreprise */
+export const enterpriseBeneficiaries: Beneficiary[] = beneficiaries
+  .filter((beneficiary) => beneficiary.company.includes("CEEC"))
+  .map((beneficiary) => ({
+    ...beneficiary,
+    company: CEEC_COMPANY_LABEL,
+    companyMatricule:
+      beneficiary.id === "1"
+        ? "982"
+        : String(620 + Number.parseInt(beneficiary.id, 10) * 13),
+  }));
+
+export function searchAdmissionPatients(query: string): AdmissionPatientCandidate[] {
+  const normalized = query.trim().toUpperCase();
+  if (!normalized) return [];
+
+  const results: AdmissionPatientCandidate[] = [];
+  const seen = new Set<string>();
+
+  for (const employee of enterpriseEmployees) {
+    if (!employee.systemId.toUpperCase().includes(normalized)) continue;
+    const key = `employee-${employee.systemId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    results.push({
+      id: key,
+      name: employee.name,
+      systemId: employee.systemId,
+      type: "employee",
+      company: employee.company,
+    });
+  }
+
+  for (const beneficiary of enterpriseBeneficiaries) {
+    if (!beneficiary.matricule.toUpperCase().includes(normalized)) continue;
+    const key = `beneficiary-${beneficiary.matricule}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    results.push({
+      id: key,
+      name: beneficiary.name,
+      systemId: beneficiary.matricule,
+      type: "beneficiary",
+      company: beneficiary.company,
+      subtitle: beneficiary.employee,
+    });
+  }
+
+  return results;
+}
+
 export const admissions: Admission[] = [
   {
     id: "1",
@@ -432,6 +613,345 @@ export const admissions: Admission[] = [
     status: "inProgress",
   },
 ];
+
+/** Admissions CEEC — compte entreprise */
+export const enterpriseAdmissions: Admission[] = [
+  {
+    id: "ent-adm-1",
+    date: "26/06/2026",
+    time: "09:43",
+    patient: "MWEMA",
+    patientSub: "MUNGU",
+    patientType: "beneficiary",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-2",
+    date: "26/06/2026",
+    time: "08:17",
+    patient: "KALONJI",
+    patientSub: "PAQUES",
+    patientType: "employee",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-3",
+    date: "26/06/2026",
+    time: "07:55",
+    patient: "ABEMBA",
+    patientSub: "JUVENAL",
+    patientType: "employee",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-4",
+    date: "25/06/2026",
+    time: "18:22",
+    patient: "IMANI",
+    patientSub: "TUMBA",
+    patientType: "beneficiary",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-5",
+    date: "25/06/2026",
+    time: "14:08",
+    patient: "MUKENDI",
+    patientSub: "MARIE",
+    patientType: "beneficiary",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-6",
+    date: "25/06/2026",
+    time: "11:31",
+    patient: "KABONGO",
+    patientSub: "PAUL",
+    patientType: "employee",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-7",
+    date: "24/06/2026",
+    time: "16:45",
+    patient: "BUKASA",
+    patientSub: "BUKASA",
+    patientType: "employee",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+  {
+    id: "ent-adm-8",
+    date: "24/06/2026",
+    time: "10:28",
+    patient: "LUSHIMBA",
+    patientSub: "NGOLO",
+    patientType: "beneficiary",
+    hospital: "Medecin de nuit",
+    company: CEEC_COMPANY_LABEL,
+    status: "inProgress",
+    motif: "Admission SafeCheck",
+  },
+];
+
+/** Admissions prestataire Medecin de nuit */
+export const hospitalAdmissions: Admission[] = enterpriseAdmissions;
+
+/** Litiges prestataire Medecin de nuit */
+export const hospitalDisputes: Dispute[] = [];
+
+export const disputeStatusFilterOptions = [
+  { value: "", label: "Tous les statuts" },
+  { value: "inProgress", label: "En cours" },
+  { value: "resolved", label: "Traité" },
+  { value: "rejected", label: "Rejeté" },
+] as const;
+
+export const processedDisputeStatusFilterOptions = [
+  { value: "closed", label: "Clôturé" },
+  { value: "resolved", label: "Traité" },
+  { value: "rejected", label: "Rejeté" },
+] as const;
+
+export const PROCESSED_DISPUTE_DEFAULT_STATUS = "closed" as const;
+
+/** Conversations messagerie CEEC — compte entreprise */
+export const enterpriseMessageThreads: MessageThread[] = [
+  {
+    id: "thread-support",
+    name: "Support SafeCheck",
+    subtitle: "Assistance plateforme",
+    avatarFallback: "SS",
+    lastMessage: "Votre demande de prise en charge a été transmise à l'équipe médicale.",
+    lastMessageAt: "10:24",
+    lastMessageDate: "26/06/2026",
+    unreadCount: 2,
+    online: true,
+  },
+  {
+    id: "thread-mdn",
+    name: "Medecin de nuit",
+    subtitle: "Prestataire de soins",
+    avatar: "/mdn-2.png",
+    avatarFallback: "MD",
+    lastMessage: "L'admission de MWEMA MUNGU est confirmée pour ce matin.",
+    lastMessageAt: "09:43",
+    lastMessageDate: "26/06/2026",
+    unreadCount: 1,
+    online: true,
+  },
+  {
+    id: "thread-billing",
+    name: "Service Facturation",
+    subtitle: "SafeCheck RDC",
+    avatarFallback: "SF",
+    lastMessage: "La facture FAC-2026-0045 est en cours de validation.",
+    lastMessageAt: "16:12",
+    lastMessageDate: "25/06/2026",
+    unreadCount: 0,
+    online: false,
+  },
+  {
+    id: "thread-hr",
+    name: "RH CEEC",
+    subtitle: "Gestion des effectifs",
+    avatarFallback: "RH",
+    lastMessage: "Merci pour la liste des nouveaux bénéficiaires transmise hier.",
+    lastMessageAt: "14:30",
+    lastMessageDate: "24/06/2026",
+    unreadCount: 0,
+    online: false,
+  },
+  {
+    id: "thread-audit",
+    name: "Audit & Conformité",
+    subtitle: "SafeCheck RDC",
+    avatarFallback: "AC",
+    lastMessage: "Le rapport trimestriel est disponible dans votre espace documents.",
+    lastMessageAt: "11:05",
+    lastMessageDate: "23/06/2026",
+    unreadCount: 0,
+    online: true,
+  },
+];
+
+export const enterpriseChatMessages: ChatMessage[] = [
+  {
+    id: "msg-1",
+    threadId: "thread-support",
+    sender: "them",
+    content: "Bonjour, comment pouvons-nous vous aider aujourd'hui ?",
+    time: "09:10",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-2",
+    threadId: "thread-support",
+    sender: "me",
+    content: "Bonjour, nous souhaitons une prise en charge urgente pour un employé admis ce matin.",
+    time: "09:15",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-3",
+    threadId: "thread-support",
+    sender: "them",
+    content: "Merci pour votre message. Pouvez-vous préciser le matricule de l'employé concerné ?",
+    time: "09:18",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-4",
+    threadId: "thread-support",
+    sender: "me",
+    content: "Matricule 982 — MWEMA MUNGU, admission à Medecin de nuit.",
+    time: "09:22",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-5",
+    threadId: "thread-support",
+    sender: "them",
+    content: "Votre demande de prise en charge a été transmise à l'équipe médicale.",
+    time: "10:24",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-6",
+    threadId: "thread-mdn",
+    sender: "them",
+    content: "Bonjour CEEC, nous avons reçu la notification d'admission pour votre ayant droit.",
+    time: "08:50",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-7",
+    threadId: "thread-mdn",
+    sender: "me",
+    content: "Pouvez-vous confirmer la prise en charge pour MWEMA MUNGU ?",
+    time: "09:12",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-8",
+    threadId: "thread-mdn",
+    sender: "them",
+    content: "L'admission de MWEMA MUNGU est confirmée pour ce matin.",
+    time: "09:43",
+    date: "26/06/2026",
+  },
+  {
+    id: "msg-9",
+    threadId: "thread-billing",
+    sender: "them",
+    content: "Bonjour, la facture FAC-2026-0045 relative à juin 2026 a été soumise.",
+    time: "15:40",
+    date: "25/06/2026",
+  },
+  {
+    id: "msg-10",
+    threadId: "thread-billing",
+    sender: "me",
+    content: "Merci, nous procéderons à la validation dans les 48h.",
+    time: "15:55",
+    date: "25/06/2026",
+  },
+  {
+    id: "msg-11",
+    threadId: "thread-billing",
+    sender: "them",
+    content: "La facture FAC-2026-0045 est en cours de validation.",
+    time: "16:12",
+    date: "25/06/2026",
+  },
+  {
+    id: "msg-12",
+    threadId: "thread-hr",
+    sender: "me",
+    content: "Voici la liste des nouveaux bénéficiaires enregistrés cette semaine.",
+    time: "14:10",
+    date: "24/06/2026",
+  },
+  {
+    id: "msg-13",
+    threadId: "thread-hr",
+    sender: "them",
+    content: "Merci pour la liste des nouveaux bénéficiaires transmise hier.",
+    time: "14:30",
+    date: "24/06/2026",
+  },
+  {
+    id: "msg-14",
+    threadId: "thread-audit",
+    sender: "them",
+    content: "Le rapport d'audit Q2 2026 est prêt pour consultation.",
+    time: "10:45",
+    date: "23/06/2026",
+  },
+  {
+    id: "msg-15",
+    threadId: "thread-audit",
+    sender: "me",
+    content: "Parfait, notre équipe va le examiner cette semaine.",
+    time: "11:00",
+    date: "23/06/2026",
+  },
+  {
+    id: "msg-16",
+    threadId: "thread-audit",
+    sender: "them",
+    content: "Le rapport trimestriel est disponible dans votre espace documents.",
+    time: "11:05",
+    date: "23/06/2026",
+  },
+];
+
+/** Profil utilisateur CEEC — compte entreprise */
+export const enterpriseUserProfile: EnterpriseUserProfile = {
+  photo: "/CEEC.jpg",
+  username: "ceec",
+  email: "ceec@safecheckrdc.com",
+  companyName: CEEC_COMPANY_LABEL,
+  shortName: "ceec",
+  address: "n°3989 av des cliniques kinshasa/gombe",
+  phone: "+243 860 406 957",
+};
+
+/** Profil utilisateur Medecin de nuit — compte prestataire */
+export const hospitalUserProfile: EnterpriseUserProfile = {
+  photo: "/mdn-2.png",
+  username: "mdn",
+  email: "mdn@safecheckrdc.com",
+  companyName: "Medecin de nuit",
+  shortName: "mdn",
+  address: "Avenue de la Science, Kinshasa/Gombe",
+  phone: "+243 810 203 040",
+};
+
+/** Profil entreprise CEEC */
+export const enterpriseCompanyProfile: EnterpriseCompanyProfile = {
+  name: CEEC_COMPANY_LABEL,
+};
 
 export const admissionStatusOptions = [
   { value: "", label: "Tous les statuts" },
@@ -897,6 +1417,297 @@ export const invoices: Invoice[] = [
   { id: "17", displayId: 6, reference: "FAC-2026-006", hospital: "mwangeji", company: "Centre d'Expertise d'Evaluation et de Certification (CEEC)", amount: 1480, submittedDate: "04/06/2026", period: "Mai 2026", delayDays: 19, status: "pending", reviewStatus: "inReview", createdAt: "2026-06-04 08:09:45", fileName: "invoice-6.pdf", urgent: false },
 ];
 
+/** Factures visibles sur le compte entreprise CEEC (23 entrées) */
+export const enterpriseInvoices: Invoice[] = Array.from({ length: 23 }, (_, index) => {
+  const displayId = 23 - index;
+  const hospital = displayId <= 5 ? "mwangeji" : "afiadonbosco";
+
+  return {
+    id: `ent-${displayId}`,
+    displayId,
+    reference: `FAC-2026-${String(displayId).padStart(3, "0")}`,
+    hospital,
+    company: "ceec",
+    amount: 1200 + displayId * 175,
+    submittedDate: `${String(Math.max(1, 28 - displayId)).padStart(2, "0")}/06/2026`,
+    period: "Juin 2026",
+    delayDays: Math.max(1, 24 - displayId),
+    status: "pending" as const,
+    reviewStatus: "submitted" as const,
+    createdAt: `2026-06-${String(Math.max(1, 28 - displayId)).padStart(2, "0")} 08:00:00`,
+    fileName: `invoice-${displayId}.pdf`,
+    urgent: false,
+  };
+});
+
+const ceecCompany = "Centre d'Expertise d'Evaluation et de Certification (CEEC)";
+
+/** Factures visibles sur le compte prestataire Medecin de nuit (9 entrées) */
+export const hospitalInvoices: Invoice[] = [
+  {
+    id: "h-inv-20",
+    displayId: 20,
+    reference: "FAC-2026-020",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 3200,
+    submittedDate: "17/06/2026",
+    period: "Juin 2026",
+    delayDays: 7,
+    status: "pending",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-17 11:05:33",
+    fileName: "invoice-20.pdf",
+    urgent: false,
+  },
+  {
+    id: "h-inv-18",
+    displayId: 18,
+    reference: "FAC-2026-018",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 980,
+    submittedDate: "15/06/2026",
+    period: "Mai 2026",
+    delayDays: 9,
+    status: "pending",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-15 16:40:02",
+    fileName: "invoice-18.pdf",
+    urgent: false,
+  },
+  {
+    id: "h-inv-17",
+    displayId: 17,
+    reference: "FAC-2026-017",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 4450,
+    submittedDate: "14/06/2026",
+    period: "Mai 2026",
+    delayDays: 10,
+    status: "pending",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-14 08:55:17",
+    fileName: "invoice-17.pdf",
+    urgent: false,
+  },
+  {
+    id: "h-inv-16",
+    displayId: 16,
+    reference: "FAC-2026-016",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 22100,
+    submittedDate: "13/06/2026",
+    period: "Mai 2026",
+    delayDays: 11,
+    status: "pending",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-13 13:12:29",
+    fileName: "invoice-16.pdf",
+    urgent: true,
+  },
+  {
+    id: "h-inv-15",
+    displayId: 15,
+    reference: "FAC-2026-015",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 760,
+    submittedDate: "12/06/2026",
+    period: "Mai 2026",
+    delayDays: 12,
+    status: "pending",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-12 10:27:55",
+    fileName: "invoice-15.pdf",
+    urgent: false,
+  },
+  {
+    id: "h-inv-14",
+    displayId: 14,
+    reference: "FAC-2026-014",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 18900,
+    submittedDate: "11/06/2026",
+    period: "Mai 2026",
+    delayDays: 13,
+    status: "approved",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-11 15:33:41",
+    fileName: "invoice-14.pdf",
+    urgent: true,
+  },
+  {
+    id: "h-inv-13",
+    displayId: 13,
+    reference: "FAC-2026-013",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 25640.96,
+    submittedDate: "06/06/2026",
+    period: "Mai 2026",
+    delayDays: 20,
+    status: "pending",
+    reviewStatus: "inReview",
+    createdAt: "2026-06-10 07:51:08",
+    fileName: "invoice-13.pdf",
+    urgent: true,
+  },
+  {
+    id: "h-inv-12",
+    displayId: 12,
+    reference: "FAC-2026-012",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 12300,
+    submittedDate: "09/06/2026",
+    period: "Mai 2026",
+    delayDays: 15,
+    status: "pending",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-09 12:04:22",
+    fileName: "invoice-12.pdf",
+    urgent: false,
+  },
+  {
+    id: "h-inv-11",
+    displayId: 11,
+    reference: "FAC-2026-011",
+    hospital: "Medecin de nuit",
+    company: ceecCompany,
+    amount: 2100,
+    submittedDate: "08/06/2026",
+    period: "Mai 2026",
+    delayDays: 16,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-08 17:19:36",
+    fileName: "invoice-11.pdf",
+    urgent: false,
+  },
+];
+
+export const hospitalDisputeInvoiceOptions: InvoiceOption[] = hospitalInvoices.map(
+  (invoice) => ({
+    value: invoice.id,
+    label: `${invoice.reference} — ${invoice.company}`,
+  }),
+);
+
+export function getEnterpriseInvoiceDetail(displayId: number): EnterpriseInvoiceDetail | null {
+  const invoice = enterpriseInvoices.find((entry) => entry.displayId === displayId);
+  if (!invoice) return null;
+
+  if (displayId === 23) {
+    return {
+      displayId: 23,
+      patientEmployee: null,
+      company: CEEC_COMPANY_LABEL,
+      hospital: "mwangeji",
+      treatmentType: "forfaitaire",
+      invoiceNature: "forfait_mensuel",
+      providerReference: "N005",
+      periodStart: "01/05/2026",
+      periodEnd: "31/05/2026",
+      submissionNotes:
+        "Forfait mensuel — 139 familles rattachées à ce prestataire × $80.00 = $11120.00 (effectif système : 35)",
+      medicalActs: [],
+      totalAmount: 11120,
+      coveredAmount: 11120,
+      submittedAt: "24/06/2026 à 16:00",
+      status: "submitted",
+      fileName: invoice.fileName,
+    };
+  }
+
+  const isForfait = displayId % 2 === 1;
+  const totalAmount = invoice.amount;
+
+  return {
+    displayId: invoice.displayId,
+    patientEmployee: displayId % 3 === 0 ? "ABEMBA ATEBA Juvenal" : null,
+    company: CEEC_COMPANY_LABEL,
+    hospital: invoice.hospital,
+    treatmentType: isForfait ? "forfaitaire" : "standard",
+    invoiceNature: isForfait ? "forfait_mensuel" : "classique",
+    providerReference: `N${String(displayId).padStart(3, "0")}`,
+    periodStart: "01/06/2026",
+    periodEnd: "30/06/2026",
+    submissionNotes: isForfait
+      ? `Forfait mensuel — prestataire ${invoice.hospital} pour la période ${invoice.period}.`
+      : `Facture classique soumise pour la période ${invoice.period}.`,
+    medicalActs: isForfait
+      ? []
+      : [
+          {
+            id: `${invoice.id}-act-1`,
+            code: "ACT-001",
+            label: "Consultation générale",
+            cost: Math.round(totalAmount * 0.45),
+            date: invoice.submittedDate,
+          },
+          {
+            id: `${invoice.id}-act-2`,
+            code: "ACT-014",
+            label: "Analyses laboratoire",
+            cost: Math.round(totalAmount * 0.55),
+            date: invoice.submittedDate,
+          },
+        ],
+    totalAmount,
+    coveredAmount: totalAmount,
+    submittedAt: `${invoice.submittedDate} à 16:00`,
+    status: "submitted",
+    fileName: invoice.fileName,
+  };
+}
+
+/** Factures approuvées à payer — compte entreprise CEEC */
+export const enterpriseApprovedInvoices: Invoice[] = [
+  {
+    id: "ent-ap-12",
+    displayId: 12,
+    reference: "FAC-2026-012",
+    hospital: "Medecin de nuit",
+    company: "ceec",
+    amount: 8450,
+    submittedDate: "09/06/2026",
+    period: "Juin 2026",
+    delayDays: 15,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-09 12:04:22",
+    fileName: "invoice-12.pdf",
+    urgent: false,
+  },
+  {
+    id: "ent-ap-11",
+    displayId: 11,
+    reference: "FAC-2026-011",
+    hospital: "Medecin de nuit",
+    company: "ceec",
+    amount: 6200,
+    submittedDate: "08/06/2026",
+    period: "Juin 2026",
+    delayDays: 16,
+    status: "approved",
+    reviewStatus: "submitted",
+    createdAt: "2026-06-08 17:19:36",
+    fileName: "invoice-11.pdf",
+    urgent: false,
+  },
+];
+
+export const enterpriseInvoiceStatusFilterOptions = [
+  { value: "", label: "Tous statuts" },
+  { value: "submitted", label: "Soumise" },
+  { value: "inReview", label: "En examen" },
+  { value: "approved", label: "Approuvée" },
+];
+
 export const pendingAuditHospitalFilterOptions = toHospitalSelectOptions("Tous");
 
 export const pendingAuditCompanyFilterOptions = toCompanySelectOptions("Toutes");
@@ -1137,6 +1948,26 @@ export const hospitalActs: HospitalAct[] = [
   { id: "7", hospital: "Centre Médical Diamant", code: "CONS-GEN", label: "Consultation générale", hospitalRate: "16 USD", status: "active" },
   { id: "8", hospital: "Centre Médical Diamant", code: "IMG-RX", label: "Radiographie standard", hospitalRate: "22 USD", status: "active" },
 ];
+
+export const providerMedicalActsStats = {
+  aiBatchSize: 20,
+} as const;
+
+export const providerMedicalActs: ProviderMedicalAct[] =
+  providerMedicalActsData as ProviderMedicalAct[];
+
+export function getProviderMedicalActsStats() {
+  return {
+    total: providerMedicalActs.length,
+    pendingValidation: providerMedicalActs.filter((act) => act.pendingValidation).length,
+    aiBatchSize: providerMedicalActsStats.aiBatchSize,
+  };
+}
+
+export const providerMedicalActsCsvExample = `code,libelle,cout
+CONS001,Consultation générale,50.00
+PHARM-010,Paracétamol 500mg,2.50
+CHIR-200,Petite chirurgie ambulatoire,180.00`;
 
 export const categoryValidationStats = {
   toValidate: 53,

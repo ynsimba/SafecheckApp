@@ -27,6 +27,7 @@ export type SafecheckTranslations = {
     email: string;
     password: string;
     remember: string;
+    forgotPassword: string;
     submit: string;
     secure: string;
     access: string;
@@ -37,6 +38,8 @@ export type SafecheckTranslations = {
   accountType: {
     title: string;
     subtitle: string;
+    accountLabel: string;
+    placeholder: string;
     continue: string;
     selected: string;
     backToLogin: string;
@@ -52,6 +55,172 @@ export type SafecheckTranslations = {
     hospitalWelcome: string;
     enterpriseWelcome: string;
     stats: Record<string, Record<string, string>>;
+    enterpriseBoard: {
+      pageTitle: string;
+      subtitle: string;
+      filterDisclaimer: string;
+      filters: {
+        from: string;
+        to: string;
+        hospital: string;
+        apply: string;
+        fullHistory: string;
+      };
+      sections: {
+        synthesis: string;
+        invoicesAdmissions: string;
+        quickAccess: string;
+      };
+      quickAccess: Record<"admissions" | "invoices" | "agents" | "beneficiaries", string>;
+      visitDistribution: {
+        title: string;
+        viewAll: string;
+        agents: string;
+        spouses: string;
+        children: string;
+      };
+      pathologies: {
+        title: string;
+      };
+      careTypes: {
+        title: string;
+        columns: {
+          type: string;
+          quantity: string;
+          price: string;
+        };
+        rows: Record<
+          "pharmacy" | "nursing" | "imagingLab" | "consultation" | "surgery" | "rehabilitation",
+          string
+        >;
+      };
+      agePyramid: {
+        title: string;
+        subtitle: string;
+      };
+      budget: {
+        title: string;
+        allocated: string;
+        annualForecast: string;
+        periodRange: string;
+        cumulative: string;
+        cumulativeOn: string;
+        outOfPackage: string;
+        outOfPackageOn: string;
+      };
+      averageConsumption: {
+        title: string;
+        subtitle: string;
+        attendanceRate: string;
+        amountPerAdmission: string;
+        amountPerAgent: string;
+        admittedAgents: string;
+      };
+      workforce: {
+        title: string;
+        subtitle: string;
+        total: string;
+        agents: string;
+        spouses: string;
+        children: string;
+      };
+      attendance: {
+        title: string;
+        subtitle: string;
+        total: string;
+        agents: string;
+        spouses: string;
+        children: string;
+      };
+      metrics: {
+        admissions: string;
+        allInvoices: string;
+        outOfPackageInvoices: string;
+        inProgress: string;
+        validated: string;
+        savings: string;
+        dailyAttendance: string;
+      };
+    };
+    enterpriseAlerts: {
+      invoiceValidated: {
+        title: string;
+        message: string;
+      };
+      budgetCumulative: {
+        title: string;
+        message: string;
+      };
+      budgetOutOfPackage: {
+        title: string;
+        message: string;
+      };
+    };
+    hospitalBoard: {
+      pageTitle: string;
+      subtitle: string;
+      indicators: Record<
+        "invoices" | "submitted" | "paid" | "review" | "approved" | "rejected" | "revenue",
+        string
+      >;
+      indicatorFooters: Record<
+        "cumulative" | "pending" | "settled" | "inProgress" | "validated" | "toFix" | "thisMonth",
+        string
+      >;
+      quickActions: Record<"admission" | "submit" | "invoices" | "admissions", string>;
+      invoiceDistribution: {
+        title: string;
+        labels: Record<"submitted" | "review" | "approved" | "paid" | "rejected", string>;
+      };
+      financials: {
+        title: string;
+        totalBilled: string;
+        paid: string;
+        pending: string;
+        validationRate: string;
+      };
+      topClients: {
+        title: string;
+        columns: {
+          company: string;
+          invoices: string;
+          totalAmount: string;
+        };
+      };
+      filters: {
+        search: string;
+        searchPlaceholder: string;
+        company: string;
+        allCompanies: string;
+        from: string;
+        to: string;
+        reset: string;
+      };
+      submittedInvoices: {
+        title: string;
+        show: string;
+        entries: string;
+        search: string;
+        urgent: string;
+        submitted: string;
+        download: string;
+        view: string;
+        previous: string;
+        next: string;
+        pagination: string;
+        columns: {
+          id: string;
+          company: string;
+          amount: string;
+          submittedDate: string;
+          delay: string;
+          priority: string;
+          status: string;
+          invoice: string;
+          actions: string;
+        };
+      };
+    };
   };
   adminDashboard: {
     pageTitle: string;
@@ -115,6 +284,22 @@ export type SafecheckTranslations = {
         "fullName" | "companyMatricule" | "birthDate" | "gender" | "company" | "assignedHospital" | "position" | "phone" | "email" | "city" | "province",
         string
       >;
+    };
+    enterpriseList: {
+      empty: string;
+      columns: Record<
+        "photo" | "name" | "systemId" | "matricule" | "branch" | "province" | "status",
+        string
+      >;
+      statuses: Record<"active" | "inactive", string>;
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
     };
   };
   branchesPage: {
@@ -232,10 +417,43 @@ export type SafecheckTranslations = {
     title: string;
     columns: Record<string, string>;
     fields: Record<string, string>;
+    enterpriseList: {
+      searchPlaceholder: string;
+      exportCsv: string;
+      backToEmployees: string;
+      empty: string;
+      columns: Record<
+        "photo" | "name" | "relation" | "systemId" | "companyMatricule" | "company",
+        string
+      >;
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
+    };
   };
   admissions: {
     title: string;
     listTitle: string;
+    create: {
+      pageTitle: string;
+      backToList: string;
+      instructions: string;
+      step1Title: string;
+      systemIdLabel: string;
+      systemIdPlaceholder: string;
+      systemIdHint: string;
+      search: string;
+      scanQrLabel: string;
+      scanQrButton: string;
+      noResults: string;
+      selectPatient: string;
+      scanUnavailable: string;
+    };
     exportCsv: string;
     searchPlaceholder: string;
     columns: Record<"date" | "patient" | "type" | "hospital" | "company" | "status" | "actions", string>;
@@ -255,6 +473,123 @@ export type SafecheckTranslations = {
     };
     patientTypes: Record<"employee" | "beneficiary", string>;
     statuses: Record<"inProgress" | "completed" | "cancelled", string>;
+    enterpriseList: {
+      pageTitle: string;
+      searchPlaceholder: string;
+      exportCsv: string;
+      empty: string;
+      defaultMotif: string;
+      patientTypes: Record<"employee" | "beneficiary", string>;
+      columns: Record<
+        "date" | "patient" | "type" | "hospital" | "status" | "reason" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
+    };
+    hospitalList: {
+      pageTitle: string;
+      searchPlaceholder: string;
+      exportCsv: string;
+      empty: string;
+      patientTypes: Record<"employee" | "beneficiary", string>;
+      columns: Record<
+        "date" | "patient" | "type" | "company" | "status" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
+    };
+  };
+  messaging: {
+    pageTitle: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    emptyList: string;
+    filters: {
+      all: string;
+      unread: string;
+    };
+    chat: {
+      online: string;
+      offline: string;
+      placeholder: string;
+      send: string;
+      backToList: string;
+      today: string;
+      yesterday: string;
+      selectConversation: string;
+    };
+  };
+  settingsPage: {
+    userProfile: {
+      pageTitle: string;
+      badge: string;
+      contactTitle: string;
+      tabs: {
+        information: string;
+        security: string;
+      };
+      sections: {
+        userAccount: string;
+        companyInfo: string;
+        profilePhoto: string;
+        security: string;
+      };
+      fields: Record<
+        | "username"
+        | "email"
+        | "companyName"
+        | "address"
+        | "phone"
+        | "profilePhoto"
+        | "currentPassword"
+        | "newPassword"
+        | "confirmPassword",
+        string
+      >;
+      photoHint: string;
+      chooseFile: string;
+      noFileSelected: string;
+      save: string;
+      reset: string;
+      updatePassword: string;
+      hospital: {
+        badge: string;
+        sections: {
+          providerInfo: string;
+        };
+        fields: {
+          providerName: string;
+        };
+      };
+    };
+    companyProfile: {
+      pageTitle: string;
+      sectionTitle: string;
+      fields: {
+        companyName: string;
+      };
+      save: string;
+    };
   };
   packages: {
     title: string;
@@ -553,6 +888,47 @@ export type SafecheckTranslations = {
         careTypes: Record<"nursing" | "consultation" | "surgery" | "imagingLab", string>;
       };
     };
+    medicalActs: {
+      pageTitle: string;
+      import: {
+        title: string;
+        fileLabel: string;
+        chooseFile: string;
+        noFileSelected: string;
+        formatHint: string;
+        submit: string;
+        downloadExample: string;
+        duplicateHint: string;
+        selectFileFirst: string;
+        success: string;
+      };
+      create: {
+        title: string;
+        submit: string;
+        validationError: string;
+        duplicateCode: string;
+        success: string;
+        fields: Record<"code" | "label" | "cost", string>;
+        placeholders: Record<"code" | "label" | "cost", string>;
+      };
+      list: {
+        title: string;
+        pendingBadge: string;
+        rules: string;
+        ai: string;
+        delete: string;
+        deleteSuccess: string;
+        searchPlaceholder: string;
+        pagination: string;
+        previous: string;
+        next: string;
+        columns: Record<"label" | "careType" | "cost" | "createdAt" | "action", string>;
+      };
+      careTypes: Record<
+        "pharmacy" | "nursing" | "consultation" | "surgery" | "imagingLab",
+        string
+      >;
+    };
     categoryValidation: {
       title: string;
       exportCsv: string;
@@ -596,14 +972,23 @@ export type SafecheckTranslations = {
     create: string;
     newTitle: string;
     submit: string;
+    listPlaceholder: string;
+    processedPlaceholder: string;
+    createForm: {
+      backToList: string;
+    };
+    list: {
+      pageTitle: string;
+      createButton: string;
+      allStatuses: string;
+      empty: string;
+      statuses: Record<"inProgress" | "resolved" | "rejected" | "closed", string>;
+    };
     fields: {
       invoice: string;
       invoicePlaceholder: string;
-      invoiceHint: string;
+      title: string;
       description: string;
-      descriptionPlaceholder: string;
-      descriptionHelp: string;
-      descriptionItems: readonly string[];
     };
   };
   invoices: {
@@ -668,6 +1053,104 @@ export type SafecheckTranslations = {
       actions: {
         view: string;
         edit: string;
+      };
+    };
+    enterpriseAll: {
+      searchPlaceholder: string;
+      exportCsv: string;
+      download: string;
+      empty: string;
+      allStatuses: string;
+      statuses: Record<"inReview" | "submitted" | "approved", string>;
+      columns: Record<
+        "id" | "hospital" | "company" | "invoice" | "status" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
+    };
+    hospitalView: {
+      searchPlaceholder: string;
+      exportCsv: string;
+      download: string;
+      empty: string;
+      allStatuses: string;
+      statuses: Record<"inReview" | "submitted" | "approved", string>;
+      columns: Record<"id" | "company" | "invoice" | "status" | "actions", string>;
+      actions: {
+        view: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
+      };
+    };
+    enterpriseDetail: {
+      pageTitle: string;
+      notFound: string;
+      download: string;
+      print: string;
+      back: string;
+      sections: {
+        info: string;
+        acts: string;
+        document: string;
+        tracking: string;
+      };
+      fields: Record<
+        | "patientEmployee"
+        | "company"
+        | "hospital"
+        | "treatmentType"
+        | "invoiceNature"
+        | "providerReference"
+        | "period"
+        | "submissionNotes"
+        | "number"
+        | "submittedAt"
+        | "totalAmount"
+        | "coveredAmount"
+        | "currentStatus",
+        string
+      >;
+      treatmentTypes: Record<"forfaitaire" | "standard", string>;
+      invoiceNatures: Record<"forfait_mensuel" | "classique", string>;
+      actColumns: readonly [string, string, string, string];
+      emptyActs: string;
+      totalBilled: string;
+      documentHint: string;
+    };
+    enterpriseApproved: {
+      download: string;
+      empty: string;
+      status: string;
+      columns: Record<
+        "id" | "hospital" | "company" | "invoice" | "status" | "actions",
+        string
+      >;
+      actions: {
+        view: string;
+      };
+      pagination: {
+        showing: string;
+        to: string;
+        of: string;
+        entries: string;
+        previous: string;
+        next: string;
       };
     };
     approved: {

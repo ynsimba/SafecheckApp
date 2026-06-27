@@ -1,5 +1,5 @@
-import { BeneficiariesPage } from "@/modules/safecheck";
+import { BeneficiariesPageRouter } from "@/modules/safecheck/pages/BeneficiariesPageRouter";
 
 export default function BeneficiariesRoute() {
-  return <BeneficiariesPage />;
+  return <BeneficiariesPageRouter />;
 }

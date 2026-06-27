@@ -1,5 +1,3 @@
-"use client";
-
 import { MoreVertical } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 

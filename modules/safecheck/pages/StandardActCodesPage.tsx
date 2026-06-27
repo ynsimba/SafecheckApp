@@ -1,8 +1,6 @@
-"use client";
-
+import { useLocation } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ChevronUp,
@@ -21,12 +19,11 @@ import {
   exportStandardActCodesCsv,
   loadStandardActCodes,
 } from "../standardActCodesStorage";
-import type { StandardActCode } from "../types";
 
 export function StandardActCodesPage() {
   const { t } = useTranslation();
   const labels = t.safecheck.acts.standardCodes;
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [topSearch, setTopSearch] = useState("");
   const [tableSearch, setTableSearch] = useState("");
   const [pageSize, setPageSize] = useState(25);
@@ -87,7 +84,7 @@ export function StandardActCodesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/acts/standard-codes/create"
+          to="/dashboard/acts/standard-codes/create"
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />
@@ -193,7 +190,7 @@ export function StandardActCodesPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
                       <Link
-                        href={`/dashboard/acts/standard-codes/${act.id}/edit`}
+                        to={`/dashboard/acts/standard-codes/${act.id}/edit`}
                         className="inline-flex h-7 w-7 items-center justify-center rounded border border-yellow/50 bg-yellow/10 text-yellow hover:bg-yellow-soft"
                       >
                         <Pencil size={13} />

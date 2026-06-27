@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   Briefcase,
   Building2,
@@ -195,7 +193,7 @@ export function SubmitInvoicePage() {
             </div>
             <div className="mt-4">
               <Link
-                href="/dashboard/invoices/pending"
+                to="/dashboard/invoices/pending"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90"
               >
                 {labels.viewPending}

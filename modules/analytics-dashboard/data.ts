@@ -1,4 +1,3 @@
-import type { AnalyticsStat, DeviceData, TopPage, TrafficPoint, TrafficSource } from "./types";
 
 export const analyticsStats: AnalyticsStat[] = [
   { id: "visitors", label: "Visitors", value: "124.5k", change: "+18.2%", bg: "bg-primary-soft", color: "text-primary" },

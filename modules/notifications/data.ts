@@ -1,4 +1,3 @@
-import type { Notification } from "./types";
 
 const now = Date.now();
 const minute = 60_000;

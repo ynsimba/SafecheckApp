@@ -1,5 +1,3 @@
-"use client";
-
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 
 export function LanguageSwitcher() {

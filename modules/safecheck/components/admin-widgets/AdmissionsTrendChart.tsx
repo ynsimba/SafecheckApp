@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   AreaChart,
   Area,
@@ -22,7 +20,7 @@ export function AdmissionsTrendChart() {
   const { t } = useTranslation();
 
   return (
-    <Link href="/dashboard/admissions" className="block lg:col-span-2">
+    <Link to="/dashboard/admissions" className="block lg:col-span-2">
       <DashboardCard title={t.safecheck.adminDashboard.admissionsTrend} className="transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]">
       <ResponsiveContainer width="100%" height={260}>
         <AreaChart data={adminAdmissionsTrend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>

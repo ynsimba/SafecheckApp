@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   FileText,
   Clock,
@@ -65,7 +63,7 @@ export function AdminKeyIndicators() {
           return (
             <Link
               key={indicator.id}
-              href={adminIndicatorRoutes[indicator.id as keyof typeof adminIndicatorRoutes]}
+              to={adminIndicatorRoutes[indicator.id as keyof typeof adminIndicatorRoutes]}
               className="theme-card flex items-center gap-4 p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
             >
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-soft">
@@ -100,7 +98,7 @@ export function AdminQuickLinks() {
         return (
           <Link
             key={link.id}
-            href={link.href}
+            to={link.href}
             className="theme-card flex flex-col items-center justify-center px-4 py-6 transition-colors hover:border-accent/40 hover:bg-card-muted"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft">

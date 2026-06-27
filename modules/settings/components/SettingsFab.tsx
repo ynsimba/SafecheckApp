@@ -1,5 +1,3 @@
-"use client";
-
 import { Settings } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useSettings } from "../SettingsProvider";

@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
   Bar,
   BarChart,
@@ -59,7 +56,7 @@ function ChartCard({ title, icon, badge, badgeClassName, href, children }: Chart
   if (href) {
     return (
       <Link
-        href={href}
+        to={href}
         className="theme-card block p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
       >
         {content}
@@ -88,7 +85,7 @@ export function StatisticsInsightsSection() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartCard
           title={labels.frequentDiagnostics}
-          href={statisticsChartRoutes.frequentDiagnostics}
+          to={statisticsChartRoutes.frequentDiagnostics}
           badge={labels.top8}
           badgeClassName="bg-purple-soft text-purple"
           icon={
@@ -125,7 +122,7 @@ export function StatisticsInsightsSection() {
 
         <ChartCard
           title={labels.companyExpenses}
-          href={statisticsChartRoutes.companyExpenses}
+          to={statisticsChartRoutes.companyExpenses}
           badge={labels.year2026}
           badgeClassName="bg-teal-soft text-teal"
           icon={
@@ -166,7 +163,7 @@ export function StatisticsInsightsSection() {
 
         <ChartCard
           title={labels.topHospitals}
-          href={statisticsChartRoutes.topHospitals}
+          to={statisticsChartRoutes.topHospitals}
           icon={
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-soft">
               <PlusCircle size={16} className="text-yellow" />

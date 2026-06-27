@@ -1,5 +1,3 @@
-"use client";
-
 import { AdminKeyIndicators, AdminQuickLinks } from "../components/admin-widgets/AdminDashboardSections";
 import { InvoiceDistributionChart } from "../components/admin-widgets/InvoiceDistributionChart";
 import { MonthlyVolumeChart } from "../components/admin-widgets/MonthlyVolumeChart";

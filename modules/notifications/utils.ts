@@ -1,4 +1,3 @@
-import type { NotificationTranslations } from "@/modules/notifications/types";
 
 export function formatNotificationTime(
   createdAt: number,

@@ -1,10 +1,7 @@
-"use client";
-
 import { useEffect } from "react";
 import { FlaskConical, Plus, Scissors, UserRound, X } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { cn } from "@/shared/lib/cn";
-import type { HospitalActCareType, HospitalActDetail } from "../types";
 
 type HospitalActsModalProps = {
   hospitalName: string;

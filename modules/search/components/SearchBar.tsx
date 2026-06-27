@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Search, X, FileText, LayoutDashboard, Zap, BarChart3 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useSearch } from "../SearchProvider";
@@ -109,7 +107,7 @@ export function SearchBar({ className }: SearchBarProps) {
                   return (
                     <li key={item.id}>
                       <Link
-                        href={item.href}
+                        to={item.href}
                         onClick={close}
                         className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-card-muted"
                       >

@@ -1,7 +1,4 @@
-"use client";
-
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
-import type { DonutSegment } from "../types";
 
 type MarketingDonutChartProps = {
   data: DonutSegment[];

@@ -1,5 +1,3 @@
-"use client";
-
 import { MainSidebar } from "@/modules/main-sidebar";
 import { Header } from "@/modules/header";
 import { SidebarProvider, useSidebar } from "./SidebarProvider";

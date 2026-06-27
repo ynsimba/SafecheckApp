@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Building2, MoreVertical, Pencil, Plus, Power, Trash2 } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { usePageActions } from "@/shared/hooks/usePageActions";
@@ -10,7 +8,6 @@ import { listActionRoutes } from "../navigation/dashboardRoutes";
 import { StatusBadge } from "../components/StatusBadge";
 import { FormField, inputClass, selectClass } from "../components/FormField";
 import { branches, statusOptions } from "../data";
-import type { Branch } from "../types";
 
 type BranchActionsMenuProps = {
   isOpen: boolean;
@@ -157,7 +154,7 @@ export function BranchesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.pageTitle}</h1>
         <Link
-          href="/dashboard/branches/create"
+          to="/dashboard/branches/create"
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />

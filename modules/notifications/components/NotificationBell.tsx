@@ -1,5 +1,3 @@
-"use client";
-
 import { Bell } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useNotifications } from "../NotificationProvider";

@@ -1,4 +1,3 @@
-import type { PaymentCard } from "../types";
 import { DarkPaymentCardClient } from "./DarkPaymentCardClient";
 
 type DarkPaymentCardProps = {

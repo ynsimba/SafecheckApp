@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -24,7 +22,7 @@ export function EditStandardDiagnosticCodePage({ diagnosticId }: EditStandardDia
     return (
       <div className="theme-card p-6 text-sm text-muted-foreground">
         {labels.notFound}
-        <Link href="/dashboard/acts/standard-diagnostics" className="ml-2 text-primary hover:underline">
+        <Link to="/dashboard/acts/standard-diagnostics" className="ml-2 text-primary hover:underline">
           {t.safecheck.back}
         </Link>
       </div>
@@ -43,7 +41,7 @@ export function EditStandardDiagnosticCodePage({ diagnosticId }: EditStandardDia
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/acts/standard-diagnostics"
+          to="/dashboard/acts/standard-diagnostics"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />

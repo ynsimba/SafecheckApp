@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { ArrowLeft, Building2, FileText, MapPin, Phone, User } from "lucide-react";
 import { useTranslation } from "@/shared/providers/LanguageProvider";
 import { useFormSuccess } from "@/shared/hooks/useFormSuccess";
@@ -23,7 +21,7 @@ export function AddProviderPage() {
 
       <div className="mb-4 flex justify-end">
         <Link
-          href="/dashboard/providers"
+          to="/dashboard/providers"
           className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
         >
           <ArrowLeft size={14} />
@@ -150,7 +148,7 @@ export function AddProviderPage() {
 
         <div className="mt-8 flex items-center justify-between">
           <Link
-            href="/dashboard/providers"
+            to="/dashboard/providers"
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-card-muted"
           >
             {t.safecheck.cancel}

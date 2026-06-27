@@ -12,7 +12,9 @@ export type IconName =
   | "settings"
   | "search"
   | "alert-circle"
-  | "file-plus";
+  | "file-plus"
+  | "message-circle"
+  | "message-alert";
 
 export type NavChild = {
   id: import("@/shared/i18n/safecheck/en").SafecheckNavKey;

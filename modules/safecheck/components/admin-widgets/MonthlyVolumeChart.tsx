@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   BarChart,
   Bar,
@@ -28,7 +26,7 @@ export function MonthlyVolumeChart() {
 
   return (
     <Link
-      href="/dashboard/statistics"
+      to="/dashboard/statistics"
       className="theme-card block p-5 transition-all hover:border-accent/40 hover:shadow-[var(--shadow)]"
     >
       <div className="flex items-center justify-between">

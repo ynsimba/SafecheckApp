@@ -1,7 +1,5 @@
-"use client";
-
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   CheckCircle,
   ChevronDown,
@@ -24,7 +22,6 @@ import {
   packageStatusOptions,
   packages,
 } from "../data";
-import type { Package } from "../types";
 
 type SortKey = keyof Pick<Package, "code" | "name" | "hospital" | "company" | "monthlyRate">;
 
@@ -188,7 +185,7 @@ export function PackagesPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-foreground">{labels.title}</h1>
         <Link
-          href="/dashboard/packages/create"
+          to="/dashboard/packages/create"
           className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
         >
           <Plus size={16} />
